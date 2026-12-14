@@ -258,8 +258,95 @@ class OTelTraceReplayConfig(SessionReplayConfig):
         return self
 
 
+class TierInjectionConfig(StrictBaseModel):
+    """Assign an SLA/user tier to each replayed session and emit it as a request
+    header, so the serving stack can make tier-aware KV placement decisions.
+
+    Tiers are assigned on the load-generator side (nothing is hardcoded in the
+    trace), so proportions can be swept without recompiling the dataset. The
+    assignment is sticky per ``sticky_header`` value (e.g. the FreeInference
+    ``x-fi-user-id``) so that all sessions of one tenant share a tier, matching
+    how real products tier by account rather than per request.
+    """
+
+    proportions: Dict[str, float] = Field(
+        default_factory=lambda: {"gold": 0.1, "silver": 0.7, "bronze": 0.2},
+        description=(
+            "Mapping of tier name -> target traffic share. Values are normalized "
+            "by their sum, so they need not add to exactly 1.0. Assignment order "
+            "follows this mapping's insertion order (the last tier absorbs any "
+            "rounding remainder)."
+        ),
+    )
+    header_key: str = Field(
+        "x-tier",
+        description="HTTP header name carrying the assigned tier to the server.",
+    )
+    sticky_header: str = Field(
+        "x-fi-user-id",
+        description=(
+            "Session-header key whose value is used as the sticky grouping key "
+            "for tier assignment. When a session lacks this header, the session's "
+            "source trace id is used as a fallback so assignment stays deterministic."
+        ),
+    )
+    seed: Optional[int] = Field(
+        None,
+        description=(
+            "Seed for deterministic tier assignment. When unset, the load "
+            "generator's base_seed is used."
+        ),
+    )
+    transfer_params: Dict[str, Dict[str, Any]] = Field(
+        default_factory=dict,
+        description=(
+            "Optional mapping of tier name -> vLLM `kv_transfer_params` attached "
+            "to that tier's requests (merged into the request body). Lets a tier "
+            "drive server-side tier-aware KV placement, e.g. "
+            "`{'gold': {'kv_eviction_priority': 2}}`. With `phase_aware=True`, "
+            "per-request `kv_eviction_priority` / `kv_exclusive_to_secondary` "
+            "are derived from session phase and these values are treated as "
+            "tier bases (gold=2/silver=1/bronze=0). Empty `kv_load_tiers` / "
+            "`kv_store_tiers` are stripped under phase_aware so gold can "
+            "mirror to SSD and exclusive-drop when paused. Tiers absent from "
+            "this mapping send no kv_transfer_params (default placement)."
+        ),
+    )
+    phase_aware: bool = Field(
+        False,
+        description=(
+            "When True, each request's kv_transfer_params combine the session "
+            "tier with a per-call phase inferred from trace finish_reason / "
+            "ask-user tools: hot → keep DRAM (exclusive=False, priority "
+            "tier_base+3); paused → exclusive-drop eligible (exclusive=True, "
+            "priority=tier_base). Requires GraphCall.attributes from a v2+ "
+            "compiled store (or a fresh compile)."
+        ),
+    )
+
+    @model_validator(mode="after")
+    def validate_proportions(self) -> "TierInjectionConfig":
+        if not self.proportions:
+            raise ValueError("tier_injection.proportions must be non-empty")
+        for name, share in self.proportions.items():
+            if share < 0:
+                raise ValueError(f"tier_injection.proportions[{name}] must be >= 0")
+        if sum(self.proportions.values()) <= 0:
+            raise ValueError("tier_injection.proportions must have a positive sum")
+        return self
+
+
 class WekaTraceReplayConfig(SessionReplayConfig):
     """Configuration for Weka trace replay data generator."""
+
+    tier_injection: Optional[TierInjectionConfig] = Field(
+        None,
+        description=(
+            "Optional SLA/user-tier assignment. When set, each session is tagged "
+            "with a tier (sticky per tenant) and the tier is sent to the server as "
+            "a request header for tier-aware KV placement experiments."
+        ),
+    )
 
     trace_directory: Optional[str] = Field(None, description="Directory containing Weka JSON trace files")
     trace_files: Optional[List[str]] = Field(None, description="List of paths to specific Weka JSON trace files")

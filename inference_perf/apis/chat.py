@@ -532,6 +532,8 @@ class ChatCompletionAPIData(InferenceAPIData):
             # previous prompt + previous completion with no new user tokens.
             payload["add_generation_prompt"] = False
             payload["continue_final_message"] = True
+        if self.kv_transfer_params:
+            payload["kv_transfer_params"] = self.kv_transfer_params
         return payload
 
     def _count_prompt_tokens(self, tokenizer: CustomTokenizer) -> int:

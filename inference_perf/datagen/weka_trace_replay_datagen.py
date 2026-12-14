@@ -87,6 +87,7 @@ from inference_perf.datagen.otel_trace_to_replay_graph import (
 from inference_perf.datagen.replay_graph_types import ReplayMessage
 from inference_perf.datagen.weka_compiled_store import (
     CompileIdentity,
+    CompileIdentityMismatchError,
     StoredSession,
     WekaCompiledSessionStore,
     max_dupseed_suffix,
@@ -96,6 +97,91 @@ from inference_perf.utils.custom_tokenizer import CustomTokenizer
 
 logger = logging.getLogger(__name__)
 _PROCESS_TOKENIZER_CACHE: Dict[str, Any] = {}
+
+# Phase-aware KV placement (see TierInjectionConfig.phase_aware).
+_TIER_BASE_PRIORITY = {"gold": 2, "silver": 1, "bronze": 0}
+_HOT_PRIORITY_OFFSET = 3
+_ASK_USER_TOOL_NAMES = frozenset(
+    {
+        "ask_user_questions",
+        "ask_question",
+        "askuserquestion",
+        "askuserquestions",
+    }
+)
+
+
+def _is_ask_user_tool(name: Optional[str]) -> bool:
+    if not name:
+        return False
+    normalized = name.lower().replace("-", "_")
+    compact = normalized.replace("_", "")
+    if normalized in _ASK_USER_TOOL_NAMES or compact in _ASK_USER_TOOL_NAMES:
+        return True
+    return "ask_user" in normalized or compact.startswith("askuser")
+
+
+def _phase_attrs_from_request(
+    req: Union["WekaNormalRequest", "WekaStreamingRequest"],
+) -> Dict[str, Any]:
+    """Trace fields used later to infer hot vs paused residency."""
+    attrs: Dict[str, Any] = {}
+    if req.finish_reason is not None:
+        attrs["finish_reason"] = req.finish_reason
+    if req.step_trigger is not None:
+        attrs["step_trigger"] = req.step_trigger
+    if req.tool_names:
+        attrs["tool_names"] = list(req.tool_names)
+    return attrs
+
+
+def infer_kv_session_phase(
+    attrs: Optional[Dict[str, Any]],
+) -> str:
+    """Infer residency phase for the KV written by this call.
+
+    - ask-user style tools → paused (human gate even mid-turn)
+    - finish_reason=tool_calls → hot (agentic burst continues)
+    - finish_reason=stop / missing → paused (conservative: free DRAM)
+    """
+    attrs = attrs or {}
+    tool_names = attrs.get("tool_names") or []
+    if any(_is_ask_user_tool(n) for n in tool_names):
+        return "paused"
+    finish_reason = attrs.get("finish_reason")
+    if finish_reason == "tool_calls":
+        return "hot"
+    return "paused"
+
+
+def build_phase_aware_kv_params(
+    tier: str,
+    phase: str,
+    base_params: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Compose kv_transfer_params for (tier, phase).
+
+    Priority = tier_base + 3 if hot else tier_base. Exclusive only when paused.
+    Always allow SSD store/load (strip empty tier filters) so paused gold can
+    exclusive-drop without losing the only copy.
+    """
+    params = dict(base_params or {})
+    tier_base = int(
+        params.pop("kv_eviction_priority", _TIER_BASE_PRIORITY.get(tier, 0)) or 0
+    )
+    # Clamp bases that already include a hot bonus from a misconfigured YAML.
+    if tier_base > 2:
+        tier_base = tier_base % _HOT_PRIORITY_OFFSET
+    priority = tier_base + (_HOT_PRIORITY_OFFSET if phase == "hot" else 0)
+    params["kv_eviction_priority"] = priority
+    params["kv_exclusive_to_secondary"] = phase == "paused"
+    params["kv_session_phase"] = phase
+    # Empty lists mean "no tiers"; under phase-aware policy every tier may
+    # mirror to SSD so paused exclusive-drop retains a secondary copy.
+    for key in ("kv_load_tiers", "kv_store_tiers"):
+        if key in params and params[key] == []:
+            params.pop(key)
+    return params
 
 
 # =============================================================================
@@ -112,6 +198,23 @@ class WekaNormalRequest(BaseModel):
     hash_ids: List[int] = Field(default_factory=list)
     api_time: Optional[float] = None
     think_time: Optional[float] = None
+    # Optional FreeInference (and similar) analysis fields. When
+    # tier_injection.phase_aware is set, finish_reason / step_trigger /
+    # tool_names drive hot vs paused KV residency; otherwise unused by replay.
+    step_trigger: Optional[str] = None
+    link_reason: Optional[str] = None
+    step: Optional[int] = None
+    turn_index: Optional[int] = None
+    finish_reason: Optional[str] = None
+    provider: Optional[str] = None
+    n_messages: Optional[int] = None
+    mutation: Optional[Any] = None
+    tool_definition_names: Optional[List[str]] = None
+    role_tokens: Optional[Dict[str, Any]] = None
+    provider_tokens: Optional[Dict[str, Any]] = None
+    tool_call_count: Optional[int] = None
+    tool_names: Optional[List[Optional[str]]] = None
+    tool_latencies_ms: Optional[List[Optional[float]]] = None
 
 
 class WekaStreamingRequest(BaseModel):
@@ -124,6 +227,23 @@ class WekaStreamingRequest(BaseModel):
     api_time: Optional[float] = None
     think_time: Optional[float] = None
     ttft: Optional[float] = None
+    # Optional FreeInference (and similar) analysis fields. When
+    # tier_injection.phase_aware is set, finish_reason / step_trigger /
+    # tool_names drive hot vs paused KV residency; otherwise unused by replay.
+    step_trigger: Optional[str] = None
+    link_reason: Optional[str] = None
+    step: Optional[int] = None
+    turn_index: Optional[int] = None
+    finish_reason: Optional[str] = None
+    provider: Optional[str] = None
+    n_messages: Optional[int] = None
+    mutation: Optional[Any] = None
+    tool_definition_names: Optional[List[str]] = None
+    role_tokens: Optional[Dict[str, Any]] = None
+    provider_tokens: Optional[Dict[str, Any]] = None
+    tool_call_count: Optional[int] = None
+    tool_names: Optional[List[Optional[str]]] = None
+    tool_latencies_ms: Optional[List[Optional[float]]] = None
 
 
 class WekaSubagentEntry(BaseModel):
@@ -135,6 +255,12 @@ class WekaSubagentEntry(BaseModel):
     requests: List[WekaNormalRequest] = Field(default_factory=list)
     tool_tokens: int = 0
     system_tokens: int = 0
+    # Optional FreeInference nested-session metadata. Replay ignores these.
+    user_id: Optional[str] = None
+    harness: Optional[str] = None
+    source_session_id: Optional[str] = None
+    parent_tool_name: Optional[str] = None
+    parent_tool_latency_ms: Optional[float] = None
 
 
 WekaRequest = Annotated[Union[WekaNormalRequest, WekaStreamingRequest, WekaSubagentEntry], Field(discriminator="type")]
@@ -151,6 +277,16 @@ class WekaTrace(BaseModel):
     system_tokens: int = 0
     session_headers: Optional[Dict[str, str]] = None
     requests: List[WekaRequest]
+    # Optional FreeInference session metadata. Replay ignores these.
+    user_id: Optional[str] = None
+    harness: Optional[str] = None
+    week: Optional[str] = None
+    day: Optional[str] = None
+    format_version: Optional[int] = None
+    source: Optional[str] = None
+    session_start_ms: Optional[int] = None
+    session_end_ms: Optional[int] = None
+    week_hash_offset: Optional[int] = None
 
 
 def raw_llm_call_count(trace: WekaTrace) -> int:
@@ -862,6 +998,7 @@ def _reconstruct_raw_calls_shared(
                 completion_tokens=req.output_length,
                 temperature=0.0,
                 max_tokens_recorded=req.output_length,
+                extra_attributes=_phase_attrs_from_request(req),
             )
         )
 
@@ -943,6 +1080,7 @@ def _reconstruct_raw_calls_shared(
                     completion_tokens=creq.output_length,
                     temperature=0.0,
                     max_tokens_recorded=creq.output_length,
+                    extra_attributes=_phase_attrs_from_request(creq),
                 )
             )
 
@@ -1076,7 +1214,10 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
         self.base_seed = base_seed if base_seed is not None else 42
         self._trace_headers_by_source_id: Dict[str, Dict[str, str]] = {}
         self._session_headers_by_session_id: Dict[str, Dict[str, str]] = {}
+        self._session_kv_params_by_session_id: Dict[str, Dict[str, Any]] = {}
+        self._session_tier_by_session_id: Dict[str, str] = {}
         self._logged_header_sessions: Set[str] = set()
+        self._logged_phase_aware: bool = False
         self._compile_timing_jsonl_path: Optional[Path] = (
             Path(self.weka_config.compile_timing_jsonl_path) if self.weka_config.compile_timing_jsonl_path else None
         )
@@ -1238,11 +1379,49 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
         t_schedule_start = time.perf_counter()
         assert sessions is not None
         self.initialize_sessions(sessions)
-        self._session_headers_by_session_id = {
-            session.session_id: dict(self._trace_headers_by_source_id[session.source_id])
-            for session in self.sessions
-            if session is not None and session.source_id in self._trace_headers_by_source_id
-        }
+        tier_cfg = getattr(self.weka_config, "tier_injection", None)
+        tier_counts: Dict[str, int] = {}
+        self._session_headers_by_session_id = {}
+        self._session_kv_params_by_session_id = {}
+        self._session_tier_by_session_id = {}
+        session_tier_map: Dict[str, str] = {}
+        for session in self.sessions:
+            if session is None:
+                continue
+            headers = dict(self._trace_headers_by_source_id.get(session.source_id, {}))
+            if tier_cfg is not None:
+                sticky_value = headers.get(tier_cfg.sticky_header) or session.source_id or session.session_id
+                tier = self._assign_tier(str(sticky_value), tier_cfg)
+                headers[tier_cfg.header_key] = tier
+                tier_counts[tier] = tier_counts.get(tier, 0) + 1
+                session_tier_map[session.session_id] = tier
+                self._session_tier_by_session_id[session.session_id] = tier
+                kv_params = tier_cfg.transfer_params.get(tier)
+                if kv_params:
+                    # Sticky base params; phase_aware overlays priority/exclusive
+                    # per request in load_lazy_data.
+                    self._session_kv_params_by_session_id[session.session_id] = dict(kv_params)
+            if headers:
+                self._session_headers_by_session_id[session.session_id] = headers
+        if tier_cfg is not None:
+            total = sum(tier_counts.values()) or 1
+            logger.info(
+                "Tier injection via header '%s' over %d session(s): %s (shares: %s)",
+                tier_cfg.header_key,
+                sum(tier_counts.values()),
+                dict(sorted(tier_counts.items())),
+                {t: round(c / total, 3) for t, c in sorted(tier_counts.items())},
+            )
+            if getattr(tier_cfg, "phase_aware", False):
+                logger.info(
+                    "Tier injection phase_aware=True: priority=tier_base(+3 if hot), "
+                    "exclusive only when paused; gold SSD mirror enabled"
+                )
+            # Emit the per-session tier map so downstream analysis can bucket
+            # per-request metrics by tier (joined on session_id).
+            logger.info(
+                "Tier assignment map (json): %s", json.dumps(session_tier_map)
+            )
         if self._session_headers_by_session_id:
             logger.info(
                 "Weka replay session headers enabled for %d session(s) (store_full_hit=%s)",
@@ -1339,8 +1518,24 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
         if not store_path:
             return None
         logger.info("Weka compiled store: opening %s", store_path)
-        store = WekaCompiledSessionStore(Path(store_path), self._build_compile_identity())
-        store.load()
+        root = Path(store_path)
+        store = WekaCompiledSessionStore(root, self._build_compile_identity())
+        try:
+            store.load()
+        except CompileIdentityMismatchError as exc:
+            # Schema/identity bumps (e.g. phase attributes in GraphCall) must
+            # force a rebuild rather than aborting the sweep cell.
+            backup = root.with_name(f"{root.name}.stale-{int(time.time())}")
+            logger.warning(
+                "Weka compiled store mismatch (%s); moving %s -> %s and recompiling",
+                exc,
+                root,
+                backup,
+            )
+            if root.exists():
+                root.rename(backup)
+            store = WekaCompiledSessionStore(root, self._build_compile_identity())
+            store.load()
         return store
 
     def _min_events_threshold(self) -> int:
@@ -2176,6 +2371,27 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
         )
         return sessions
 
+    def _assign_tier(self, sticky_value: str, tier_cfg: Any) -> str:
+        """Deterministically map a sticky key (e.g. tenant id) to a tier.
+
+        Uses a stable hash of (seed, sticky_value) to draw u in [0, 1), then
+        bucketizes u by the normalized, insertion-ordered tier proportions. The
+        same tenant always lands in the same tier for a given seed, so tiering is
+        sticky per tenant and reproducible across runs.
+        """
+        seed = tier_cfg.seed if tier_cfg.seed is not None else self.base_seed
+        digest = hashlib.sha256(f"{seed}:tier:{sticky_value}".encode()).digest()
+        u = int.from_bytes(digest[:8], "big") / float(1 << 64)
+        total = sum(tier_cfg.proportions.values())
+        cumulative = 0.0
+        last_tier = "bronze"
+        for name, share in tier_cfg.proportions.items():
+            last_tier = name
+            cumulative += share / total
+            if u < cumulative:
+                return name
+        return last_tier
+
     @staticmethod
     def _merge_headers_case_insensitive(target: Dict[str, str], source: Dict[str, str]) -> None:
         for key, value in source.items():
@@ -2190,6 +2406,34 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
         session_id = getattr(api_data, "session_id", None) or getattr(data, "session_id", None)
         if not session_id:
             return api_data
+
+        tier_cfg = getattr(self.weka_config, "tier_injection", None)
+        kv_params = self._session_kv_params_by_session_id.get(session_id)
+        if getattr(api_data, "kv_transfer_params", None) is None:
+            if (
+                tier_cfg is not None
+                and getattr(tier_cfg, "phase_aware", False)
+                and session_id in self._session_tier_by_session_id
+            ):
+                tier = self._session_tier_by_session_id[session_id]
+                attrs = self._call_attrs_for_api_data(api_data, session_id)
+                phase = infer_kv_session_phase(attrs)
+                api_data.kv_transfer_params = build_phase_aware_kv_params(
+                    tier, phase, kv_params
+                )
+                if not self._logged_phase_aware:
+                    logger.info(
+                        "Phase-aware kv_transfer_params example session=%s tier=%s "
+                        "phase=%s finish_reason=%s params=%s",
+                        session_id,
+                        tier,
+                        phase,
+                        (attrs or {}).get("finish_reason"),
+                        api_data.kv_transfer_params,
+                    )
+                    self._logged_phase_aware = True
+            elif kv_params:
+                api_data.kv_transfer_params = dict(kv_params)
 
         session_headers = self._session_headers_by_session_id.get(session_id)
         if not session_headers:
@@ -2207,6 +2451,20 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
             )
             self._logged_header_sessions.add(session_id)
         return api_data
+
+    def _call_attrs_for_api_data(
+        self, api_data: Any, session_id: str
+    ) -> Optional[Dict[str, Any]]:
+        """Pull GraphCall.attributes for the event behind this API payload."""
+        event_id = getattr(api_data, "event_id", None)
+        if not isinstance(event_id, str) or not event_id:
+            return None
+        raw_event_id = event_id.split(":", 1)[1] if ":" in event_id else event_id
+        state = self.session_graph_state.get(session_id)
+        if state is None or raw_event_id not in state.graph.events:
+            return None
+        attrs = state.graph.events[raw_event_id].call.attributes
+        return dict(attrs) if attrs else None
 
     def _reconstruct_raw_calls(self, trace: WekaTrace) -> List[RawCall]:
         assert self.tokenizer is not None

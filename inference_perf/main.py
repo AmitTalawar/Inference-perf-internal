@@ -111,9 +111,13 @@ class InferencePerfRunner:
 
 
 def main_cli() -> None:
-    # Set multiprocessing start method to 'fork' on macOS to avoid pickle issues
-    # This must be done before any multiprocessing operations
-    if sys.platform == "darwin":  # macOS
+    # Force the 'fork' multiprocessing start method on POSIX to avoid pickle
+    # issues. Workers hold references to live objects (e.g. the datagen's
+    # multiprocessing SyncManager) that cannot be pickled, so 'forkserver'/'spawn'
+    # fail when serializing the Worker. Python 3.14 changed the Linux default
+    # from 'fork' to 'forkserver', so pin 'fork' here (matching prior behavior).
+    # This must be done before any multiprocessing operations.
+    if sys.platform != "win32":
         try:
             mp.set_start_method("fork", force=True)
         except RuntimeError:

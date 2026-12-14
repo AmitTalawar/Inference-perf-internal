@@ -106,6 +106,9 @@ class InferenceAPIData(BaseModel):
     otel_context: Optional[dict[str, str]] = None  # OTEL trace context for distributed tracing
     stage_id: int = 0  # stage id
     headers: Optional[dict[str, str]] = None
+    # Per-request vLLM KV-transfer params (e.g. tier-aware placement controls).
+    # Merged into the request body by subclasses that support it.
+    kv_transfer_params: Optional[dict[str, Any]] = None
     labels: dict[str, str] = {}
 
     @abstractmethod

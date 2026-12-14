@@ -1,0 +1,71 @@
+# B4 phase+tier placement (default template for mix sweeps):
+#   - tiered_lru priorities: paused·bronze=0 … hot·gold=5
+#     (tier_base + 3 if hot; hot from finish_reason=tool_calls, paused from
+#     stop / ask-user tools)
+#   - exclusive_to_secondary only when paused (all tiers including gold)
+#   - gold mirrors to SSD (no empty kv_*_tiers) so paused gold can drop CPU
+#     without losing KV
+#   - budgeted pressure drop at primary_spill_threshold (server-side)
+load:
+  type: trace_session_replay
+  stages:
+    - concurrent_sessions: 8
+      num_sessions: 100
+      duration: 900
+      warmup: 300
+  num_workers: 64
+  worker_max_concurrency: 20000
+  request_timeout: 3000000000
+  base_seed: 1787548644060
+api:
+  type: chat
+  streaming: true
+server:
+  type: vllm
+  model_name: mistralai/Ministral-3-8B-Instruct-2512
+  base_url: http://localhost:8000
+  verify_ssl: false
+tokenizer:
+  pretrained_model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+  fix_mistral_regex: true
+data:
+  type: weka_trace_replay
+  weka_trace_replay:
+    trace_files:
+      - "/home/ubuntu/amit/Inference-perf-internal/data/fi_weka_1000.jsonl"
+    num_dataset_entries: 100
+    duplicate_sessions_target: 100
+    min_events: 20
+    compiled_store_path: "/home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100"
+    compile_parallelism_mode: "process"
+    compile_workers: 32
+    compile_inflight_limit: 32
+    use_static_model: true
+    static_model_name: "mistralai/Ministral-3-8B-Instruct-2512"
+    default_block_size: 16
+    skip_invalid_files: true
+    clamp_substituted_output_to_recorded: true
+    tier_injection:
+      proportions:
+        gold: 0.2
+        silver: 0.6
+        bronze: 0.2
+      header_key: "x-tier"
+      # Controlled experiment: per-session assignment (this key is absent from
+      # the trace headers, so assignment falls back to the per-session source
+      # id), holding the gold/silver/bronze proportions fixed.
+      sticky_header: "x-session-sticky-nonexistent"
+      # phase_aware overlays per-request priority/exclusive from trace phase.
+      phase_aware: true
+      transfer_params:
+        gold:
+          kv_eviction_priority: 2
+        silver:
+          kv_eviction_priority: 1
+        bronze:
+          kv_eviction_priority: 0
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true

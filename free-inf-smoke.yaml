@@ -1,0 +1,70 @@
+# Small smoke run for enriched FreeInference → Weka replay
+# (datagen compile + loadgen session replay). Uses mock server so the path
+# can be validated without a live vLLM. Point server/tokenizer at your model
+# and set server.type: vllm when ready for a real bench.
+#
+#   inference-perf --config-file free-inf-smoke.yaml
+#
+load:
+  type: trace_session_replay
+  stages:
+    - concurrent_sessions: 2
+      num_sessions: 5
+      duration: 120
+      warmup: 10
+  num_workers: 2
+  worker_max_concurrency: 100
+  request_timeout: 120
+  base_seed: 1787548644060
+api:
+  type: chat
+  streaming: true
+server:
+  type: mock
+  # Keep the static model id aligned with the tokenizer used for Weka
+  # prompt reconstruction / compiled-store identity.
+  model_name: mistralai/Ministral-3-8B-Instruct-2512
+  base_url: http://localhost:8000
+  verify_ssl: false
+tokenizer:
+  # Do not use short-context tokenizers (e.g. SmolLM 8k): Weka compile encodes
+  # the Shakespeare prompt corpus (~1.3M tokens) via tokenizer.encode(), which
+  # then warns/spams when model_max_length is tiny. Match free-inf-mistral.
+  pretrained_model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+  fix_mistral_regex: true
+data:
+  type: weka_trace_replay
+  weka_trace_replay:
+    trace_files:
+      - "/home/ubuntu/amit/Inference-perf-internal/data/fi_weka_1000.jsonl"
+    num_dataset_entries: 5
+    duplicate_sessions_target: 5
+    # FreeInference sessions are often shorter than the old min_events:100 filter.
+    min_events: 10
+    # New dir so a prior SmolLM compile cache cannot be reused (tokenizer is in identity).
+    compiled_store_path: "/home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-smoke-mistral"
+    compile_parallelism_mode: "process"
+    compile_workers: 4
+    compile_inflight_limit: 4
+    use_static_model: true
+    static_model_name: "mistralai/Ministral-3-8B-Instruct-2512"
+    # Native FreeInference block size (converter keeps block_size: 16).
+    default_block_size: 16
+    skip_invalid_files: true
+    clamp_substituted_output_to_recorded: true
+    # Cap long human/tool gaps so the smoke finishes quickly.
+    trace_idle_gap_cap_seconds: 2.0
+    # SLA/user-tier assignment (loadgen-side, sticky per tenant). Emitted as the
+    # x-tier request header for tier-aware KV placement experiments.
+    tier_injection:
+      proportions:
+        gold: 0.1
+        silver: 0.7
+        bronze: 0.2
+      header_key: "x-tier"
+      sticky_header: "x-fi-user-id"
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true

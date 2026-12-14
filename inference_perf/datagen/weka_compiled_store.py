@@ -39,7 +39,9 @@ from inference_perf.datagen.replay_graph_types import GraphCall, GraphEvent, Inp
 
 logger = logging.getLogger(__name__)
 
-SCHEMA_VERSION = 1
+# v2: GraphCall.attributes carries finish_reason / step_trigger / tool_names
+# for phase-aware KV placement. Bumping forces recompile of older stores.
+SCHEMA_VERSION = 2
 CODEC_JSON_GZ = "json.gz"
 CODEC_ORJSON_ZST = "orjson.zst"
 DEFAULT_CODEC = CODEC_ORJSON_ZST
