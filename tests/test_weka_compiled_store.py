@@ -233,6 +233,46 @@ def test_identity_mismatch_on_fanout_enable_mentions_repath() -> None:
         stored.check_against(current)
 
 
+def test_identity_mismatch_on_synthetic_scope_mentions_repath() -> None:
+    stored = CompileIdentity(
+        tokenizer_name_or_path="tok",
+        corpus_path="/c",
+        corpus_byte_size=1,
+        base_seed=1,
+        default_block_size=64,
+        trace_idle_gap_cap_seconds=60.0,
+        synthetic_system_prompt_tokens=200000,
+        synthetic_system_prompt_scope="shared",
+    )
+    current = CompileIdentity(
+        tokenizer_name_or_path="tok",
+        corpus_path="/c",
+        corpus_byte_size=1,
+        base_seed=1,
+        default_block_size=64,
+        trace_idle_gap_cap_seconds=60.0,
+        synthetic_system_prompt_tokens=200000,
+        synthetic_system_prompt_scope="per_session",
+    )
+    with pytest.raises(CompileIdentityMismatchError, match="Synthetic system-prompt identity changed"):
+        stored.check_against(current)
+
+
+def test_identity_from_dict_defaults_synthetic_scope_shared() -> None:
+    identity = CompileIdentity.from_dict(
+        {
+            "tokenizer_name_or_path": "tok",
+            "corpus_path": "/c",
+            "corpus_byte_size": 1,
+            "base_seed": 1,
+            "default_block_size": 64,
+            "trace_idle_gap_cap_seconds": 60.0,
+        }
+    )
+    assert identity.synthetic_system_prompt_tokens == 0
+    assert identity.synthetic_system_prompt_scope == "shared"
+
+
 def test_store_atomic_manifest_and_session_files(tmp_path: Path) -> None:
     identity = CompileIdentity(
         tokenizer_name_or_path="mock-tokenizer",

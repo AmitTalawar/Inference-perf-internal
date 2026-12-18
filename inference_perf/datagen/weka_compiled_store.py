@@ -73,6 +73,7 @@ class CompileIdentity:
     parallelize_sibling_subagents: bool = False
     max_parallel_subagents: int = 0
     synthetic_system_prompt_tokens: int = 0
+    synthetic_system_prompt_scope: str = "shared"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -85,12 +86,13 @@ class CompileIdentity:
             "parallelize_sibling_subagents": self.parallelize_sibling_subagents,
             "max_parallel_subagents": self.max_parallel_subagents,
             "synthetic_system_prompt_tokens": self.synthetic_system_prompt_tokens,
+            "synthetic_system_prompt_scope": self.synthetic_system_prompt_scope,
         }
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "CompileIdentity":
-        # Missing fan-out keys default to off/0 so pre-fan-out manifests still
-        # match runs that leave parallelize_sibling_subagents disabled.
+        # Missing fan-out / synthetic-scope keys default so older manifests still
+        # match runs that leave those features at their historical defaults.
         return cls(
             tokenizer_name_or_path=str(data["tokenizer_name_or_path"]),
             corpus_path=str(data["corpus_path"]),
@@ -101,6 +103,7 @@ class CompileIdentity:
             parallelize_sibling_subagents=bool(data.get("parallelize_sibling_subagents", False)),
             max_parallel_subagents=int(data.get("max_parallel_subagents", 0)),
             synthetic_system_prompt_tokens=int(data.get("synthetic_system_prompt_tokens", 0)),
+            synthetic_system_prompt_scope=str(data.get("synthetic_system_prompt_scope", "shared")),
         )
 
     def check_against(self, current: "CompileIdentity") -> None:
@@ -114,6 +117,8 @@ class CompileIdentity:
             "trace_idle_gap_cap_seconds",
             "parallelize_sibling_subagents",
             "max_parallel_subagents",
+            "synthetic_system_prompt_tokens",
+            "synthetic_system_prompt_scope",
         ):
             stored_value = getattr(self, field_name)
             current_value = getattr(current, field_name)
@@ -122,10 +127,16 @@ class CompileIdentity:
         if diffs:
             hint = ""
             fanout_fields = {"parallelize_sibling_subagents", "max_parallel_subagents"}
+            synth_fields = {"synthetic_system_prompt_tokens", "synthetic_system_prompt_scope"}
             if any(d.split(":", 1)[0] in fanout_fields for d in diffs):
                 hint = (
                     " Fan-out identity changed; delete or repath compiled_store_path "
                     "to rebuild graphs with the new sibling timing."
+                )
+            elif any(d.split(":", 1)[0] in synth_fields for d in diffs):
+                hint = (
+                    " Synthetic system-prompt identity changed; delete or repath "
+                    "compiled_store_path to rebuild graphs with the new prefix."
                 )
             raise CompileIdentityMismatchError(
                 "Weka compiled session store identity mismatch (" + "; ".join(diffs) + ")." + hint

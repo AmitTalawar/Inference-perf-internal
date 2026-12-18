@@ -458,9 +458,20 @@ class WekaTraceReplayConfig(SessionReplayConfig):
         0,
         ge=0,
         description=(
-            "If > 0, injects a synthetic shared system prompt of this many tokens "
-            "at the start of every session (and sub-session). This is achieved by "
-            "prepending globally unique synthetic block hash IDs to all requests."
+            "If > 0, injects a synthetic system prompt of this many tokens at the "
+            "start of every session (and sub-session) by prepending synthetic "
+            "block hash IDs to all requests. Rounding is up to the next full block."
+        ),
+    )
+    synthetic_system_prompt_scope: Literal["shared", "per_session"] = Field(
+        "shared",
+        description=(
+            "How synthetic system-prompt block hashes are namespaced. "
+            "'shared' (default) uses the same negative hash IDs for every session "
+            "(identical prefix text → cross-session prefix-cache hits). "
+            "'per_session' offsets hashes by trace/session id so each session gets "
+            "a unique prefix (no cross-session sharing of the synthetic prefix; "
+            "within a session the prefix is still shared across turns)."
         ),
     )
 

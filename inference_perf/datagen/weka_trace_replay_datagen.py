@@ -426,6 +426,34 @@ def sample_tokens_from_corpus(
     return tokens
 
 
+# Contiguous negative-hash namespace per session for per_session synthetic prefixes.
+# Stride leaves room for very large pads (up to ~1M tokens at block_size=1).
+_SYNTH_PREFIX_STRIDE_BLOCKS = 1 << 20
+_SYNTH_PREFIX_SLOT_MOD = 1 << 40
+
+
+def synthetic_system_prefix_hashes(
+    prefix_blocks: int,
+    *,
+    scope: Literal["shared", "per_session"] = "shared",
+    trace_id: str = "",
+) -> List[int]:
+    """Build negative block-hash IDs for a synthetic system-prompt prefix.
+
+    ``shared``: identical ``[-1, -2, …]`` for every session (cross-session prefix cache).
+    ``per_session``: offset the range by a deterministic hash of ``trace_id`` so each
+    session/duplicate gets unique prefix text (no cross-session sharing of that pad).
+    """
+    if prefix_blocks <= 0:
+        return []
+    if scope == "shared":
+        return [-i for i in range(1, prefix_blocks + 1)]
+    digest = hashlib.sha256(f"weka_synth_prefix:{trace_id}".encode()).digest()
+    slot = int.from_bytes(digest[:8], "big") % _SYNTH_PREFIX_SLOT_MOD
+    start = slot * _SYNTH_PREFIX_STRIDE_BLOCKS
+    return [-(start + i) for i in range(1, prefix_blocks + 1)]
+
+
 # =============================================================================
 # Conversation Reconstructor
 # =============================================================================
@@ -1484,6 +1512,7 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
             parallelize_sibling_subagents=parallelize,
             max_parallel_subagents=max_parallel,
             synthetic_system_prompt_tokens=getattr(self.weka_config, "synthetic_system_prompt_tokens", 0),
+            synthetic_system_prompt_scope=getattr(self.weka_config, "synthetic_system_prompt_scope", "shared"),
         )
 
     def _tokenize_prompt_corpus(self) -> None:
@@ -1948,26 +1977,8 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
                 self.weka_config.min_events,
             )
 
-        # Inject synthetic system prompt if configured
-        if getattr(self.weka_config, "synthetic_system_prompt_tokens", 0) > 0:
-            for trace in unique_traces.values():
-                bs = trace.block_size if getattr(trace, "block_size", None) else self.weka_config.default_block_size
-                prefix_blocks = math.ceil(self.weka_config.synthetic_system_prompt_tokens / bs)
-                if prefix_blocks > 0:
-                    prefix_hashes = [-i for i in range(1, prefix_blocks + 1)]
-                    prefix_tokens = prefix_blocks * bs
-                    trace.system_tokens += prefix_tokens
-                    for req in trace.requests:
-                        # Note: WekaSubagentEntry class is checked via instance
-                        if hasattr(req, "subagent_type"):  # heuristic for WekaSubagentEntry
-                            req.system_tokens += prefix_tokens
-                            for sub_req in req.requests:
-                                sub_req.hash_ids = prefix_hashes + sub_req.hash_ids
-                                sub_req.input_length += prefix_tokens
-                        else:
-                            req.hash_ids = prefix_hashes + req.hash_ids
-                            req.input_length += prefix_tokens
-
+        # Synthetic system prompts are applied later in _compile_trace_list so
+        # duplicated __dupseed sessions can receive per_session-unique prefixes.
         return list(unique_traces.values())
 
     def _load_traces_from_local_file(self, file_path: Path) -> List[WekaTrace]:
@@ -2126,10 +2137,58 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
         )
         return sessions
 
+    def _apply_synthetic_system_prompts(self, traces: List[WekaTrace]) -> None:
+        """Prepend synthetic system-prompt blocks to every request in ``traces``.
+
+        Must run after duplication expansion so ``per_session`` scope can key
+        unique hash namespaces off each expanded trace id (including ``__dupseed*``).
+        """
+        num_tokens = int(getattr(self.weka_config, "synthetic_system_prompt_tokens", 0) or 0)
+        if num_tokens <= 0 or not traces:
+            return
+        scope: Literal["shared", "per_session"] = getattr(
+            self.weka_config, "synthetic_system_prompt_scope", "shared"
+        )
+        if scope not in ("shared", "per_session"):
+            raise ValueError(
+                f"synthetic_system_prompt_scope must be 'shared' or 'per_session', got {scope!r}"
+            )
+
+        for trace in traces:
+            bs = trace.block_size if getattr(trace, "block_size", None) else self.weka_config.default_block_size
+            prefix_blocks = math.ceil(num_tokens / bs)
+            if prefix_blocks <= 0:
+                continue
+            prefix_hashes = synthetic_system_prefix_hashes(
+                prefix_blocks,
+                scope=scope,
+                trace_id=trace.id,
+            )
+            prefix_tokens = prefix_blocks * bs
+            trace.system_tokens += prefix_tokens
+            for req in trace.requests:
+                # Note: WekaSubagentEntry class is checked via instance
+                if hasattr(req, "subagent_type"):  # heuristic for WekaSubagentEntry
+                    req.system_tokens += prefix_tokens
+                    for sub_req in req.requests:
+                        sub_req.hash_ids = prefix_hashes + sub_req.hash_ids
+                        sub_req.input_length += prefix_tokens
+                else:
+                    req.hash_ids = prefix_hashes + req.hash_ids
+                    req.input_length += prefix_tokens
+
+        logger.info(
+            "Weka synthetic system prompt: tokens=%d (block-rounded) scope=%s applied to %d trace(s)",
+            num_tokens,
+            scope,
+            len(traces),
+        )
+
     def _compile_trace_list(self, traces: List[WekaTrace]) -> List[ReplaySession]:
         if not traces:
             logger.info("Weka compile: no traces to reconstruct")
             return []
+        self._apply_synthetic_system_prompts(traces)
         mode = self.weka_config.compile_parallelism_mode
         logger.info("Weka compile: reconstructing %d trace(s) mode=%s", len(traces), mode)
         if mode == "process" and len(traces) > 1:

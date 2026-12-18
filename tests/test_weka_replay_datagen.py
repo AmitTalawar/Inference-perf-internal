@@ -19,10 +19,12 @@ from unittest.mock import MagicMock
 from inference_perf.config import APIConfig, APIType, DataConfig, DataGenType
 from inference_perf.datagen.weka_trace_replay_datagen import (
     HashIdRandomGenerator,
+    WekaTrace,
     WekaTraceReplayDataGenerator,
     RoleSegment,
     ConversationReconstructor,
     longest_common_prefix,
+    synthetic_system_prefix_hashes,
     truncate_synth_buf_at_block,
     _IdleGapTimeWarp,
     WekaNormalRequest,
@@ -39,6 +41,69 @@ def test_longest_common_prefix() -> None:
     assert longest_common_prefix([1, 2], [1, 2, 3]) == 2
     assert longest_common_prefix([1], [2]) == 0
     assert longest_common_prefix([], [1]) == 0
+
+
+def test_synthetic_system_prefix_hashes_shared_identical() -> None:
+    a = synthetic_system_prefix_hashes(4, scope="shared", trace_id="sess-a")
+    b = synthetic_system_prefix_hashes(4, scope="shared", trace_id="sess-b")
+    assert a == [-1, -2, -3, -4]
+    assert a == b
+
+
+def test_synthetic_system_prefix_hashes_per_session_unique_and_stable() -> None:
+    a1 = synthetic_system_prefix_hashes(4, scope="per_session", trace_id="sess-a")
+    a2 = synthetic_system_prefix_hashes(4, scope="per_session", trace_id="sess-a")
+    b = synthetic_system_prefix_hashes(4, scope="per_session", trace_id="sess-b")
+    assert a1 == a2
+    assert a1 != b
+    assert len(a1) == 4
+    assert all(h < 0 for h in a1)
+    # Contiguous block, no overlap across the two namespaces for this pad size.
+    assert set(a1).isdisjoint(b)
+
+
+def test_apply_synthetic_system_prompts_per_session_bumps_prefill(tmp_path: Path) -> None:
+    from inference_perf.config.datagen.replay import WekaTraceReplayConfig
+
+    trace_a = WekaTrace.model_validate(
+        {
+            "id": "trace-a",
+            "models": ["m"],
+            "block_size": 64,
+            "system_tokens": 0,
+            "requests": [
+                {"t": 0.0, "type": "n", "model": "m", "in": 128, "out": 8, "hash_ids": [1, 2]},
+                {"t": 1.0, "type": "n", "model": "m", "in": 192, "out": 8, "hash_ids": [1, 2, 3]},
+            ],
+        }
+    )
+    trace_b = trace_a.model_copy(deep=True)
+    trace_b.id = "trace-b"
+
+    data_cfg = DataConfig(type=DataGenType.WekaTraceReplay)
+    data_cfg.weka_trace_replay = WekaTraceReplayConfig(
+        trace_files=[str(tmp_path / "unused.jsonl")],
+        default_block_size=64,
+        synthetic_system_prompt_tokens=200,
+        synthetic_system_prompt_scope="per_session",
+    )
+    # Avoid loading real traces; only exercise the inject helper.
+    gen = object.__new__(WekaTraceReplayDataGenerator)
+    gen.weka_config = data_cfg.weka_trace_replay
+
+    gen._apply_synthetic_system_prompts([trace_a, trace_b])
+
+    # 200 tokens → ceil(200/64)=4 blocks → 256 token pad.
+    assert trace_a.requests[0].input_length == 128 + 256
+    assert trace_a.requests[1].input_length == 192 + 256
+    assert trace_a.system_tokens == 256
+    assert trace_a.requests[0].hash_ids[:4] == synthetic_system_prefix_hashes(
+        4, scope="per_session", trace_id="trace-a"
+    )
+    # Same pad on every turn within a session (shared intra-session prefix).
+    assert trace_a.requests[0].hash_ids[:4] == trace_a.requests[1].hash_ids[:4]
+    # Distinct across sessions.
+    assert trace_a.requests[0].hash_ids[:4] != trace_b.requests[0].hash_ids[:4]
 
 
 def test_truncate_synth_buf_at_block() -> None:
