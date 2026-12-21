@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="Exp 2 — B3 per-tier TTFT @ c16">
+<rect width="100%" height="100%" fill="white"/>
+<text x="360.0" y="22" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#222">Exp 2 — B3 per-tier TTFT @ c16</text>
+<text x="16" y="152.0" text-anchor="middle" transform="rotate(-90 16,152.0)" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#444">TTFT (s)</text>
+<line x1="58" y1="262.0" x2="702" y2="262.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="265.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">0</text>
+<line x1="58" y1="207.0" x2="702" y2="207.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="210.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">22.6501</text>
+<line x1="58" y1="152.0" x2="702" y2="152.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="155.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">45.3002</text>
+<line x1="58" y1="97.0" x2="702" y2="97.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="100.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">67.9503</text>
+<line x1="58" y1="42.0" x2="702" y2="42.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="45.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">90.6004</text>
+<rect x="97.3" y="185.9" width="42.0" height="76.1" fill="#D4A017"/>
+<text x="118.3" y="182.9" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">31.35</text>
+<rect x="144.3" y="177.6" width="42.0" height="84.4" fill="#7F8C8D"/>
+<text x="165.3" y="174.6" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">34.77</text>
+<rect x="191.4" y="175.9" width="42.0" height="86.1" fill="#A0522D"/>
+<text x="212.4" y="172.9" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">35.47</text>
+<text x="165.3" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333">p50</text>
+<rect x="312.0" y="146.1" width="42.0" height="115.9" fill="#D4A017"/>
+<text x="333.0" y="143.1" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">47.74</text>
+<rect x="359.0" y="115.5" width="42.0" height="146.5" fill="#7F8C8D"/>
+<text x="380.0" y="112.5" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">60.32</text>
+<rect x="406.0" y="145.5" width="42.0" height="116.5" fill="#A0522D"/>
+<text x="427.0" y="142.5" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">47.99</text>
+<text x="380.0" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333">p90</text>
+<rect x="526.6" y="118.9" width="42.0" height="143.1" fill="#D4A017"/>
+<text x="547.6" y="115.9" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">58.95</text>
+<rect x="573.7" y="85.1" width="42.0" height="176.9" fill="#7F8C8D"/>
+<text x="594.7" y="82.1" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">72.86</text>
+<rect x="620.7" y="75.6" width="42.0" height="186.4" fill="#A0522D"/>
+<text x="641.7" y="72.6" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">76.78</text>
+<text x="594.7" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333">p99</text>
+<line x1="58" y1="262" x2="702" y2="262" stroke="#888"/>
+<rect x="58" y="295" width="10" height="10" fill="#D4A017"/>
+<text x="72" y="304" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">gold</text>
+<rect x="118" y="295" width="10" height="10" fill="#7F8C8D"/>
+<text x="132" y="304" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">silver</text>
+<rect x="192" y="295" width="10" height="10" fill="#A0522D"/>
+<text x="206" y="304" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">bronze</text>
+</svg>

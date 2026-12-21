@@ -28,6 +28,8 @@ MODEL="${MODEL:-mistralai/Ministral-3-8B-Instruct-2512}"
 OUT_ROOT="${OUT_ROOT:-${REPO}/benchmarks/mix-sweep}"
 CONFIG_DIR="${CONFIG_DIR:-${OUT_ROOT}/configs}"
 SSD_TIER_DIR="${SSD_TIER_DIR:-/home/ubuntu/offload/fi-mix-ssd}"
+# Client YAML template for gen_mix_configs.py (FI or Weka CC).
+MIX_TEMPLATE="${MIX_TEMPLATE:-${REPO}/free-inf-mistral-100-tiered.yaml}"
 PYCOMPAT_DIR="${PYCOMPAT_DIR:-${REPO}/scripts/pycompat}"
 
 PORT="${PORT:-8000}"
@@ -218,8 +220,12 @@ run_one() {
 
 # --- main ---
 log "=== mix sweep START === policies='${POLICIES}' mixes='${MIXES}' concs='${CONCS}'"
+log "template=${MIX_TEMPLATE} ssd=${SSD_TIER_DIR}"
 log "generating configs into ${CONFIG_DIR}"
-"${PY}" "${REPO}/scripts/gen_mix_configs.py" --out-dir "${CONFIG_DIR}" --mixes ${MIXES}
+"${PY}" "${REPO}/scripts/gen_mix_configs.py" \
+  --out-dir "${CONFIG_DIR}" \
+  --template "${MIX_TEMPLATE}" \
+  --mixes ${MIXES}
 
 fail=0
 for mix in ${MIXES}; do

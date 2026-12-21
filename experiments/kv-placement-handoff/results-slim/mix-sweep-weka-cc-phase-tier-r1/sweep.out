@@ -1,0 +1,69 @@
+[2026-12-16 06:24:08] === mix sweep START === policies='b2_baseline b4_tiered' mixes='10,70,20 40,20,40 50,20,30 60,20,20 30,30,40' concs='16'
+[2026-12-16 06:24:08] template=/home/ubuntu/amit/Inference-perf-internal/weka-cc-mistral-100-tiered.yaml ssd=/home/ubuntu/offload/weka-cc-mix-ssd
+[2026-12-16 06:24:08] generating configs into /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/configs
+g10_s70_b20
+g40_s20_b40
+g50_s20_b30
+g60_s20_b20
+g30_s30_b40
+[2026-12-16 06:24:09] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was missing)
+[2026-12-16 06:24:09] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 06:24:09] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 06:24:09] server pid=1637016 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g10_s70_b20/concurrency_16/server.log
+[2026-12-16 06:26:31] ready; inference-perf b2_baseline/g10_s70_b20 c=16 dur=900 warmup=300
+[2026-12-16 06:42:47] OK b2_baseline/g10_s70_b20/c16
+[2026-12-16 06:43:07] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 282G)
+[2026-12-16 06:43:08] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 06:43:08] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 06:43:08] server pid=1649356 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g10_s70_b20/concurrency_16/server.log
+[2026-12-16 06:45:14] ready; inference-perf b4_tiered/g10_s70_b20 c=16 dur=900 warmup=300
+[2026-12-16 07:00:54] OK b4_tiered/g10_s70_b20/c16
+[2026-12-16 07:01:15] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 281G)
+[2026-12-16 07:01:15] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 07:01:15] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 07:01:15] server pid=1668855 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g40_s20_b40/concurrency_16/server.log
+[2026-12-16 07:03:23] ready; inference-perf b2_baseline/g40_s20_b40 c=16 dur=900 warmup=300
+[2026-12-16 07:19:02] OK b2_baseline/g40_s20_b40/c16
+[2026-12-16 07:19:22] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 273G)
+[2026-12-16 07:19:23] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 07:19:23] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 07:19:23] server pid=1672951 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g40_s20_b40/concurrency_16/server.log
+[2026-12-16 07:21:30] ready; inference-perf b4_tiered/g40_s20_b40 c=16 dur=900 warmup=300
+[2026-12-16 07:37:10] OK b4_tiered/g40_s20_b40/c16
+[2026-12-16 07:37:30] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 282G)
+[2026-12-16 07:37:31] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 07:37:31] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 07:37:31] server pid=1676581 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g50_s20_b30/concurrency_16/server.log
+[2026-12-16 07:39:38] ready; inference-perf b2_baseline/g50_s20_b30 c=16 dur=900 warmup=300
+[2026-12-16 07:55:18] OK b2_baseline/g50_s20_b30/c16
+[2026-12-16 07:55:38] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 278G)
+[2026-12-16 07:55:39] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 07:55:39] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 07:55:39] server pid=1680169 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g50_s20_b30/concurrency_16/server.log
+[2026-12-16 07:57:47] ready; inference-perf b4_tiered/g50_s20_b30 c=16 dur=900 warmup=300
+[2026-12-16 08:13:27] OK b4_tiered/g50_s20_b30/c16
+[2026-12-16 08:13:48] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 283G)
+[2026-12-16 08:13:48] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 08:13:48] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 08:13:48] server pid=1683782 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g60_s20_b20/concurrency_16/server.log
+[2026-12-16 08:15:56] ready; inference-perf b2_baseline/g60_s20_b20 c=16 dur=900 warmup=300
+[2026-12-16 08:31:35] OK b2_baseline/g60_s20_b20/c16
+[2026-12-16 08:31:55] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 256G)
+[2026-12-16 08:31:56] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 08:31:56] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 08:31:56] server pid=1689257 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g60_s20_b20/concurrency_16/server.log
+[2026-12-16 08:34:03] ready; inference-perf b4_tiered/g60_s20_b20 c=16 dur=900 warmup=300
+[2026-12-16 08:42:40] OK b4_tiered/g60_s20_b20/c16
+[2026-12-16 08:42:41] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 213G)
+[2026-12-16 08:42:42] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 08:42:42] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 08:42:42] server pid=1694031 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/server.log
+[2026-12-16 08:43:24] ERROR: server 1694031 died; see /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/server.log
+[2026-12-16 08:43:25] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 4.0K)
+[2026-12-16 08:43:25] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-16 08:43:25] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-16 08:43:25] server pid=1694996 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g30_s30_b40/concurrency_16/server.log
+[2026-12-16 08:44:23] ERROR: server 1694996 died; see /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g30_s30_b40/concurrency_16/server.log
+[2026-12-16 08:44:24] extracting results_bundle.json
+wrote /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/results_bundle.json (8/10 done)
+[2026-12-16 08:44:29] === mix sweep DONE WITH FAILURES ===

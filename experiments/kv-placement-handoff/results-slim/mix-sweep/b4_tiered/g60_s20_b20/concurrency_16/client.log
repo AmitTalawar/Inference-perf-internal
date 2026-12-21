@@ -1,0 +1,926 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-05 05:08:25,824 - inference_perf.config.config - INFO - Using configuration from: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/configs/b4_policy_g60_s20_b20.yaml
+2026-12-05 05:08:25,829 - inference_perf.config.config - INFO - Benchmarking with the following config:
+
+api:
+  type: chat
+  streaming: true
+  headers: null
+  slo_unit: null
+  slo_tpot_header: null
+  slo_ttft_header: null
+  response_format: null
+  session_id_header_key: null
+data:
+  type: weka_trace_replay
+  path: null
+  corpus_file_path: null
+  input_distribution: null
+  output_distribution: null
+  shared_prefix: null
+  multimodal: null
+  trace: null
+  otel_trace_replay: null
+  weka_trace_replay:
+    trace_files:
+    - /home/ubuntu/amit/Inference-perf-internal/data/fi_weka_1000.jsonl
+    num_dataset_entries: 100
+    duplicate_sessions_target: 100
+    min_events: 20
+    compiled_store_path: /home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+    compile_parallelism_mode: process
+    compile_workers: 32
+    compile_inflight_limit: 32
+    use_static_model: true
+    static_model_name: mistralai/Ministral-3-8B-Instruct-2512
+    default_block_size: 16
+    skip_invalid_files: true
+    clamp_substituted_output_to_recorded: true
+    tier_injection:
+      proportions:
+        gold: 0.6
+        silver: 0.2
+        bronze: 0.2
+      header_key: x-tier
+      sticky_header: x-session-sticky-nonexistent
+      transfer_params:
+        gold:
+          kv_load_tiers: []
+          kv_store_tiers: []
+          kv_eviction_priority: 2
+        silver:
+          kv_eviction_priority: 1
+          kv_exclusive_to_secondary: true
+        bronze:
+          kv_eviction_priority: 0
+          kv_exclusive_to_secondary: true
+  conversation_replay: null
+  visionarena: null
+load:
+  type: trace_session_replay
+  interval: 1.0
+  stages:
+  - !!python/object:inference_perf.config.loadgen.config.TraceSessionReplayLoadStage
+    __dict__:
+      concurrent_sessions: 16
+      session_rate: null
+      num_sessions: 100
+      duration: 900.0
+      warmup: 300.0
+      timeout: null
+    __pydantic_extra__: null
+    __pydantic_fields_set__: !!set
+      concurrent_sessions: null
+      warmup: null
+      duration: null
+      num_sessions: null
+    __pydantic_private__: null
+  sweep: null
+  num_workers: 64
+  worker_max_concurrency: 20000
+  worker_max_tcp_connections: 2500
+  trace: null
+  circuit_breakers: []
+  request_timeout: 3000000000
+  lora_traffic_split: null
+  base_seed: 1787548644060
+metrics: null
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true
+    per_adapter: true
+    per_adapter_stage: false
+    percentiles:
+    - 0.1
+    - 1.0
+    - 5.0
+    - 10.0
+    - 25.0
+    - 50.0
+    - 75.0
+    - 90.0
+    - 95.0
+    - 99.0
+    - 99.9
+    use_server_output_tokens: false
+    max_error_messages: 100
+  prometheus:
+    summary: true
+    per_stage: false
+  session_lifecycle:
+    summary: true
+    per_stage: true
+    per_session: false
+  goodput: null
+storage:
+  local_storage:
+    path: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16
+    report_file_prefix: null
+  google_cloud_storage: null
+  simple_storage_service: null
+server:
+  type: vllm
+  model_name: mistralai/Ministral-3-8B-Instruct-2512
+  base_url: http://localhost:8000
+  verify_ssl: false
+tokenizer:
+  pretrained_model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+  fix_mistral_regex: true
+circuit_breakers: null
+
+
+2026-12-05 05:08:25,830 - inference_perf.client.filestorage.local - INFO - Report files will be stored at: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-05 05:08:26,026 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-05 05:08:27,911 - inference_perf.client.modelserver.openai_client - WARNING - TLS certificate verification is disabled (server.verify_ssl=false). Do not use this against untrusted networks.
+2026-12-05 05:08:30,336 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: opening /home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+2026-12-05 05:08:30,337 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: identity ok path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100 codec=orjson.zst stored=152 tokenizer=mistralai/Ministral-3-8B-Instruct-2512 corpus=/home/ubuntu/amit/Inference-perf-internal/inference_perf/assets/shakespeare.txt corpus_bytes=5020475 base_seed=1787548644060 default_block_size=16 idle_gap_cap=60.0
+2026-12-05 05:08:30,337 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store full hit: skipping corpus tokenization and raw trace load; sampling 100 of 100 qualifying session(s) (stored=152 min_events=20) from /home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+2026-12-05 05:08:30,338 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: sampled 100 of 100 qualifying artifact(s) (stored=152 min_events=20) with base_seed=1787548644060
+2026-12-05 05:08:30,338 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: reading 100 session(s) workers=96 codec=orjson.zst path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+2026-12-05 05:08:48,174 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store full hit complete: loaded 100 session(s) headers=100 load_ms=17836
+2026-12-05 05:08:48,283 - inference_perf.datagen.replay_graph_session_datagen - INFO - Built replay schedule: 15432 events across 100 sessions (eager)
+2026-12-05 05:08:48,283 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Tier injection via header 'x-tier' over 100 session(s): {'bronze': 15, 'gold': 56, 'silver': 29} (shares: {'bronze': 0.15, 'gold': 0.56, 'silver': 0.29})
+2026-12-05 05:08:48,283 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Tier assignment map (json): {"wekatrace4_c2e6a99531c15109551bebc438897145": "silver", "wekatrace57_ada6b0051b1b4d2b388d6c06441d07ae": "gold", "wekatrace18_7681a41283cbc45e74e6201bc51712c8": "gold", "wekatrace92_24e31f63ba819d889419df4ccf4c0980": "gold", "wekatrace55_390f0db0f06ee590cd7d56ff9a2ec5c6": "gold", "wekatrace56_0e9ffb8fac69a2dc432c5721bb7438fe": "gold", "wekatrace6_ac018965dd7e55f9c512b24dc251e5e1": "gold", "wekatrace25_18649b564132770a4f4f5f7a1525bf29": "silver", "wekatrace70_906bd22ab6565daa504c253b7eb533fe": "gold", "wekatrace41_92e0e03c5fccc2735293753dc63b8734": "gold", "wekatrace37_f2596e5c2a1514f1f09faee30b4f6f60": "bronze", "wekatrace88_d4740ce2da6c62d3bbe350c6b27498c3": "gold", "wekatrace47_db2702cf773386a05d05fecbef1c4fbd": "gold", "wekatrace7_e3ae8dccfbea5c7115790796b2299b79": "silver", "wekatrace8_18d1d230256f7d1c4f5128fffb8e4974": "gold", "wekatrace58_9e3d779161cc528a5f31a9f08a37c3ba": "gold", "wekatrace5_d63fd59bdb9e9ad92b4314019478f305": "gold", "wekatrace90_cbae1b9f0d0846b8b72b0cccbaa49405": "silver", "wekatrace78_d0fa3399fd997fb3d28c09993dd0ddb4": "gold", "wekatrace42_32a4cc99d4f882f3674231e3c8f5d303": "gold", "wekatrace49_86dfbd29a0fc83e50fdf0ba79b686319": "gold", "wekatrace95_118f33e3c75c8607140d6c66049e4273": "gold", "wekatrace1_e287a5219ea16b32c5bed576169080a7": "gold", "wekatrace50_7f3ae5937e1b2a46b0340ac0efc8f5d7": "silver", "wekatrace54_ef0434f5bcf006ac363e184c560d456b": "silver", "wekatrace46_53f47deb86cfc118e139c5946030ffc5": "bronze", "wekatrace40_b734a65d49225a51fd305a34bee7694e": "gold", "wekatrace38_dd3a51509a1882e8eb65958d9dbcaaec": "gold", "wekatrace36_c54c82d546b8affe3b2f02fe20849e0b": "gold", "wekatrace29_f21be4947bae5d9dab8a8f03825dc86a": "bronze", "wekatrace64_603887508d9be21183fc267e6b25dcfd": "silver", "wekatrace80_729e6ba7e420d669ccf8f3be8fa2e423": "silver", "wekatrace28_16d5d171c7b702fc0bedab4b1dae9bff": "gold", "wekatrace30_950085501b6d689b84cec6331ad75b08": "bronze", "wekatrace39_3a4e284c1f9c3b4338694413aa19e482": "silver", "wekatrace96_aae5fc870e967560c963bf53d78839ab": "gold", "wekatrace76_284df2dd7567f31e4c1612f4c94322a5": "bronze", "wekatrace2_8ce2ce1c2587431dad7e41c271a604d4": "silver", "wekatrace10_6e249f132d1a6feed26d5f8974bfb926": "gold", "wekatrace82_b247851d716bd324bc57d85f6c87c08b": "gold", "wekatrace84_96b60291b606491ec23504fbd4b9bfab": "silver", "wekatrace75_820f4b9a2c4faee05bf6d04ce12af144": "gold", "wekatrace35_30999827fdffd64a46afb39142433b36": "gold", "wekatrace74_d3cf2b494fbb04a8d1850c2367f5fcdd": "gold", "wekatrace11_9d04a9cecb7461f34c4a5ad456d98895": "gold", "wekatrace27_462cc2bb0823c654d053ce19ce13f24a": "bronze", "wekatrace60_41f7740ae7c8658977c7a7b4a576c25c": "gold", "wekatrace15_3447aa4f9088033d21ca9b9a025535cb": "gold", "wekatrace68_9429d9b9de4e7c7990bebb4acc0b007a": "bronze", "wekatrace87_6b4ff4bb3fc797a71c4cf64c9d8ec71d": "silver", "wekatrace26_611ba7b525c899b32602f36e6d933db0": "bronze", "wekatrace13_8425bca0f9179c13823b2ce1fc9f0b69": "gold", "wekatrace69_2623eeba6dbcca620247158a66696364": "silver", "wekatrace0_1c7a4900e8880549cacae1257d96949a": "gold", "wekatrace98_b2884e896a2298ba0f998571f0f5956e": "gold", "wekatrace19_7f9f27b38a6cc8333f8f3f1096afc196": "gold", "wekatrace53_3a59be967709fe17d6ab40b5d0ed18fd": "silver", "wekatrace94_548604689a58202504576f242326b636": "gold", "wekatrace73_ae5e9893b44ea8f720be4038a379d4c0": "gold", "wekatrace45_5147d8357029549a74e54f4ba9af48fb": "silver", "wekatrace91_1816eafbdcb66c8e00a21380418c539b": "gold", "wekatrace21_4a8a1c5571ffc63636834a42f6d20207": "gold", "wekatrace9_f37690588c3a83aa5acdede7f12454fa": "silver", "wekatrace66_1dcf7bc89cddc9926c617e5f23982482": "bronze", "wekatrace62_7f50d5a1557525e0e5062fa9911541f5": "silver", "wekatrace48_873eabb22a4cbb7428e7f8485cc70268": "bronze", "wekatrace72_b5cd457b2ca22f85829ca90238476935": "silver", "wekatrace93_80eb2aeb8d108e96914669a5365e2b56": "gold", "wekatrace97_512fee42936c3cd2229704fa0e957929": "gold", "wekatrace99_077565cc86e64d0f457bb8dfdb0af839": "silver", "wekatrace23_c8cc09cbce3a1cd2cf9572b6b9a8b69a": "silver", "wekatrace77_27abf2ad4595632daad0772deddb3813": "gold", "wekatrace16_644d4f31e72c6a364ebbc761fcd4246e": "silver", "wekatrace86_dd61cc99371202af32b75b9f27c597bf": "gold", "wekatrace3_be999e5442369bcf8b01767098b61f85": "gold", "wekatrace22_38fd82c2b2f4693bcb97a6be528dccae": "silver", "wekatrace14_6089717c7ed53b1b127bc1267914a2f2": "gold", "wekatrace17_4f9990f9b0691176bc09e4654ac2925f": "bronze", "wekatrace34_fe6ab274dcb83bade53ec09495dbaca9": "silver", "wekatrace65_8b8533856a9a8b19ac19eb4df851e012": "silver", "wekatrace59_97a1c572e62eee47cb6d8bbd084ad98d": "gold", "wekatrace20_ef8f0c6327dbf3b29fb4185d4cb4d392": "bronze", "wekatrace67_4395cbe658af55e3ea6632df9b5fc28f": "bronze", "wekatrace81_9022ce9843d58884a93e4ee516eedd0d": "gold", "wekatrace79_528ba26b67a0d90fb25bf19e0b60dd28": "gold", "wekatrace61_93688bf8179f45754d1a021da4f9d825": "silver", "wekatrace33_50fd48f9bd926cc2d133e2ab9940e414": "gold", "wekatrace31_0db17066b9e72c9fb5aeac0a3bba432c": "gold", "wekatrace24_13726b50cf4f3da44d813691a8acab68": "gold", "wekatrace63_a88255f3ace88697d330d376701870d4": "bronze", "wekatrace32_a0918ef780619ba4eb47e663eca456ab": "gold", "wekatrace51_26b3e835fc1dc0d41af636b34005c880": "silver", "wekatrace85_33d80049a9da4f3897fc0c8a98044f37": "silver", "wekatrace43_aae741bd8527e4b75081a31f9fa6ed2d": "gold", "wekatrace71_58f60875691559999154f104831ab87b": "gold", "wekatrace12_890f861c4c9727f6b850d88686aa69b3": "silver", "wekatrace52_18e8ace3e3b0f901fe99f7a6348636f2": "bronze", "wekatrace89_2a0b15f546bdc08869878d8f4054da48": "gold", "wekatrace44_e5acf6d1be3880aa77b211be47feee05": "gold", "wekatrace83_c6ffed82cf4299040276abdaa9fdc93b": "silver"}
+2026-12-05 05:08:48,283 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka replay session headers enabled for 100 session(s) (store_full_hit=True)
+2026-12-05 05:08:54,627 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run started
+2026-12-05 05:08:54,628 - inference_perf.loadgen.load_generator - INFO - Session pool: concurrent_sessions=16, session_rate=None, duration=900.0, warmup=300.0, timeout=None, num_sessions=100 (corpus offset 0), total_sessions=100
+2026-12-05 05:08:54,629 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace4_c2e6a99531c15109551bebc438897145: 83 events
+2026-12-05 05:08:54,631 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace57_ada6b0051b1b4d2b388d6c06441d07ae: 24 events
+2026-12-05 05:08:54,633 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace18_7681a41283cbc45e74e6201bc51712c8: 92 events
+2026-12-05 05:08:54,636 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace92_24e31f63ba819d889419df4ccf4c0980: 79 events
+2026-12-05 05:08:54,639 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace55_390f0db0f06ee590cd7d56ff9a2ec5c6: 80 events
+2026-12-05 05:08:54,643 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace56_0e9ffb8fac69a2dc432c5721bb7438fe: 70 events
+2026-12-05 05:08:54,645 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace6_ac018965dd7e55f9c512b24dc251e5e1: 34 events
+2026-12-05 05:08:54,645 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace4_c2e6a99531c15109551bebc438897145 (session headers override global/static headers)
+2026-12-05 05:08:54,648 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace25_18649b564132770a4f4f5f7a1525bf29: 283 events
+2026-12-05 05:08:54,649 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace57_ada6b0051b1b4d2b388d6c06441d07ae (session headers override global/static headers)
+2026-12-05 05:08:54,651 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace70_906bd22ab6565daa504c253b7eb533fe: 296 events
+2026-12-05 05:08:54,651 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace18_7681a41283cbc45e74e6201bc51712c8 (session headers override global/static headers)
+2026-12-05 05:08:54,654 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace92_24e31f63ba819d889419df4ccf4c0980 (session headers override global/static headers)
+2026-12-05 05:08:54,654 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace41_92e0e03c5fccc2735293753dc63b8734: 78 events
+2026-12-05 05:08:54,658 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace55_390f0db0f06ee590cd7d56ff9a2ec5c6 (session headers override global/static headers)
+2026-12-05 05:08:54,658 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace37_f2596e5c2a1514f1f09faee30b4f6f60: 235 events
+2026-12-05 05:08:54,662 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace56_0e9ffb8fac69a2dc432c5721bb7438fe (session headers override global/static headers)
+2026-12-05 05:08:54,664 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace6_ac018965dd7e55f9c512b24dc251e5e1 (session headers override global/static headers)
+2026-12-05 05:08:54,668 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace25_18649b564132770a4f4f5f7a1525bf29 (session headers override global/static headers)
+2026-12-05 05:08:54,669 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace88_d4740ce2da6c62d3bbe350c6b27498c3: 211 events
+2026-12-05 05:08:54,673 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace41_92e0e03c5fccc2735293753dc63b8734 (session headers override global/static headers)
+2026-12-05 05:08:54,673 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace70_906bd22ab6565daa504c253b7eb533fe (session headers override global/static headers)
+2026-12-05 05:08:54,674 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace47_db2702cf773386a05d05fecbef1c4fbd: 65 events
+2026-12-05 05:08:54,677 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace7_e3ae8dccfbea5c7115790796b2299b79: 662 events
+2026-12-05 05:08:54,687 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace37_f2596e5c2a1514f1f09faee30b4f6f60 (session headers override global/static headers)
+2026-12-05 05:08:54,689 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace88_d4740ce2da6c62d3bbe350c6b27498c3 (session headers override global/static headers)
+2026-12-05 05:08:54,694 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace8_18d1d230256f7d1c4f5128fffb8e4974: 59 events
+2026-12-05 05:08:54,695 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace58_9e3d779161cc528a5f31a9f08a37c3ba: 152 events
+2026-12-05 05:08:54,703 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace47_db2702cf773386a05d05fecbef1c4fbd (session headers override global/static headers)
+2026-12-05 05:08:54,712 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace7_e3ae8dccfbea5c7115790796b2299b79 (session headers override global/static headers)
+2026-12-05 05:08:54,715 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace58_9e3d779161cc528a5f31a9f08a37c3ba (session headers override global/static headers)
+2026-12-05 05:08:54,722 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace8_18d1d230256f7d1c4f5128fffb8e4974 (session headers override global/static headers)
+2026-12-05 05:22:23,391 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace5_d63fd59bdb9e9ad92b4314019478f305: 64 events
+2026-12-05 05:22:23,406 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 5 session header(s) for session wekatrace5_d63fd59bdb9e9ad92b4314019478f305 (session headers override global/static headers)
+2026-12-05 05:23:54,629 - inference_perf.loadgen.load_generator - INFO - Stage 0: duration 900.0s reached (completed_sessions=1/100, active=16, peak_active=16, warmup=300.0s)
+2026-12-05 05:23:55,633 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run completed (actual_duration=901.0s, duration_configured=900.0, warmup=300.0, completed_sessions=1, peak_active=16, duration_reached=True)
+Overall Progress ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 1/1 0:00:00 0:15:01
+
+2026-12-05 05:23:56,648 - inference_perf.reportgen.base - INFO - Generating Reports...
+2026-12-05 05:23:59,157 - inference_perf.reportgen.base - INFO - Excluded 210/342 request(s) outside post-warmup measurement window(s)
+2026-12-05 05:24:01,372 - inference_perf.reportgen.base - INFO - Stage 0 lifecycle metrics: successes=132 failures=0 TTFT mean=38.315082008646144 ITL mean=0.04124089172995547 (measurement window warmup=300.0 duration=900.0)
+2026-12-05 05:24:01,385 - inference_perf.reportgen.base - WARNING - Prometheus Metrics Client is not configured or not of type PrometheusMetricsClient
+2026-12-05 05:24:01,418 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16/summary_lifecycle_metrics.json
+2026-12-05 05:24:01,418 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16/stage_0_lifecycle_metrics.json
+2026-12-05 05:24:02,193 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16/per_request_lifecycle_metrics.json
+2026-12-05 05:24:02,193 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16/summary_session_lifecycle_metrics.json
+2026-12-05 05:24:02,193 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16/stage_0_session_lifecycle_metrics.json
+2026-12-05 05:24:02,196 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep/b4_tiered/g60_s20_b20/concurrency_16/config.yaml
+=== START_SUMMARY ===
+{
+  "benchmark_time_seconds": 597.1715114059625,
+  "load_summary": {
+    "count": 132,
+    "schedule_delay": {
+      "mean": 552.508629311012,
+      "min": 0.019883197033777833,
+      "max": 835.5211833160138,
+      "p0.1": 39.73033515876578,
+      "p1": 303.26908495345384,
+      "p5": 309.0146043058252,
+      "p10": 331.0463176442194,
+      "p25": 413.6859416697407,
+      "median": 555.7846846540342,
+      "p75": 697.6263723244774,
+      "p90": 789.4304095833097,
+      "p95": 811.3991259722737,
+      "p99": 824.3858780098602,
+      "p99.9": 834.0717017920072
+    }
+  },
+  "successes": {
+    "count": 132,
+    "latency": {
+      "request_latency": {
+        "mean": 58.462762087634694,
+        "min": 16.848809520946816,
+        "max": 254.22557423601393,
+        "p0.1": 17.112021387933055,
+        "p1": 19.03908730903757,
+        "p5": 23.500265599309934,
+        "p10": 28.178816916304644,
+        "p25": 42.51553392354981,
+        "median": 52.00148274755338,
+        "p75": 66.95732376523665,
+        "p90": 77.83823186611991,
+        "p95": 115.84097068991976,
+        "p99": 178.98201579336305,
+        "p99.9": 245.27135766462033
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.35928560486608485,
+        "min": 0.04201698134899455,
+        "max": 1.9284150432130056,
+        "p0.1": 0.04213013544974464,
+        "p1": 0.0435662676491359,
+        "p5": 0.05248732421948553,
+        "p10": 0.07214505195793622,
+        "p25": 0.10410579609859098,
+        "median": 0.19452338602354963,
+        "p75": 0.40934213443624323,
+        "p90": 0.8780053925199532,
+        "p95": 1.2238094765944894,
+        "p99": 1.889103609094611,
+        "p99.9": 1.926404068473195
+      },
+      "time_per_output_token": {
+        "mean": 0.04053485481496695,
+        "min": 0.02754958940204233,
+        "max": 0.10639313334219255,
+        "p0.1": 0.02759742135289255,
+        "p1": 0.028081201130759497,
+        "p5": 0.029148543117827996,
+        "p10": 0.03124226105728358,
+        "p25": 0.034019593031954246,
+        "median": 0.0377421610124139,
+        "p75": 0.04301201665586907,
+        "p90": 0.05109718736415506,
+        "p95": 0.055412979973129634,
+        "p99": 0.09610109238008004,
+        "p99.9": 0.10514018007175975
+      },
+      "time_to_first_token": {
+        "mean": 38.315082008646144,
+        "min": 1.0995633299462497,
+        "max": 73.20287101506256,
+        "p0.1": 2.7380030129879014,
+        "p1": 13.830189955689711,
+        "p5": 16.80281108413474,
+        "p10": 19.468535404058642,
+        "p25": 26.26836856198497,
+        "median": 38.43288050952833,
+        "p75": 50.311564212985104,
+        "p90": 55.52210566261784,
+        "p95": 61.92973257646663,
+        "p99": 66.92813399133738,
+        "p99.9": 72.51340877155754
+      },
+      "inter_token_latency": {
+        "mean": 0.04124089172995547,
+        "min": 0.0,
+        "max": 5.827104351017624,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.026729587296722458,
+        "p10": 0.028105156589299442,
+        "p25": 0.030417603527894244,
+        "median": 0.03258143301354721,
+        "p75": 0.03469973351457156,
+        "p90": 0.03718494328204543,
+        "p95": 0.03873907397501171,
+        "p99": 0.30241664942470375,
+        "p99.9": 1.2106818505873673
+      }
+    },
+    "throughput": {
+      "input_tokens_per_sec": 17804.47458882889,
+      "output_tokens_per_sec": 107.28073723605351,
+      "total_tokens_per_sec": 17911.75532606494,
+      "requests_per_sec": 0.2210420247429808,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 313666.6439393939,
+      "min": 119824.0,
+      "max": 567801.0,
+      "p0.1": 119944.913,
+      "p1": 121753.57,
+      "p5": 130438.35,
+      "p10": 143786.5,
+      "p25": 214660.25,
+      "median": 337798.5,
+      "p75": 385037.75,
+      "p90": 485520.8000000001,
+      "p95": 516117.0,
+      "p99": 545203.09,
+      "p99.9": 565509.1550000005
+    },
+    "prompt_len": {
+      "mean": 80547.91666666667,
+      "min": 30992.0,
+      "max": 145357.0,
+      "p0.1": 31007.589,
+      "p1": 31358.38,
+      "p5": 33368.15,
+      "p10": 36762.2,
+      "p25": 54912.75,
+      "median": 86868.0,
+      "p75": 99391.75,
+      "p90": 124923.60000000002,
+      "p95": 132339.25,
+      "p99": 139924.22999999998,
+      "p99.9": 144802.3460000001
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 10638279.0,
+      "cached": 0.0,
+      "uncached": 10638279.0,
+      "mean": 80593.02272727272,
+      "min": 30998.0,
+      "max": 145404.0,
+      "p0.1": 31013.982,
+      "p1": 31367.69,
+      "p5": 33409.7,
+      "p10": 36793.4,
+      "p25": 54953.25,
+      "median": 86917.0,
+      "p75": 99425.5,
+      "p90": 124957.60000000002,
+      "p95": 132376.7,
+      "p99": 139967.3,
+      "p99.9": 144848.95300000013
+    },
+    "output_len": {
+      "mean": 485.34090909090907,
+      "min": 25.0,
+      "max": 5293.0,
+      "p0.1": 25.0,
+      "p1": 25.31,
+      "p5": 35.400000000000006,
+      "p10": 52.0,
+      "p25": 100.25,
+      "median": 246.0,
+      "p75": 509.25,
+      "p90": 897.1000000000005,
+      "p95": 1711.9999999999977,
+      "p99": 3689.8,
+      "p99.9": 5083.793000000045
+    },
+    "output_tokens": {
+      "total": 64065.0,
+      "mean": 485.34090909090907,
+      "min": 25.0,
+      "max": 5293.0,
+      "p0.1": 25.0,
+      "p1": 25.31,
+      "p5": 35.400000000000006,
+      "p10": 52.0,
+      "p25": 100.25,
+      "median": 246.0,
+      "p75": 509.25,
+      "p90": 897.1000000000005,
+      "p95": 1711.9999999999977,
+      "p99": 3689.8,
+      "p99.9": 5083.793000000045
+    },
+    "token_count_mismatches": 19
+  },
+  "failures": {
+    "count": 0,
+    "request_latency": null,
+    "prompt_len": null,
+    "by_label": {}
+  }
+}
+=== END_SUMMARY ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "actual_duration": 901.0041143894196,
+    "concurrent_sessions": 16,
+    "duration_configured": 900.0,
+    "warmup_configured": 300.0,
+    "timeout_configured": null,
+    "session_rate": null,
+    "measurement_window_sec": {
+      "start_offset": 300.0,
+      "end_offset": 900.0,
+      "length": 600.0
+    }
+  },
+  "benchmark_time_seconds": 597.1715114059625,
+  "load_summary": {
+    "count": 132,
+    "schedule_delay": {
+      "mean": 552.508629311012,
+      "min": 0.019883197033777833,
+      "max": 835.5211833160138,
+      "p0.1": 39.73033515876578,
+      "p1": 303.26908495345384,
+      "p5": 309.0146043058252,
+      "p10": 331.0463176442194,
+      "p25": 413.6859416697407,
+      "median": 555.7846846540342,
+      "p75": 697.6263723244774,
+      "p90": 789.4304095833097,
+      "p95": 811.3991259722737,
+      "p99": 824.3858780098602,
+      "p99.9": 834.0717017920072
+    },
+    "send_duration": 532.3681032740278,
+    "requested_rate": 0.0,
+    "achieved_rate": 0.24794873920546504,
+    "concurrency": 16
+  },
+  "successes": {
+    "count": 132,
+    "latency": {
+      "request_latency": {
+        "mean": 58.462762087634694,
+        "min": 16.848809520946816,
+        "max": 254.22557423601393,
+        "p0.1": 17.112021387933055,
+        "p1": 19.03908730903757,
+        "p5": 23.500265599309934,
+        "p10": 28.178816916304644,
+        "p25": 42.51553392354981,
+        "median": 52.00148274755338,
+        "p75": 66.95732376523665,
+        "p90": 77.83823186611991,
+        "p95": 115.84097068991976,
+        "p99": 178.98201579336305,
+        "p99.9": 245.27135766462033
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.35928560486608485,
+        "min": 0.04201698134899455,
+        "max": 1.9284150432130056,
+        "p0.1": 0.04213013544974464,
+        "p1": 0.0435662676491359,
+        "p5": 0.05248732421948553,
+        "p10": 0.07214505195793622,
+        "p25": 0.10410579609859098,
+        "median": 0.19452338602354963,
+        "p75": 0.40934213443624323,
+        "p90": 0.8780053925199532,
+        "p95": 1.2238094765944894,
+        "p99": 1.889103609094611,
+        "p99.9": 1.926404068473195
+      },
+      "time_per_output_token": {
+        "mean": 0.04053485481496695,
+        "min": 0.02754958940204233,
+        "max": 0.10639313334219255,
+        "p0.1": 0.02759742135289255,
+        "p1": 0.028081201130759497,
+        "p5": 0.029148543117827996,
+        "p10": 0.03124226105728358,
+        "p25": 0.034019593031954246,
+        "median": 0.0377421610124139,
+        "p75": 0.04301201665586907,
+        "p90": 0.05109718736415506,
+        "p95": 0.055412979973129634,
+        "p99": 0.09610109238008004,
+        "p99.9": 0.10514018007175975
+      },
+      "time_to_first_token": {
+        "mean": 38.315082008646144,
+        "min": 1.0995633299462497,
+        "max": 73.20287101506256,
+        "p0.1": 2.7380030129879014,
+        "p1": 13.830189955689711,
+        "p5": 16.80281108413474,
+        "p10": 19.468535404058642,
+        "p25": 26.26836856198497,
+        "median": 38.43288050952833,
+        "p75": 50.311564212985104,
+        "p90": 55.52210566261784,
+        "p95": 61.92973257646663,
+        "p99": 66.92813399133738,
+        "p99.9": 72.51340877155754
+      },
+      "inter_token_latency": {
+        "mean": 0.04124089172995547,
+        "min": 0.0,
+        "max": 5.827104351017624,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.026729587296722458,
+        "p10": 0.028105156589299442,
+        "p25": 0.030417603527894244,
+        "median": 0.03258143301354721,
+        "p75": 0.03469973351457156,
+        "p90": 0.03718494328204543,
+        "p95": 0.03873907397501171,
+        "p99": 0.30241664942470375,
+        "p99.9": 1.2106818505873673
+      }
+    },
+    "throughput": {
+      "input_tokens_per_sec": 17804.47458882889,
+      "output_tokens_per_sec": 107.28073723605351,
+      "total_tokens_per_sec": 17911.75532606494,
+      "requests_per_sec": 0.2210420247429808,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 313666.6439393939,
+      "min": 119824.0,
+      "max": 567801.0,
+      "p0.1": 119944.913,
+      "p1": 121753.57,
+      "p5": 130438.35,
+      "p10": 143786.5,
+      "p25": 214660.25,
+      "median": 337798.5,
+      "p75": 385037.75,
+      "p90": 485520.8000000001,
+      "p95": 516117.0,
+      "p99": 545203.09,
+      "p99.9": 565509.1550000005
+    },
+    "prompt_len": {
+      "mean": 80547.91666666667,
+      "min": 30992.0,
+      "max": 145357.0,
+      "p0.1": 31007.589,
+      "p1": 31358.38,
+      "p5": 33368.15,
+      "p10": 36762.2,
+      "p25": 54912.75,
+      "median": 86868.0,
+      "p75": 99391.75,
+      "p90": 124923.60000000002,
+      "p95": 132339.25,
+      "p99": 139924.22999999998,
+      "p99.9": 144802.3460000001
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 10638279.0,
+      "cached": 0.0,
+      "uncached": 10638279.0,
+      "mean": 80593.02272727272,
+      "min": 30998.0,
+      "max": 145404.0,
+      "p0.1": 31013.982,
+      "p1": 31367.69,
+      "p5": 33409.7,
+      "p10": 36793.4,
+      "p25": 54953.25,
+      "median": 86917.0,
+      "p75": 99425.5,
+      "p90": 124957.60000000002,
+      "p95": 132376.7,
+      "p99": 139967.3,
+      "p99.9": 144848.95300000013
+    },
+    "output_len": {
+      "mean": 485.34090909090907,
+      "min": 25.0,
+      "max": 5293.0,
+      "p0.1": 25.0,
+      "p1": 25.31,
+      "p5": 35.400000000000006,
+      "p10": 52.0,
+      "p25": 100.25,
+      "median": 246.0,
+      "p75": 509.25,
+      "p90": 897.1000000000005,
+      "p95": 1711.9999999999977,
+      "p99": 3689.8,
+      "p99.9": 5083.793000000045
+    },
+    "output_tokens": {
+      "total": 64065.0,
+      "mean": 485.34090909090907,
+      "min": 25.0,
+      "max": 5293.0,
+      "p0.1": 25.0,
+      "p1": 25.31,
+      "p5": 35.400000000000006,
+      "p10": 52.0,
+      "p25": 100.25,
+      "median": 246.0,
+      "p75": 509.25,
+      "p90": 897.1000000000005,
+      "p95": 1711.9999999999977,
+      "p99": 3689.8,
+      "p99.9": 5083.793000000045
+    },
+    "token_count_mismatches": 19
+  },
+  "failures": {
+    "count": 0,
+    "request_latency": null,
+    "prompt_len": null,
+    "by_label": {}
+  }
+}
+=== END_STAGE_0 ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "timeout_configured": null,
+    "duration_configured": 900.0,
+    "warmup_configured": 300.0,
+    "actual_duration": 901.0041143894196,
+    "concurrent_sessions": 16,
+    "session_rate": null,
+    "exit_reason": "duration_reached"
+  },
+  "num_sessions": 1,
+  "num_sessions_succeeded": 1,
+  "num_sessions_failed": 0,
+  "total_events": 24,
+  "total_events_completed": 24,
+  "total_events_cancelled": 0,
+  "sessions_with_recorded_substitution": 0,
+  "total_recorded_substitutions": {
+    "count": 0,
+    "messages": []
+  },
+  "sessions_per_second": 0.0012364636263092871,
+  "session_duration_sec": {
+    "mean": 808.7581217288971,
+    "min": 808.7581217288971,
+    "max": 808.7581217288971,
+    "p0.1": 808.7581217288971,
+    "p1": 808.7581217288971,
+    "p5": 808.7581217288971,
+    "p10": 808.7581217288971,
+    "p25": 808.7581217288971,
+    "median": 808.7581217288971,
+    "p75": 808.7581217288971,
+    "p90": 808.7581217288971,
+    "p95": 808.7581217288971,
+    "p99": 808.7581217288971,
+    "p99.9": 808.7581217288971
+  },
+  "num_events": {
+    "mean": 24.0,
+    "min": 24.0,
+    "max": 24.0,
+    "p0.1": 24.0,
+    "p1": 24.0,
+    "p5": 24.0,
+    "p10": 24.0,
+    "p25": 24.0,
+    "median": 24.0,
+    "p75": 24.0,
+    "p90": 24.0,
+    "p95": 24.0,
+    "p99": 24.0,
+    "p99.9": 24.0
+  },
+  "num_events_cancelled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p0.1": 0.0,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "p99.9": 0.0
+  },
+  "total_input_tokens": {
+    "mean": 845096.0,
+    "min": 845096.0,
+    "max": 845096.0,
+    "p0.1": 845096.0,
+    "p1": 845096.0,
+    "p5": 845096.0,
+    "p10": 845096.0,
+    "p25": 845096.0,
+    "median": 845096.0,
+    "p75": 845096.0,
+    "p90": 845096.0,
+    "p95": 845096.0,
+    "p99": 845096.0,
+    "p99.9": 845096.0
+  },
+  "total_output_tokens": {
+    "mean": 4963.0,
+    "min": 4963.0,
+    "max": 4963.0,
+    "p0.1": 4963.0,
+    "p1": 4963.0,
+    "p5": 4963.0,
+    "p10": 4963.0,
+    "p25": 4963.0,
+    "median": 4963.0,
+    "p75": 4963.0,
+    "p90": 4963.0,
+    "p95": 4963.0,
+    "p99": 4963.0,
+    "p99.9": 4963.0
+  }
+}
+=== END_STAGE_0 ===
+                         Throughput and Goodput Summary                         
+┏━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃       ┃          ┃ Achiev… ┃    Error ┃       ┃      In ┃      Out ┃     Tot ┃
+┃ Stage ┃ Req Rate ┃    Rate ┃     Rate ┃ Req/s ┃ Tokens… ┃ Tokens/s ┃ Tokens… ┃
+┡━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│     0 │      0.0 │     0.2 │     0.0% │   0.2 │ 17804.5 │    107.3 │ 17911.8 │
+└───────┴──────────┴─────────┴──────────┴───────┴─────────┴──────────┴─────────┘
+                          Request & Token Latency (ms)                          
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃   Req ┃   Req ┃   Req ┃       ┃       ┃       ┃       ┃       ┃      ┃
+┃       ┃   Lat ┃   Lat ┃   Lat ┃  TTFT ┃  TTFT ┃  TTFT ┃   ITL ┃   ITL ┃  ITL ┃
+┃ Stage ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃  P90 ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │ 5846… │ 5200… │ 7783… │ 3831… │ 3843… │ 5552… │  41.2 │  32.6 │ 37.2 │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                          Token Generation Speed (ms)                           
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃       ┃           ┃          ┃          ┃ Norm TPOT ┃ Norm TPOT ┃  Norm TPOT ┃
+┃ Stage ┃ TPOT Mean ┃ TPOT Med ┃ TPOT P90 ┃      Mean ┃       Med ┃        P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│     0 │      40.5 │     37.7 │     51.1 │     359.3 │     194.5 │      878.0 │
+└───────┴───────────┴──────────┴──────────┴───────────┴───────────┴────────────┘
+                            Token Length Aggregates                             
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃    Prompt ┃    Prompt ┃    Prompt ┃    Output ┃   Output ┃    Output ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │   80547.9 │   86868.0 │  124923.6 │     485.3 │    246.0 │     897.1 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                                Session Summary                                 
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃  Bad ┃
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃ Tool ┃
+┃       ┃       ┃ Total ┃       ┃       ┃ Error ┃ Total ┃ Even… ┃ Even… ┃ Cal… ┃
+┃ Stage ┃ Sess… ┃ Sess… ┃ Succ… ┃ Fail… ┃     % ┃ Even… ┃ Comp… ┃ Canc… ┃ Sub… ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │  0.00 │     1 │     1 │     0 │  0.0% │    24 │    24 │     0 │    0 │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                           Session Duration & Events                            
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃  Duration ┃  Duration ┃  Duration ┃    Events ┃   Events ┃    Events ┃
+┃ Stage ┃  Mean (s) ┃   Med (s) ┃   P90 (s) ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │    808.76 │    808.76 │    808.76 │      24.0 │     24.0 │      24.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                       Session Token Totals (per session)                       
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃       ┃        In ┃        In ┃        In ┃       Out ┃       Out ┃      Out ┃
+┃       ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃ Tok/Sess ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃       Med ┃      P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│     0 │  845096.0 │  845096.0 │  845096.0 │    4963.0 │    4963.0 │   4963.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+Request Error Summary
+┏━━━━━━━┳━━━━━━━━━━━┓
+┃ Stage ┃ Successes ┃
+┡━━━━━━━╇━━━━━━━━━━━┩
+│     0 │       132 │
+└───────┴───────────┘

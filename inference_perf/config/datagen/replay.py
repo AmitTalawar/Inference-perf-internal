@@ -316,10 +316,12 @@ class TierInjectionConfig(StrictBaseModel):
         False,
         description=(
             "When True, each request's kv_transfer_params combine the session "
-            "tier with a per-call phase inferred from trace finish_reason / "
-            "ask-user tools: hot → keep DRAM (exclusive=False, priority "
-            "tier_base+3); paused → exclusive-drop eligible (exclusive=True, "
-            "priority=tier_base). Requires GraphCall.attributes from a v2+ "
+            "tier with a per-call phase. Dialect is auto-detected: "
+            "FreeInference uses finish_reason / ask-user tools; SemiAnalysis "
+            "Weka CC uses stop / output_types (tool_use→hot, end_turn→paused). "
+            "hot → keep DRAM (exclusive=False, priority tier_base+3); "
+            "paused → exclusive-drop eligible (exclusive=True, "
+            "priority=tier_base). Requires GraphCall.attributes from a v3+ "
             "compiled store (or a fresh compile)."
         ),
     )

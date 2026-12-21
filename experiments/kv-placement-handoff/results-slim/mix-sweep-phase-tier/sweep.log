@@ -1,0 +1,66 @@
+[2026-12-09 08:25:27] === mix sweep START === policies='b2_baseline b4_tiered' mixes='10,70,20 40,20,40 50,20,30 60,20,20 30,30,40' concs='16'
+[2026-12-09 08:25:27] generating configs into /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/configs
+[2026-12-09 08:25:27] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 4.0K)
+[2026-12-09 08:25:27] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 08:25:27] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 08:25:27] server pid=1077400 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b2_baseline/g10_s70_b20/concurrency_16/server.log
+[2026-12-09 08:27:43] ready; inference-perf b2_baseline/g10_s70_b20 c=16 dur=900 warmup=300
+[2026-12-09 08:49:54] OK b2_baseline/g10_s70_b20/c16
+[2026-12-09 08:50:15] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 275G)
+[2026-12-09 08:50:16] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 08:50:16] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 08:50:16] server pid=1089847 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b4_tiered/g10_s70_b20/concurrency_16/server.log
+[2026-12-09 08:52:24] ready; inference-perf b4_tiered/g10_s70_b20 c=16 dur=900 warmup=300
+[2026-12-09 08:59:42] OK b4_tiered/g10_s70_b20/c16
+[2026-12-09 09:00:03] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 211G)
+[2026-12-09 09:00:03] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 09:00:03] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 09:00:03] server pid=1099008 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b2_baseline/g40_s20_b40/concurrency_16/server.log
+[2026-12-09 09:00:42] ERROR: server 1099008 died; see /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b2_baseline/g40_s20_b40/concurrency_16/server.log
+[2026-12-09 09:03:45] WARN: GPU memory not drained (used=69812 MiB)
+[2026-12-09 09:06:48] WARN: GPU memory not drained (used=69812 MiB)
+[2026-12-09 09:06:48] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 4.0K)
+[2026-12-09 09:06:48] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 09:06:48] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 09:06:48] server pid=1107683 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b4_tiered/g40_s20_b40/concurrency_16/server.log
+[2026-12-09 09:07:31] ERROR: server 1107683 died; see /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b4_tiered/g40_s20_b40/concurrency_16/server.log
+[2026-12-09 09:10:34] WARN: GPU memory not drained (used=69812 MiB)
+[2026-12-09 09:12:42] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 4.0K)
+[2026-12-09 09:12:42] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 09:12:42] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 09:12:42] server pid=1114485 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b2_baseline/g50_s20_b30/concurrency_16/server.log
+[2026-12-09 09:14:50] ready; inference-perf b2_baseline/g50_s20_b30 c=16 dur=900 warmup=300
+[2026-12-09 09:31:08] OK b2_baseline/g50_s20_b30/c16
+[2026-12-09 09:31:10] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 274G)
+[2026-12-09 09:31:10] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 09:31:10] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 09:31:10] server pid=1126718 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b4_tiered/g50_s20_b30/concurrency_16/server.log
+[2026-12-09 09:33:18] ready; inference-perf b4_tiered/g50_s20_b30 c=16 dur=900 warmup=300
+[2026-12-09 09:49:10] OK b4_tiered/g50_s20_b30/c16
+[2026-12-09 09:49:30] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 274G)
+[2026-12-09 09:49:31] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 09:49:31] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 09:49:31] server pid=1137868 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b2_baseline/g60_s20_b20/concurrency_16/server.log
+[2026-12-09 09:51:38] ready; inference-perf b2_baseline/g60_s20_b20 c=16 dur=900 warmup=300
+[2026-12-09 10:07:31] OK b2_baseline/g60_s20_b20/c16
+[2026-12-09 10:07:52] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 296G)
+[2026-12-09 10:07:53] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 10:07:53] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 10:07:53] server pid=1150418 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b4_tiered/g60_s20_b20/concurrency_16/server.log
+[2026-12-09 10:10:00] ready; inference-perf b4_tiered/g60_s20_b20 c=16 dur=900 warmup=300
+[2026-12-09 10:25:52] OK b4_tiered/g60_s20_b20/c16
+[2026-12-09 10:26:12] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 276G)
+[2026-12-09 10:26:13] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 10:26:13] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 10:26:13] server pid=1159498 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/server.log
+[2026-12-09 10:28:20] ready; inference-perf b2_baseline/g30_s30_b40 c=16 dur=900 warmup=300
+[2026-12-09 10:44:12] OK b2_baseline/g30_s30_b40/c16
+[2026-12-09 10:44:33] SSD wipe: removing /home/ubuntu/offload/fi-mix-ssd (was 276G)
+[2026-12-09 10:44:33] SSD wipe: recreated /home/ubuntu/offload/fi-mix-ssd (now 4.0K)
+[2026-12-09 10:44:33] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-09 10:44:33] server pid=1165899 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b4_tiered/g30_s30_b40/concurrency_16/server.log
+[2026-12-09 10:46:40] ready; inference-perf b4_tiered/g30_s30_b40 c=16 dur=900 warmup=300
+[2026-12-09 11:02:34] OK b4_tiered/g30_s30_b40/c16
+[2026-12-09 11:02:35] extracting results_bundle.json
+wrote /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/results_bundle.json (8/10 done)
+[2026-12-09 11:02:41] === mix sweep DONE WITH FAILURES ===

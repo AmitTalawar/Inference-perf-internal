@@ -1,0 +1,5 @@
+[2026-12-21 04:29:34] waiting for GPU to free (other compute apps)
+[2026-12-21 04:29:34] still busy: apps=1 used_mib=35007; sleep 60
+[2026-12-21 04:30:34] still busy: apps=1 used_mib=35005; sleep 60
+[2026-12-21 04:31:34] still busy: apps=1 used_mib=38649; sleep 60
+[2026-12-21 04:32:32] waiter killed by user request; ShadowKV left running

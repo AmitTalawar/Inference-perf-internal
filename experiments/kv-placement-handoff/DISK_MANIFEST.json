@@ -1,0 +1,44 @@
+[
+  {
+    "path": "/home/ubuntu/amit/Inference-perf-internal/benchmarks",
+    "exists": true,
+    "bytes": 7683152328,
+    "note": "Full sweep cell outputs incl. per_request (~7GB+)"
+  },
+  {
+    "path": "/home/ubuntu/amit/Inference-perf-internal/data",
+    "exists": true,
+    "bytes": 38825234988,
+    "note": "Trace dumps + compiled stores (~37GB); regenerable from HF/local"
+  },
+  {
+    "path": "/home/ubuntu/offload/weka-cc-mix-ssd",
+    "exists": true,
+    "bytes": 300257642736,
+    "note": "SSD KV tier residue \u2014 regenerable, wipe before runs"
+  },
+  {
+    "path": "/home/ubuntu/offload/fi-mix-ssd",
+    "exists": true,
+    "bytes": 294410782960,
+    "note": "FI SSD tier residue \u2014 regenerable"
+  },
+  {
+    "path": "/home/ubuntu/.cursor/projects/home-ubuntu-amit-vllm/canvases",
+    "exists": true,
+    "bytes": 548205,
+    "note": "Live Cursor canvases"
+  },
+  {
+    "path": "/home/ubuntu/.cursor/projects/home-ubuntu-amit-vllm/agent-transcripts/537c9914-2642-42f9-b43e-5402873265ac",
+    "exists": true,
+    "bytes": 4239438,
+    "note": "This chat transcript + compaction"
+  },
+  {
+    "path": "/home/ubuntu/amit/vllm",
+    "exists": true,
+    "bytes": 23255821443,
+    "note": "vLLM fork with tiered_lru / phase+tier policy"
+  }
+]

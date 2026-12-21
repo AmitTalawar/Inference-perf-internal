@@ -1,0 +1,43 @@
+[2026-12-18 04:30:57] waiting for GPU memory.used < 5000 MiB (and port 8000 free)
+[2026-12-18 04:30:57] still busy used=84587MiB port_busy=0; sleep 60
+[2026-12-18 04:31:57] still busy used=84587MiB port_busy=0; sleep 60
+[2026-12-18 04:32:57] still busy used=84587MiB port_busy=0; sleep 60
+[2026-12-18 04:33:57] GPU free (used=0 MiB); starting retries
+[2026-12-18 04:33:57] cleared failed cell dirs for retry
+[2026-12-18 04:33:57] === retry subset policies='b4_tiered' mixes='60,20,20' ===
+[2026-12-18 04:57:13] subset rc=0
+[2026-12-18 04:57:13] === retry subset policies='b2_baseline b4_tiered' mixes='30,30,40' ===
+[2026-12-18 05:33:36] subset rc=0
+wrote /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/results_bundle.json (10/10 done)
+[2026-12-18 05:33:42] === retry DONE ok ===
+al/benchmarks/mix-sweep-weka-cc-phase-tier/configs
+g60_s20_b20
+[2026-12-18 04:33:59] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 4.0K)
+[2026-12-18 04:33:59] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-18 04:33:59] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-18 04:33:59] server pid=1821652 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g60_s20_b20/concurrency_16/server.log
+[2026-12-18 04:36:19] ready; inference-perf b4_tiered/g60_s20_b20 c=16 dur=900 warmup=300
+[2026-12-18 04:54:52] WARN: GPU memory not drained (used=20822 MiB)
+[2026-12-18 04:54:52] OK b4_tiered/g60_s20_b20/c16
+[2026-12-18 04:57:07] extracting results_bundle.json
+wrote /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/results_bundle.json (8/8 done)
+[2026-12-18 04:57:13] === mix sweep DONE (all cells ok) ===
+[2026-12-18 04:57:13] === mix sweep START === policies='b2_baseline b4_tiered' mixes='30,30,40' concs='16'
+[2026-12-18 04:57:13] template=/home/ubuntu/amit/Inference-perf-internal/weka-cc-mistral-100-tiered.yaml ssd=/home/ubuntu/offload/weka-cc-mix-ssd
+[2026-12-18 04:57:13] generating configs into /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/configs
+g30_s30_b40
+[2026-12-18 04:57:22] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 243G)
+[2026-12-18 04:57:22] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-18 04:57:22] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-18 04:57:22] server pid=1840418 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/server.log
+[2026-12-18 04:59:33] ready; inference-perf b2_baseline/g30_s30_b40 c=16 dur=900 warmup=300
+[2026-12-18 05:15:14] OK b2_baseline/g30_s30_b40/c16
+[2026-12-18 05:15:35] SSD wipe: removing /home/ubuntu/offload/weka-cc-mix-ssd (was 281G)
+[2026-12-18 05:15:35] SSD wipe: recreated /home/ubuntu/offload/weka-cc-mix-ssd (now 4.0K)
+[2026-12-18 05:15:35] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/weka-cc-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-18 05:15:35] server pid=1850996 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b4_tiered/g30_s30_b40/concurrency_16/server.log
+[2026-12-18 05:17:48] ready; inference-perf b4_tiered/g30_s30_b40 c=16 dur=900 warmup=300
+[2026-12-18 05:33:28] OK b4_tiered/g30_s30_b40/c16
+[2026-12-18 05:33:29] extracting results_bundle.json
+wrote /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/results_bundle.json (10/10 done)
+[2026-12-18 05:33:36] === mix sweep DONE (all cells ok) ===

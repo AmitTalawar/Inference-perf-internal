@@ -1,0 +1,6 @@
+[06:30:58] === placement baseline sweep START === backends='b4_tiered' concs='16'
+[06:31:18] starting vLLM (b4_tiered)  kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-baseline-ssd","locality":"LOCAL"}]}}'
+[06:31:18] server pid=567335, log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b4_tiered/concurrency_16/server.log
+[06:33:24] server ready; running inference-perf b4_tiered c=16 (dur=900s warmup=300s)
+[06:49:14] OK b4_tiered c=16 (rc=0)
+[06:49:15] === placement baseline sweep DONE ===

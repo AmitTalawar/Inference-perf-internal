@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="Exp 1 — Cache hit rate (B0 GPU / B1–B2 external)">
+<rect width="100%" height="100%" fill="white"/>
+<text x="360.0" y="22" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#222">Exp 1 — Cache hit rate (B0 GPU / B1–B2 external)</text>
+<text x="16" y="152.0" text-anchor="middle" transform="rotate(-90 16,152.0)" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#444">Hit rate (%)</text>
+<line x1="58" y1="262.0" x2="702" y2="262.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="265.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">0</text>
+<line x1="58" y1="207.0" x2="702" y2="207.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="210.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">27.5</text>
+<line x1="58" y1="152.0" x2="702" y2="152.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="155.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">55</text>
+<line x1="58" y1="97.0" x2="702" y2="97.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="100.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">82.5</text>
+<line x1="58" y1="42.0" x2="702" y2="42.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="45.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">110</text>
+<rect x="151.0" y="134.8" width="42.0" height="127.2" fill="#4C78A8"/>
+<text x="172.0" y="131.8" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">63.6</text>
+<rect x="198.0" y="78.6" width="42.0" height="183.4" fill="#F58518"/>
+<text x="219.0" y="75.6" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">91.7</text>
+<rect x="245.0" y="76.4" width="42.0" height="185.6" fill="#54A24B"/>
+<text x="266.0" y="73.4" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">92.8</text>
+<text x="219.0" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333">c8</text>
+<rect x="473.0" y="220.0" width="42.0" height="42.0" fill="#4C78A8"/>
+<text x="494.0" y="217.0" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">21</text>
+<rect x="520.0" y="112.8" width="42.0" height="149.2" fill="#F58518"/>
+<text x="541.0" y="109.8" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">74.6</text>
+<rect x="567.0" y="82.8" width="42.0" height="179.2" fill="#54A24B"/>
+<text x="588.0" y="79.8" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="9" fill="#222">89.6</text>
+<text x="541.0" y="280" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#333">c16</text>
+<line x1="58" y1="262" x2="702" y2="262" stroke="#888"/>
+<rect x="58" y="295" width="10" height="10" fill="#4C78A8"/>
+<text x="72" y="304" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">B0 (GPU)</text>
+<rect x="146" y="295" width="10" height="10" fill="#F58518"/>
+<text x="160" y="304" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">B1 (ext)</text>
+<rect x="234" y="295" width="10" height="10" fill="#54A24B"/>
+<text x="248" y="304" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">B2 (ext)</text>
+</svg>

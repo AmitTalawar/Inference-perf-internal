@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-label="Exp 3 — B4 per-tier TTFT median @ c8">
+<rect width="100%" height="100%" fill="white"/>
+<text x="280.0" y="22" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#222">Exp 3 — B4 per-tier TTFT median @ c8</text>
+<text x="16" y="147.0" text-anchor="middle" transform="rotate(-90 16,147.0)" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#444">TTFT median (s)</text>
+<line x1="58" y1="252.0" x2="542" y2="252.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="255.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">0</text>
+<line x1="58" y1="199.5" x2="542" y2="199.5" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="202.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">4.012</text>
+<line x1="58" y1="147.0" x2="542" y2="147.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="150.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">8.024</text>
+<line x1="58" y1="94.5" x2="542" y2="94.5" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="97.5" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">12.036</text>
+<line x1="58" y1="42.0" x2="542" y2="42.0" stroke="#ddd" stroke-dasharray="3,3"/>
+<text x="50" y="45.0" text-anchor="end" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#666">16.048</text>
+<rect x="103.7" y="193.1" width="70.0" height="58.9" fill="#D4A017"/>
+<text x="138.7" y="189.1" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#222">4.5</text>
+<text x="138.7" y="268" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">gold</text>
+<rect x="265.0" y="198.3" width="70.0" height="53.7" fill="#7F8C8D"/>
+<text x="300.0" y="194.3" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#222">4.1</text>
+<text x="300.0" y="268" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">silver</text>
+<rect x="426.3" y="74.0" width="70.0" height="178.0" fill="#A0522D"/>
+<text x="461.3" y="70.0" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#222">13.6</text>
+<text x="461.3" y="268" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" fill="#333">bronze</text>
+<line x1="58" y1="252" x2="542" y2="252" stroke="#888"/>
+</svg>

@@ -1,0 +1,1079 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-11-24 09:29:12,485 - inference_perf.config.config - INFO - Using configuration from: /home/ubuntu/amit/Inference-perf-internal/free-inf-mistral-100.yaml
+2026-11-24 09:29:12,490 - inference_perf.config.config - INFO - Benchmarking with the following config:
+
+api:
+  type: chat
+  streaming: true
+  headers: null
+  slo_unit: null
+  slo_tpot_header: null
+  slo_ttft_header: null
+  response_format: null
+  session_id_header_key: null
+data:
+  type: weka_trace_replay
+  path: null
+  corpus_file_path: null
+  input_distribution: null
+  output_distribution: null
+  shared_prefix: null
+  multimodal: null
+  trace: null
+  otel_trace_replay: null
+  weka_trace_replay:
+    trace_files:
+    - /home/ubuntu/amit/Inference-perf-internal/data/fi_weka_1000.jsonl
+    num_dataset_entries: 100
+    duplicate_sessions_target: 100
+    min_events: 20
+    compiled_store_path: /home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+    compile_parallelism_mode: process
+    compile_workers: 32
+    compile_inflight_limit: 32
+    use_static_model: true
+    static_model_name: mistralai/Ministral-3-8B-Instruct-2512
+    default_block_size: 16
+    skip_invalid_files: true
+    clamp_substituted_output_to_recorded: true
+  conversation_replay: null
+  visionarena: null
+load:
+  type: trace_session_replay
+  interval: 1.0
+  stages:
+  - !!python/object:inference_perf.config.loadgen.config.TraceSessionReplayLoadStage
+    __dict__:
+      concurrent_sessions: 16
+      session_rate: null
+      num_sessions: 100
+      duration: 900.0
+      warmup: 300.0
+      timeout: null
+    __pydantic_extra__: null
+    __pydantic_fields_set__: !!set
+      num_sessions: null
+      concurrent_sessions: null
+      duration: null
+      warmup: null
+    __pydantic_private__: null
+  sweep: null
+  num_workers: 64
+  worker_max_concurrency: 20000
+  worker_max_tcp_connections: 2500
+  trace: null
+  circuit_breakers: []
+  request_timeout: 3000000000
+  lora_traffic_split: null
+  base_seed: 1787548644060
+metrics: null
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true
+    per_adapter: true
+    per_adapter_stage: false
+    percentiles:
+    - 0.1
+    - 1.0
+    - 5.0
+    - 10.0
+    - 25.0
+    - 50.0
+    - 75.0
+    - 90.0
+    - 95.0
+    - 99.0
+    - 99.9
+    use_server_output_tokens: false
+    max_error_messages: 100
+  prometheus:
+    summary: true
+    per_stage: false
+  session_lifecycle:
+    summary: true
+    per_stage: true
+    per_session: false
+  goodput: null
+storage:
+  local_storage:
+    path: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16
+    report_file_prefix: null
+  google_cloud_storage: null
+  simple_storage_service: null
+server:
+  type: vllm
+  model_name: mistralai/Ministral-3-8B-Instruct-2512
+  base_url: http://localhost:8000
+  verify_ssl: false
+tokenizer:
+  pretrained_model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+  fix_mistral_regex: true
+circuit_breakers: null
+
+
+2026-11-24 09:29:12,490 - inference_perf.client.filestorage.local - INFO - Report files will be stored at: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-24 09:29:12,699 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-24 09:29:14,951 - inference_perf.client.modelserver.openai_client - WARNING - TLS certificate verification is disabled (server.verify_ssl=false). Do not use this against untrusted networks.
+2026-11-24 09:29:17,576 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: opening /home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+2026-11-24 09:29:17,577 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: identity ok path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100 codec=orjson.zst stored=152 tokenizer=mistralai/Ministral-3-8B-Instruct-2512 corpus=/home/ubuntu/amit/Inference-perf-internal/inference_perf/assets/shakespeare.txt corpus_bytes=5020475 base_seed=1787548644060 default_block_size=16 idle_gap_cap=60.0
+2026-11-24 09:29:17,578 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store full hit: skipping corpus tokenization and raw trace load; sampling 100 of 100 qualifying session(s) (stored=152 min_events=20) from /home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+2026-11-24 09:29:17,578 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: sampled 100 of 100 qualifying artifact(s) (stored=152 min_events=20) with base_seed=1787548644060
+2026-11-24 09:29:17,578 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: reading 100 session(s) workers=96 codec=orjson.zst path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-fi-mistral-100
+2026-11-24 09:29:35,434 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store full hit complete: loaded 100 session(s) headers=100 load_ms=17855
+2026-11-24 09:29:35,550 - inference_perf.datagen.replay_graph_session_datagen - INFO - Built replay schedule: 15432 events across 100 sessions (eager)
+2026-11-24 09:29:35,550 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka replay session headers enabled for 100 session(s) (store_full_hit=True)
+2026-11-24 09:29:42,553 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run started
+2026-11-24 09:29:42,555 - inference_perf.loadgen.load_generator - INFO - Session pool: concurrent_sessions=16, session_rate=None, duration=900.0, warmup=300.0, timeout=None, num_sessions=100 (corpus offset 0), total_sessions=100
+2026-11-24 09:29:42,555 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace4_c2e6a99531c15109551bebc438897145: 83 events
+2026-11-24 09:29:42,558 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace57_ada6b0051b1b4d2b388d6c06441d07ae: 24 events
+2026-11-24 09:29:42,563 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace18_7681a41283cbc45e74e6201bc51712c8: 92 events
+2026-11-24 09:29:42,565 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace92_24e31f63ba819d889419df4ccf4c0980: 79 events
+2026-11-24 09:29:42,568 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace55_390f0db0f06ee590cd7d56ff9a2ec5c6: 80 events
+2026-11-24 09:29:42,569 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace56_0e9ffb8fac69a2dc432c5721bb7438fe: 70 events
+2026-11-24 09:29:42,571 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace6_ac018965dd7e55f9c512b24dc251e5e1: 34 events
+2026-11-24 09:29:42,573 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace25_18649b564132770a4f4f5f7a1525bf29: 283 events
+2026-11-24 09:29:42,574 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace4_c2e6a99531c15109551bebc438897145 (session headers override global/static headers)
+2026-11-24 09:29:42,578 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace57_ada6b0051b1b4d2b388d6c06441d07ae (session headers override global/static headers)
+2026-11-24 09:29:42,578 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace70_906bd22ab6565daa504c253b7eb533fe: 296 events
+2026-11-24 09:29:42,583 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace41_92e0e03c5fccc2735293753dc63b8734: 78 events
+2026-11-24 09:29:42,584 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace18_7681a41283cbc45e74e6201bc51712c8 (session headers override global/static headers)
+2026-11-24 09:29:42,584 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace92_24e31f63ba819d889419df4ccf4c0980 (session headers override global/static headers)
+2026-11-24 09:29:42,585 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace37_f2596e5c2a1514f1f09faee30b4f6f60: 235 events
+2026-11-24 09:29:42,586 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace56_0e9ffb8fac69a2dc432c5721bb7438fe (session headers override global/static headers)
+2026-11-24 09:29:42,589 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace6_ac018965dd7e55f9c512b24dc251e5e1 (session headers override global/static headers)
+2026-11-24 09:29:42,591 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace88_d4740ce2da6c62d3bbe350c6b27498c3: 211 events
+2026-11-24 09:29:42,594 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace47_db2702cf773386a05d05fecbef1c4fbd: 65 events
+2026-11-24 09:29:42,594 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace25_18649b564132770a4f4f5f7a1525bf29 (session headers override global/static headers)
+2026-11-24 09:29:42,596 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace7_e3ae8dccfbea5c7115790796b2299b79: 662 events
+2026-11-24 09:29:42,599 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace70_906bd22ab6565daa504c253b7eb533fe (session headers override global/static headers)
+2026-11-24 09:29:42,604 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace37_f2596e5c2a1514f1f09faee30b4f6f60 (session headers override global/static headers)
+2026-11-24 09:29:42,611 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace8_18d1d230256f7d1c4f5128fffb8e4974: 59 events
+2026-11-24 09:29:42,611 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace58_9e3d779161cc528a5f31a9f08a37c3ba: 152 events
+2026-11-24 09:29:42,611 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace88_d4740ce2da6c62d3bbe350c6b27498c3 (session headers override global/static headers)
+2026-11-24 09:29:42,617 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace47_db2702cf773386a05d05fecbef1c4fbd (session headers override global/static headers)
+2026-11-24 09:29:42,628 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace7_e3ae8dccfbea5c7115790796b2299b79 (session headers override global/static headers)
+2026-11-24 09:29:42,633 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace58_9e3d779161cc528a5f31a9f08a37c3ba (session headers override global/static headers)
+2026-11-24 09:29:43,157 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace8_18d1d230256f7d1c4f5128fffb8e4974 (session headers override global/static headers)
+2026-11-24 09:29:43,339 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace55_390f0db0f06ee590cd7d56ff9a2ec5c6 (session headers override global/static headers)
+2026-11-24 09:29:43,893 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace41_92e0e03c5fccc2735293753dc63b8734 (session headers override global/static headers)
+2026-11-24 09:43:23,427 - inference_perf.client.modelserver.openai_client - ERROR - Client error during request:
+Traceback (most recent call last):
+  File "/home/ubuntu/amit/Inference-perf-internal/inference_perf/client/modelserver/openai_client.py", line 476, in process_request
+    async with self.session.post(self.client.uri + data.get_route(), headers=headers, data=request_data) as resp:
+               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/amit/Inference-perf-internal/.venv/lib/python3.14/site-packages/aiohttp/client.py", line 1756, in __aenter__
+    self._resp: _RetType_co = await self._coro
+                              ^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/amit/Inference-perf-internal/.venv/lib/python3.14/site-packages/aiohttp/client.py", line 900, in _request
+    resp = await handler(req)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/amit/Inference-perf-internal/.venv/lib/python3.14/site-packages/aiohttp/client.py", line 878, in _connect_and_send_request
+    await resp.start(conn)
+  File "/home/ubuntu/amit/Inference-perf-internal/.venv/lib/python3.14/site-packages/aiohttp/client_reqrep.py", line 745, in start
+    message, payload = await protocol.read()  # type: ignore[union-attr]
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/amit/Inference-perf-internal/.venv/lib/python3.14/site-packages/aiohttp/streams.py", line 716, in read
+    await self._waiter
+aiohttp.client_exceptions.ServerDisconnectedError: Server disconnected
+2026-11-24 09:43:23,430 - inference_perf.datagen.replay_graph_session_datagen - ERROR - Request failed for event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_023_parent_turn_23: ServerDisconnectedError: Server disconnected
+2026-11-24 09:43:23,431 - inference_perf.datagen.replay_graph_session_datagen - INFO - Session wekatrace18_7681a41283cbc45e74e6201bc51712c8 failure notification sent to main process (cancelled_events=68)
+2026-11-24 09:43:23,431 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_024_parent_turn_24 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_025_parent_turn_25 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_026_parent_turn_26 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_027_parent_turn_27 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_028_parent_turn_28 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_029_parent_turn_29 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_030_parent_turn_30 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_031_parent_turn_31 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_032_parent_turn_32 skipping — predecessor failed
+2026-11-24 09:43:23,432 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_033_parent_turn_33 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_034_parent_turn_34 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_035_parent_turn_35 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_036_parent_turn_36 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_037_parent_turn_37 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_038_parent_turn_38 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_039_parent_turn_39 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_040_parent_turn_40 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_041_parent_turn_41 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_042_parent_turn_42 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_043_parent_turn_43 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_044_parent_turn_44 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_045_parent_turn_45 skipping — predecessor failed
+2026-11-24 09:43:23,433 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_046_parent_turn_46 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_047_parent_turn_47 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_048_parent_turn_48 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_049_parent_turn_49 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_050_parent_turn_50 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_051_parent_turn_51 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_052_parent_turn_52 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_053_parent_turn_53 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_054_parent_turn_54 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace5_d63fd59bdb9e9ad92b4314019478f305: 64 events
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_055_parent_turn_55 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_056_parent_turn_56 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_057_parent_turn_57 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_058_parent_turn_58 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_059_parent_turn_59 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_060_parent_turn_60 skipping — predecessor failed
+2026-11-24 09:43:23,434 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_061_parent_turn_61 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_062_parent_turn_62 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_063_parent_turn_63 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_064_parent_turn_64 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_065_parent_turn_65 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_066_parent_turn_66 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_067_parent_turn_67 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_068_parent_turn_68 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_069_parent_turn_69 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_070_parent_turn_70 skipping — predecessor failed
+2026-11-24 09:43:23,435 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_071_parent_turn_71 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_072_parent_turn_72 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_073_parent_turn_73 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_074_parent_turn_74 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_075_parent_turn_75 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_076_parent_turn_76 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_077_parent_turn_77 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_078_parent_turn_78 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_079_parent_turn_79 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_080_parent_turn_80 skipping — predecessor failed
+2026-11-24 09:43:23,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_081_parent_turn_81 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_082_parent_turn_82 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_083_parent_turn_83 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_084_parent_turn_84 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_085_parent_turn_85 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_086_parent_turn_86 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_087_parent_turn_87 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_088_parent_turn_88 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_089_parent_turn_89 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_090_parent_turn_90 skipping — predecessor failed
+2026-11-24 09:43:23,437 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace18_7681a41283cbc45e74e6201bc51712c8:event_091_parent_turn_91 skipping — predecessor failed
+2026-11-24 09:43:23,449 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 4 session header(s) for session wekatrace5_d63fd59bdb9e9ad92b4314019478f305 (session headers override global/static headers)
+2026-11-24 09:44:42,555 - inference_perf.loadgen.load_generator - INFO - Stage 0: duration 900.0s reached (completed_sessions=1/100, active=16, peak_active=16, warmup=300.0s)
+2026-11-24 09:44:43,558 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run completed (actual_duration=901.0s, duration_configured=900.0, warmup=300.0, completed_sessions=1, peak_active=16, duration_reached=True)
+Overall Progress ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 1/1 0:00:00 0:15:01
+
+2026-11-24 09:44:44,572 - inference_perf.reportgen.base - INFO - Generating Reports...
+2026-11-24 09:44:47,245 - inference_perf.reportgen.base - INFO - Excluded 199/315 request(s) outside post-warmup measurement window(s)
+2026-11-24 09:44:49,195 - inference_perf.reportgen.base - INFO - Stage 0 lifecycle metrics: successes=115 failures=1 TTFT mean=42.989340202817395 ITL mean=0.04992915066122473 (measurement window warmup=300.0 duration=900.0)
+2026-11-24 09:44:49,207 - inference_perf.reportgen.base - WARNING - Prometheus Metrics Client is not configured or not of type PrometheusMetricsClient
+2026-11-24 09:44:49,239 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16/summary_lifecycle_metrics.json
+2026-11-24 09:44:49,239 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16/stage_0_lifecycle_metrics.json
+2026-11-24 09:44:49,903 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16/per_request_lifecycle_metrics.json
+2026-11-24 09:44:49,904 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16/summary_session_lifecycle_metrics.json
+2026-11-24 09:44:49,904 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16/stage_0_session_lifecycle_metrics.json
+2026-11-24 09:44:49,907 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b1_cpu/concurrency_16/config.yaml
+=== START_SUMMARY ===
+{
+  "benchmark_time_seconds": 597.4458856949996,
+  "load_summary": {
+    "count": 116,
+    "schedule_delay": {
+      "mean": 506.5558864521552,
+      "min": 0.019681636999848706,
+      "max": 825.121676753,
+      "p0.1": 34.83783168390487,
+      "p1": 302.88970764965006,
+      "p5": 305.23647853099976,
+      "p10": 312.761367435,
+      "p25": 353.4150299642498,
+      "median": 490.41829108549973,
+      "p75": 655.5246437330005,
+      "p90": 750.4645311664999,
+      "p95": 777.2053919452499,
+      "p99": 820.3738749769498,
+      "p99.9": 824.631718594395
+    }
+  },
+  "successes": {
+    "count": 115,
+    "latency": {
+      "request_latency": {
+        "mean": 67.01547737834781,
+        "min": 7.3010937009999,
+        "max": 343.26722631799976,
+        "p0.1": 7.539737166675891,
+        "p1": 9.453583783959884,
+        "p5": 17.006157461900102,
+        "p10": 20.927211421799804,
+        "p25": 44.3416303314998,
+        "median": 63.51712847100043,
+        "p75": 78.34905804100026,
+        "p90": 99.72673703659987,
+        "p95": 132.19239326879983,
+        "p99": 226.7008306665606,
+        "p99.9": 330.87091298207696
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.3989052018123978,
+        "min": 0.0485984793219381,
+        "max": 2.204332343038459,
+        "p0.1": 0.048763743005990866,
+        "p1": 0.05011180396646601,
+        "p5": 0.055871103551067634,
+        "p10": 0.0705005417606112,
+        "p25": 0.12093662232879918,
+        "median": 0.1975037926063849,
+        "p75": 0.5403882481506695,
+        "p90": 0.8884041046782204,
+        "p95": 1.2455491702688455,
+        "p99": 2.1520945028701046,
+        "p99.9": 2.2015434270884575
+      },
+      "time_per_output_token": {
+        "mean": 0.05129022646870347,
+        "min": 0.028524046526327812,
+        "max": 0.17266285049999683,
+        "p0.1": 0.0285417608556464,
+        "p1": 0.028907888261268718,
+        "p5": 0.03208975514272598,
+        "p10": 0.03382133575658639,
+        "p25": 0.03625692133177556,
+        "median": 0.04145683161046495,
+        "p75": 0.05514858177451971,
+        "p90": 0.0838610193250529,
+        "p95": 0.09936866514543839,
+        "p99": 0.1342533606988469,
+        "p99.9": 0.16861441201089414
+      },
+      "time_to_first_token": {
+        "mean": 42.989340202817395,
+        "min": 2.588057908999872,
+        "max": 80.76392298100018,
+        "p0.1": 2.8528191654678796,
+        "p1": 4.96027292047992,
+        "p5": 7.945159021800191,
+        "p10": 12.612881581599868,
+        "p25": 28.26687015900052,
+        "median": 48.44111631800024,
+        "p75": 57.882749953500024,
+        "p90": 67.13767974859967,
+        "p95": 69.63683580160041,
+        "p99": 76.73676393037965,
+        "p99.9": 80.30980545524815
+      },
+      "inter_token_latency": {
+        "mean": 0.04992915066122473,
+        "min": 0.0,
+        "max": 8.28622532099962,
+        "p0.1": 0.0,
+        "p1": 0.021154255280525832,
+        "p5": 0.028683735100094053,
+        "p10": 0.029682879000392858,
+        "p25": 0.03190362850000383,
+        "median": 0.03398719300002995,
+        "p75": 0.03515831100003197,
+        "p90": 0.03649302900048497,
+        "p95": 0.038371152400395646,
+        "p99": 0.7087840973795937,
+        "p99.9": 1.3315235340600433
+      }
+    },
+    "throughput": {
+      "input_tokens_per_sec": 15238.131549620608,
+      "output_tokens_per_sec": 92.09034879535115,
+      "total_tokens_per_sec": 15330.221898415959,
+      "requests_per_sec": 0.1924860522994853,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 309613.2,
+      "min": 119775.0,
+      "max": 566157.0,
+      "p0.1": 119879.424,
+      "p1": 121098.26,
+      "p5": 130311.7,
+      "p10": 143865.2,
+      "p25": 211362.5,
+      "median": 328693.0,
+      "p75": 382273.5,
+      "p90": 496018.4,
+      "p95": 514384.9,
+      "p99": 547261.46,
+      "p99.9": 564161.8860000002
+    },
+    "prompt_len": {
+      "mean": 79164.86086956522,
+      "min": 30992.0,
+      "max": 145142.0,
+      "p0.1": 31006.022,
+      "p1": 31189.9,
+      "p5": 33330.8,
+      "p10": 36890.8,
+      "p25": 53937.5,
+      "median": 84718.0,
+      "p75": 98731.5,
+      "p90": 124366.20000000003,
+      "p95": 131324.7,
+      "p99": 140351.66,
+      "p99.9": 144660.23600000003
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 9108978.0,
+      "cached": 0.0,
+      "uncached": 9108978.0,
+      "mean": 79208.50434782609,
+      "min": 30997.0,
+      "max": 145190.0,
+      "p0.1": 31011.25,
+      "p1": 31201.1,
+      "p5": 33373.2,
+      "p10": 36924.2,
+      "p25": 53972.5,
+      "median": 84765.0,
+      "p75": 98751.0,
+      "p90": 124401.40000000002,
+      "p95": 131368.3,
+      "p99": 140396.24,
+      "p99.9": 144707.89400000003
+    },
+    "output_len": {
+      "mean": 478.4260869565217,
+      "min": 25.0,
+      "max": 6797.0,
+      "p0.1": 25.0,
+      "p1": 25.14,
+      "p5": 27.7,
+      "p10": 49.8,
+      "p25": 97.0,
+      "median": 222.0,
+      "p75": 510.5,
+      "p90": 862.4000000000009,
+      "p95": 1579.2999999999997,
+      "p99": 3661.02,
+      "p99.9": 6441.206000000031
+    },
+    "output_tokens": {
+      "total": 55019.0,
+      "mean": 478.4260869565217,
+      "min": 25.0,
+      "max": 6797.0,
+      "p0.1": 25.0,
+      "p1": 25.14,
+      "p5": 27.7,
+      "p10": 49.8,
+      "p25": 97.0,
+      "median": 222.0,
+      "p75": 510.5,
+      "p90": 862.4000000000009,
+      "p95": 1579.2999999999997,
+      "p99": 3661.02,
+      "p99.9": 6441.206000000031
+    },
+    "token_count_mismatches": 11
+  },
+  "failures": {
+    "count": 1,
+    "request_latency": {
+      "mean": 0.0031835790005061426,
+      "min": 0.0031835790005061426,
+      "max": 0.0031835790005061426,
+      "p0.1": 0.0031835790005061426,
+      "p1": 0.0031835790005061426,
+      "p5": 0.0031835790005061426,
+      "p10": 0.0031835790005061426,
+      "p25": 0.0031835790005061426,
+      "median": 0.0031835790005061426,
+      "p75": 0.0031835790005061426,
+      "p90": 0.0031835790005061426,
+      "p95": 0.0031835790005061426,
+      "p99": 0.0031835790005061426,
+      "p99.9": 0.0031835790005061426
+    },
+    "prompt_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "by_label": {
+      "Connection Error": {
+        "count": 1,
+        "messages": [
+          {
+            "message": "Server disconnected",
+            "session_ids": [
+              "wekatrace18_7681a41283cbc45e74e6201bc51712c8"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+=== END_SUMMARY ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "actual_duration": 901.0037746429443,
+    "concurrent_sessions": 16,
+    "duration_configured": 900.0,
+    "warmup_configured": 300.0,
+    "timeout_configured": null,
+    "session_rate": null,
+    "measurement_window_sec": {
+      "start_offset": 300.0,
+      "end_offset": 899.9999999999995,
+      "length": 599.9999999999995
+    }
+  },
+  "benchmark_time_seconds": 597.4458856949996,
+  "load_summary": {
+    "count": 116,
+    "schedule_delay": {
+      "mean": 506.5558864521552,
+      "min": 0.019681636999848706,
+      "max": 825.121676753,
+      "p0.1": 34.83783168390487,
+      "p1": 302.88970764965006,
+      "p5": 305.23647853099976,
+      "p10": 312.761367435,
+      "p25": 353.4150299642498,
+      "median": 490.41829108549973,
+      "p75": 655.5246437330005,
+      "p90": 750.4645311664999,
+      "p95": 777.2053919452499,
+      "p99": 820.3738749769498,
+      "p99.9": 824.631718594395
+    },
+    "send_duration": 522.3396726589999,
+    "requested_rate": 0.0,
+    "achieved_rate": 0.2220777131660235,
+    "concurrency": 16
+  },
+  "successes": {
+    "count": 115,
+    "latency": {
+      "request_latency": {
+        "mean": 67.01547737834781,
+        "min": 7.3010937009999,
+        "max": 343.26722631799976,
+        "p0.1": 7.539737166675891,
+        "p1": 9.453583783959884,
+        "p5": 17.006157461900102,
+        "p10": 20.927211421799804,
+        "p25": 44.3416303314998,
+        "median": 63.51712847100043,
+        "p75": 78.34905804100026,
+        "p90": 99.72673703659987,
+        "p95": 132.19239326879983,
+        "p99": 226.7008306665606,
+        "p99.9": 330.87091298207696
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.3989052018123978,
+        "min": 0.0485984793219381,
+        "max": 2.204332343038459,
+        "p0.1": 0.048763743005990866,
+        "p1": 0.05011180396646601,
+        "p5": 0.055871103551067634,
+        "p10": 0.0705005417606112,
+        "p25": 0.12093662232879918,
+        "median": 0.1975037926063849,
+        "p75": 0.5403882481506695,
+        "p90": 0.8884041046782204,
+        "p95": 1.2455491702688455,
+        "p99": 2.1520945028701046,
+        "p99.9": 2.2015434270884575
+      },
+      "time_per_output_token": {
+        "mean": 0.05129022646870347,
+        "min": 0.028524046526327812,
+        "max": 0.17266285049999683,
+        "p0.1": 0.0285417608556464,
+        "p1": 0.028907888261268718,
+        "p5": 0.03208975514272598,
+        "p10": 0.03382133575658639,
+        "p25": 0.03625692133177556,
+        "median": 0.04145683161046495,
+        "p75": 0.05514858177451971,
+        "p90": 0.0838610193250529,
+        "p95": 0.09936866514543839,
+        "p99": 0.1342533606988469,
+        "p99.9": 0.16861441201089414
+      },
+      "time_to_first_token": {
+        "mean": 42.989340202817395,
+        "min": 2.588057908999872,
+        "max": 80.76392298100018,
+        "p0.1": 2.8528191654678796,
+        "p1": 4.96027292047992,
+        "p5": 7.945159021800191,
+        "p10": 12.612881581599868,
+        "p25": 28.26687015900052,
+        "median": 48.44111631800024,
+        "p75": 57.882749953500024,
+        "p90": 67.13767974859967,
+        "p95": 69.63683580160041,
+        "p99": 76.73676393037965,
+        "p99.9": 80.30980545524815
+      },
+      "inter_token_latency": {
+        "mean": 0.04992915066122473,
+        "min": 0.0,
+        "max": 8.28622532099962,
+        "p0.1": 0.0,
+        "p1": 0.021154255280525832,
+        "p5": 0.028683735100094053,
+        "p10": 0.029682879000392858,
+        "p25": 0.03190362850000383,
+        "median": 0.03398719300002995,
+        "p75": 0.03515831100003197,
+        "p90": 0.03649302900048497,
+        "p95": 0.038371152400395646,
+        "p99": 0.7087840973795937,
+        "p99.9": 1.3315235340600433
+      }
+    },
+    "throughput": {
+      "input_tokens_per_sec": 15238.131549620608,
+      "output_tokens_per_sec": 92.09034879535115,
+      "total_tokens_per_sec": 15330.221898415959,
+      "requests_per_sec": 0.1924860522994853,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 309613.2,
+      "min": 119775.0,
+      "max": 566157.0,
+      "p0.1": 119879.424,
+      "p1": 121098.26,
+      "p5": 130311.7,
+      "p10": 143865.2,
+      "p25": 211362.5,
+      "median": 328693.0,
+      "p75": 382273.5,
+      "p90": 496018.4,
+      "p95": 514384.9,
+      "p99": 547261.46,
+      "p99.9": 564161.8860000002
+    },
+    "prompt_len": {
+      "mean": 79164.86086956522,
+      "min": 30992.0,
+      "max": 145142.0,
+      "p0.1": 31006.022,
+      "p1": 31189.9,
+      "p5": 33330.8,
+      "p10": 36890.8,
+      "p25": 53937.5,
+      "median": 84718.0,
+      "p75": 98731.5,
+      "p90": 124366.20000000003,
+      "p95": 131324.7,
+      "p99": 140351.66,
+      "p99.9": 144660.23600000003
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 9108978.0,
+      "cached": 0.0,
+      "uncached": 9108978.0,
+      "mean": 79208.50434782609,
+      "min": 30997.0,
+      "max": 145190.0,
+      "p0.1": 31011.25,
+      "p1": 31201.1,
+      "p5": 33373.2,
+      "p10": 36924.2,
+      "p25": 53972.5,
+      "median": 84765.0,
+      "p75": 98751.0,
+      "p90": 124401.40000000002,
+      "p95": 131368.3,
+      "p99": 140396.24,
+      "p99.9": 144707.89400000003
+    },
+    "output_len": {
+      "mean": 478.4260869565217,
+      "min": 25.0,
+      "max": 6797.0,
+      "p0.1": 25.0,
+      "p1": 25.14,
+      "p5": 27.7,
+      "p10": 49.8,
+      "p25": 97.0,
+      "median": 222.0,
+      "p75": 510.5,
+      "p90": 862.4000000000009,
+      "p95": 1579.2999999999997,
+      "p99": 3661.02,
+      "p99.9": 6441.206000000031
+    },
+    "output_tokens": {
+      "total": 55019.0,
+      "mean": 478.4260869565217,
+      "min": 25.0,
+      "max": 6797.0,
+      "p0.1": 25.0,
+      "p1": 25.14,
+      "p5": 27.7,
+      "p10": 49.8,
+      "p25": 97.0,
+      "median": 222.0,
+      "p75": 510.5,
+      "p90": 862.4000000000009,
+      "p95": 1579.2999999999997,
+      "p99": 3661.02,
+      "p99.9": 6441.206000000031
+    },
+    "token_count_mismatches": 11
+  },
+  "failures": {
+    "count": 1,
+    "request_latency": {
+      "mean": 0.0031835790005061426,
+      "min": 0.0031835790005061426,
+      "max": 0.0031835790005061426,
+      "p0.1": 0.0031835790005061426,
+      "p1": 0.0031835790005061426,
+      "p5": 0.0031835790005061426,
+      "p10": 0.0031835790005061426,
+      "p25": 0.0031835790005061426,
+      "median": 0.0031835790005061426,
+      "p75": 0.0031835790005061426,
+      "p90": 0.0031835790005061426,
+      "p95": 0.0031835790005061426,
+      "p99": 0.0031835790005061426,
+      "p99.9": 0.0031835790005061426
+    },
+    "prompt_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "by_label": {
+      "Connection Error": {
+        "count": 1,
+        "messages": [
+          {
+            "message": "Server disconnected",
+            "session_ids": [
+              "wekatrace18_7681a41283cbc45e74e6201bc51712c8"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+=== END_STAGE_0 ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "timeout_configured": null,
+    "duration_configured": 900.0,
+    "warmup_configured": 300.0,
+    "actual_duration": 901.0037746429443,
+    "concurrent_sessions": 16,
+    "session_rate": null,
+    "exit_reason": "duration_reached"
+  },
+  "num_sessions": 1,
+  "num_sessions_succeeded": 0,
+  "num_sessions_failed": 1,
+  "total_events": 92,
+  "total_events_completed": 23,
+  "total_events_cancelled": 68,
+  "sessions_with_recorded_substitution": 0,
+  "total_recorded_substitutions": {
+    "count": 0,
+    "messages": []
+  },
+  "sessions_per_second": 0.0012182211191274022,
+  "session_duration_sec": {
+    "mean": 820.8690395355225,
+    "min": 820.8690395355225,
+    "max": 820.8690395355225,
+    "p0.1": 820.8690395355225,
+    "p1": 820.8690395355225,
+    "p5": 820.8690395355225,
+    "p10": 820.8690395355225,
+    "p25": 820.8690395355225,
+    "median": 820.8690395355225,
+    "p75": 820.8690395355225,
+    "p90": 820.8690395355225,
+    "p95": 820.8690395355225,
+    "p99": 820.8690395355225,
+    "p99.9": 820.8690395355225
+  },
+  "num_events": {
+    "mean": 92.0,
+    "min": 92.0,
+    "max": 92.0,
+    "p0.1": 92.0,
+    "p1": 92.0,
+    "p5": 92.0,
+    "p10": 92.0,
+    "p25": 92.0,
+    "median": 92.0,
+    "p75": 92.0,
+    "p90": 92.0,
+    "p95": 92.0,
+    "p99": 92.0,
+    "p99.9": 92.0
+  },
+  "num_events_cancelled": {
+    "mean": 68.0,
+    "min": 68.0,
+    "max": 68.0,
+    "p0.1": 68.0,
+    "p1": 68.0,
+    "p5": 68.0,
+    "p10": 68.0,
+    "p25": 68.0,
+    "median": 68.0,
+    "p75": 68.0,
+    "p90": 68.0,
+    "p95": 68.0,
+    "p99": 68.0,
+    "p99.9": 68.0
+  },
+  "total_input_tokens": {
+    "mean": 1221757.0,
+    "min": 1221757.0,
+    "max": 1221757.0,
+    "p0.1": 1221757.0,
+    "p1": 1221757.0,
+    "p5": 1221757.0,
+    "p10": 1221757.0,
+    "p25": 1221757.0,
+    "median": 1221757.0,
+    "p75": 1221757.0,
+    "p90": 1221757.0,
+    "p95": 1221757.0,
+    "p99": 1221757.0,
+    "p99.9": 1221757.0
+  },
+  "total_output_tokens": {
+    "mean": 3303.0,
+    "min": 3303.0,
+    "max": 3303.0,
+    "p0.1": 3303.0,
+    "p1": 3303.0,
+    "p5": 3303.0,
+    "p10": 3303.0,
+    "p25": 3303.0,
+    "median": 3303.0,
+    "p75": 3303.0,
+    "p90": 3303.0,
+    "p95": 3303.0,
+    "p99": 3303.0,
+    "p99.9": 3303.0
+  }
+}
+=== END_STAGE_0 ===
+                         Throughput and Goodput Summary                         
+┏━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃       ┃          ┃ Achiev… ┃    Error ┃       ┃      In ┃      Out ┃     Tot ┃
+┃ Stage ┃ Req Rate ┃    Rate ┃     Rate ┃ Req/s ┃ Tokens… ┃ Tokens/s ┃ Tokens… ┃
+┡━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│     0 │      0.0 │     0.2 │     0.9% │   0.2 │ 15238.1 │     92.1 │ 15330.2 │
+└───────┴──────────┴─────────┴──────────┴───────┴─────────┴──────────┴─────────┘
+                          Request & Token Latency (ms)                          
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃   Req ┃   Req ┃   Req ┃       ┃       ┃       ┃       ┃       ┃      ┃
+┃       ┃   Lat ┃   Lat ┃   Lat ┃  TTFT ┃  TTFT ┃  TTFT ┃   ITL ┃   ITL ┃  ITL ┃
+┃ Stage ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃  P90 ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │ 6701… │ 6351… │ 9972… │ 4298… │ 4844… │ 6713… │  49.9 │  34.0 │ 36.5 │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                          Token Generation Speed (ms)                           
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃       ┃           ┃          ┃          ┃ Norm TPOT ┃ Norm TPOT ┃  Norm TPOT ┃
+┃ Stage ┃ TPOT Mean ┃ TPOT Med ┃ TPOT P90 ┃      Mean ┃       Med ┃        P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│     0 │      51.3 │     41.5 │     83.9 │     398.9 │     197.5 │      888.4 │
+└───────┴───────────┴──────────┴──────────┴───────────┴───────────┴────────────┘
+                            Token Length Aggregates                             
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃    Prompt ┃    Prompt ┃    Prompt ┃    Output ┃   Output ┃    Output ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │   79164.9 │   84718.0 │  124366.2 │     478.4 │    222.0 │     862.4 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                                Session Summary                                 
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃  Bad ┃
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃ Tool ┃
+┃       ┃       ┃ Total ┃       ┃       ┃ Error ┃ Total ┃ Even… ┃ Even… ┃ Cal… ┃
+┃ Stage ┃ Sess… ┃ Sess… ┃ Succ… ┃ Fail… ┃     % ┃ Even… ┃ Comp… ┃ Canc… ┃ Sub… ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │  0.00 │     1 │     0 │     1 │ 100.… │    92 │    23 │    68 │    0 │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                           Session Duration & Events                            
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃  Duration ┃  Duration ┃  Duration ┃    Events ┃   Events ┃    Events ┃
+┃ Stage ┃  Mean (s) ┃   Med (s) ┃   P90 (s) ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │    820.87 │    820.87 │    820.87 │      92.0 │     92.0 │      92.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                       Session Token Totals (per session)                       
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃       ┃        In ┃        In ┃        In ┃       Out ┃       Out ┃      Out ┃
+┃       ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃ Tok/Sess ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃       Med ┃      P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│     0 │ 1221757.0 │ 1221757.0 │ 1221757.0 │    3303.0 │    3303.0 │   3303.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+         Request Error Summary          
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━┓
+┃ Stage ┃ Successes ┃ Connection Error ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━┩
+│     0 │       115 │                1 │
+└───────┴───────────┴──────────────────┘

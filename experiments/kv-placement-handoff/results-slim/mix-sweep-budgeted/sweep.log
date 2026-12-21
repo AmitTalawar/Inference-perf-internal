@@ -1,0 +1,45 @@
+[2026-12-07 08:29:09] === mix sweep START === policies='b2_baseline b4_tiered' mixes='10,70,20 40,20,40 50,20,30 60,20,20 30,30,40' concs='16'
+[2026-12-07 08:29:09] generating configs into /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/configs
+[2026-12-07 08:29:29] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 08:29:29] server pid=859189 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b2_baseline/g10_s70_b20/concurrency_16/server.log
+[2026-12-07 08:31:37] ready; inference-perf b2_baseline/g10_s70_b20 c=16 dur=900 warmup=300
+[2026-12-07 08:47:28] OK b2_baseline/g10_s70_b20/c16
+[2026-12-07 08:47:49] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 08:47:49] server pid=865953 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b4_tiered/g10_s70_b20/concurrency_16/server.log
+[2026-12-07 08:49:56] ready; inference-perf b4_tiered/g10_s70_b20 c=16 dur=900 warmup=300
+[2026-12-07 09:05:48] OK b4_tiered/g10_s70_b20/c16
+[2026-12-07 09:06:09] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 09:06:09] server pid=872307 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b2_baseline/g40_s20_b40/concurrency_16/server.log
+[2026-12-07 09:08:15] ready; inference-perf b2_baseline/g40_s20_b40 c=16 dur=900 warmup=300
+[2026-12-07 09:24:08] OK b2_baseline/g40_s20_b40/c16
+[2026-12-07 09:24:29] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 09:24:29] server pid=878325 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b4_tiered/g40_s20_b40/concurrency_16/server.log
+[2026-12-07 09:26:35] ready; inference-perf b4_tiered/g40_s20_b40 c=16 dur=900 warmup=300
+[2026-12-07 09:42:26] OK b4_tiered/g40_s20_b40/c16
+[2026-12-07 09:42:46] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 09:42:46] server pid=882726 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b2_baseline/g50_s20_b30/concurrency_16/server.log
+[2026-12-07 09:44:54] ready; inference-perf b2_baseline/g50_s20_b30 c=16 dur=900 warmup=300
+[2026-12-07 10:00:46] OK b2_baseline/g50_s20_b30/c16
+[2026-12-07 10:01:07] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 10:01:07] server pid=886004 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b4_tiered/g50_s20_b30/concurrency_16/server.log
+[2026-12-07 10:03:14] ready; inference-perf b4_tiered/g50_s20_b30 c=16 dur=900 warmup=300
+[2026-12-07 10:19:05] OK b4_tiered/g50_s20_b30/c16
+[2026-12-07 10:19:25] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 10:19:25] server pid=889277 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b2_baseline/g60_s20_b20/concurrency_16/server.log
+[2026-12-07 10:21:31] ready; inference-perf b2_baseline/g60_s20_b20 c=16 dur=900 warmup=300
+[2026-12-07 10:37:22] OK b2_baseline/g60_s20_b20/c16
+[2026-12-07 10:37:43] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 10:37:43] server pid=892759 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b4_tiered/g60_s20_b20/concurrency_16/server.log
+[2026-12-07 10:39:49] ready; inference-perf b4_tiered/g60_s20_b20 c=16 dur=900 warmup=300
+[2026-12-07 10:55:41] OK b4_tiered/g60_s20_b20/c16
+[2026-12-07 10:56:01] starting vLLM policy=b2_baseline kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 10:56:01] server pid=896050 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b2_baseline/g30_s30_b40/concurrency_16/server.log
+[2026-12-07 10:58:09] ready; inference-perf b2_baseline/g30_s30_b40 c=16 dur=900 warmup=300
+[2026-12-07 11:13:59] OK b2_baseline/g30_s30_b40/c16
+[2026-12-07 11:14:20] starting vLLM policy=b4_tiered kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"tiered_lru","primary_spill_threshold":0.85,"primary_spill_headroom_factor":2.0,"secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-mix-ssd","locality":"LOCAL"}]}}'
+[2026-12-07 11:14:20] server pid=899452 log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/b4_tiered/g30_s30_b40/concurrency_16/server.log
+[2026-12-07 11:16:26] ready; inference-perf b4_tiered/g30_s30_b40 c=16 dur=900 warmup=300
+[2026-12-07 11:32:18] OK b4_tiered/g30_s30_b40/c16
+[2026-12-07 11:32:19] extracting results_bundle.json
+wrote /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-budgeted/results_bundle.json (10/10 done)
+[2026-12-07 11:32:26] === mix sweep DONE (all cells ok) ===

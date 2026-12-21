@@ -1,0 +1,10 @@
+[19:29:18] === placement baseline sweep START === backends='b3_tieraware' concs='8 16'
+[19:29:38] starting vLLM (b3_tieraware)  kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-baseline-ssd","locality":"LOCAL"}]}}'
+[19:29:38] server pid=120268, log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b3_tieraware/concurrency_8/server.log
+[19:31:44] server ready; running inference-perf b3_tieraware c=8 (dur=900s warmup=300s)
+[19:47:34] OK b3_tieraware c=8 (rc=0)
+[19:47:54] starting vLLM (b3_tieraware)  kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-baseline-ssd","locality":"LOCAL"}]}}'
+[19:47:54] server pid=125013, log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b3_tieraware/concurrency_16/server.log
+[19:50:01] server ready; running inference-perf b3_tieraware c=16 (dur=900s warmup=300s)
+[20:05:53] OK b3_tieraware c=16 (rc=0)
+[20:05:53] === placement baseline sweep DONE ===

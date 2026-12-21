@@ -1,0 +1,12 @@
+[2026-12-18 04:30:57] waiting for GPU memory.used < 5000 MiB (and port 8000 free)
+[2026-12-18 04:30:57] still busy used=84587MiB port_busy=0; sleep 60
+[2026-12-18 04:31:57] still busy used=84587MiB port_busy=0; sleep 60
+[2026-12-18 04:32:57] still busy used=84587MiB port_busy=0; sleep 60
+[2026-12-18 04:33:57] GPU free (used=0 MiB); starting retries
+[2026-12-18 04:33:57] cleared failed cell dirs for retry
+[2026-12-18 04:33:57] === retry subset policies='b4_tiered' mixes='60,20,20' ===
+[2026-12-18 04:57:13] subset rc=0
+[2026-12-18 04:57:13] === retry subset policies='b2_baseline b4_tiered' mixes='30,30,40' ===
+[2026-12-18 05:33:36] subset rc=0
+wrote /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/results_bundle.json (10/10 done)
+[2026-12-18 05:33:42] === retry DONE ok ===

@@ -1,0 +1,7 @@
+W1202 04:42:38.098000 519498 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1202 04:42:38.099000 519498 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1202 04:42:38.099000 519498 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+usage: vllm serve [model_tag] [options]
+vllm serve: error: argument --kv-transfer-config: 1 validation error for KVTransferConfig
+  Invalid JSON: invalid number at line 1 column 3 [type=json_invalid, input_value='[04:42:36] unknown backend b4_tiered_new', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid

@@ -39,9 +39,10 @@ from inference_perf.datagen.replay_graph_types import GraphCall, GraphEvent, Inp
 
 logger = logging.getLogger(__name__)
 
-# v2: GraphCall.attributes carries finish_reason / step_trigger / tool_names
-# for phase-aware KV placement. Bumping forces recompile of older stores.
-SCHEMA_VERSION = 2
+# v3: GraphCall.attributes also carries Weka CC stop / input_types /
+# output_types (alongside FreeInference finish_reason / step_trigger /
+# tool_names) for dialect-aware phase KV placement. Bumping forces recompile.
+SCHEMA_VERSION = 3
 CODEC_JSON_GZ = "json.gz"
 CODEC_ORJSON_ZST = "orjson.zst"
 DEFAULT_CODEC = CODEC_ORJSON_ZST

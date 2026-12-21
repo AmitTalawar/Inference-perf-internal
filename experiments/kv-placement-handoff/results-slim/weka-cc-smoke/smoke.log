@@ -1,0 +1,1037 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-16 06:17:31,249 - inference_perf.config.config - INFO - Using configuration from: weka-cc-smoke.yaml
+2026-12-16 06:17:31,254 - inference_perf.config.config - INFO - Benchmarking with the following config:
+
+api:
+  type: chat
+  streaming: true
+  headers: null
+  slo_unit: null
+  slo_tpot_header: null
+  slo_ttft_header: null
+  response_format: null
+  session_id_header_key: null
+data:
+  type: weka_trace_replay
+  path: null
+  corpus_file_path: null
+  input_distribution: null
+  output_distribution: null
+  shared_prefix: null
+  multimodal: null
+  trace: null
+  otel_trace_replay: null
+  weka_trace_replay:
+    trace_files:
+    - /home/ubuntu/amit/Inference-perf-internal/data/cc-traces-weka-042026/traces.jsonl
+    num_dataset_entries: 3
+    duplicate_sessions_target: 3
+    min_events: 10
+    compiled_store_path: /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral
+    compile_parallelism_mode: process
+    compile_workers: 2
+    compile_inflight_limit: 2
+    use_static_model: true
+    static_model_name: mistralai/Ministral-3-8B-Instruct-2512
+    default_block_size: 64
+    skip_invalid_files: true
+    clamp_substituted_output_to_recorded: true
+    trace_idle_gap_cap_seconds: 2.0
+    tier_injection:
+      proportions:
+        gold: 0.2
+        silver: 0.6
+        bronze: 0.2
+      header_key: x-tier
+      sticky_header: x-session-sticky-nonexistent
+      phase_aware: true
+      transfer_params:
+        gold:
+          kv_eviction_priority: 2
+        silver:
+          kv_eviction_priority: 1
+        bronze:
+          kv_eviction_priority: 0
+  conversation_replay: null
+  visionarena: null
+load:
+  type: trace_session_replay
+  interval: 1.0
+  stages:
+  - !!python/object:inference_perf.config.loadgen.config.TraceSessionReplayLoadStage
+    __dict__:
+      concurrent_sessions: 2
+      session_rate: null
+      num_sessions: 3
+      duration: 180.0
+      warmup: 5.0
+      timeout: null
+    __pydantic_extra__: null
+    __pydantic_fields_set__: !!set
+      warmup: null
+      num_sessions: null
+      duration: null
+      concurrent_sessions: null
+    __pydantic_private__: null
+  sweep: null
+  num_workers: 2
+  worker_max_concurrency: 100
+  worker_max_tcp_connections: 2500
+  trace: null
+  circuit_breakers: []
+  request_timeout: 120
+  lora_traffic_split: null
+  base_seed: 1787548644060
+metrics: null
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true
+    per_adapter: true
+    per_adapter_stage: false
+    percentiles:
+    - 0.1
+    - 1.0
+    - 5.0
+    - 10.0
+    - 25.0
+    - 50.0
+    - 75.0
+    - 90.0
+    - 95.0
+    - 99.0
+    - 99.9
+    use_server_output_tokens: false
+    max_error_messages: 100
+  prometheus:
+    summary: true
+    per_stage: false
+  session_lifecycle:
+    summary: true
+    per_stage: true
+    per_session: false
+  goodput: null
+storage:
+  local_storage:
+    path: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke
+    report_file_prefix: null
+  google_cloud_storage: null
+  simple_storage_service: null
+server:
+  type: mock
+  model_name: mistralai/Ministral-3-8B-Instruct-2512
+  base_url: http://localhost:8000
+  verify_ssl: false
+tokenizer:
+  pretrained_model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+  fix_mistral_regex: true
+circuit_breakers: null
+
+
+2026-12-16 06:17:31,255 - inference_perf.client.filestorage.local - INFO - Report files will be stored at: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-16 06:17:31,453 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-16 06:17:33,563 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: opening /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral
+2026-12-16 06:17:33,563 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: no manifest at /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral/manifest.json; treating as empty
+2026-12-16 06:17:33,564 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: empty store at /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral; tokenizing corpus and compiling target=3 from raw traces
+2026-12-16 06:17:33,574 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Loaded prompt corpus from: /home/ubuntu/amit/Inference-perf-internal/inference_perf/assets/shakespeare.txt (5020475 chars)
+2026-12-16 06:17:50,461 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka raw trace load: loaded=3 qualifying=3 num_dataset_entries=3 min_events=10
+2026-12-16 06:17:51,652 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka raw trace load: 3 unique trace(s) in 14188 ms
+2026-12-16 06:17:51,652 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store fill: loaded 0 stored session(s) (0 qualifying) in 0 ms
+2026-12-16 06:17:51,653 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store fill: stored=0 qualifying=0 target=3 unique_raw=3 compiling=3 min_events=10 load_ms=0
+2026-12-16 06:17:51,653 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compile: reconstructing 3 trace(s) mode=process
+2026-12-16 06:17:51,653 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compile parallelism enabled: mode=process workers=2 inflight_limit=2 traces=3
+2026-12-16 06:17:58,999 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka parallel compile completed in 7346 ms (sessions=3 failed=0)
+2026-12-16 06:17:59,001 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: writing 3 session(s) workers=3 codec=orjson.zst path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral
+2026-12-16 06:17:59,710 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: wrote manifest /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral/manifest.json artifact_ids=3
+2026-12-16 06:17:59,710 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store write-through: wrote 3 session(s) to /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral in 709 ms
+2026-12-16 06:17:59,710 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: sampled 3 of 3 qualifying artifact(s) (stored=3 min_events=10) with base_seed=1787548644060
+2026-12-16 06:17:59,711 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: reading 3 session(s) workers=3 codec=orjson.zst path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-smoke-mistral
+2026-12-16 06:18:00,312 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store fill complete: stored=3 newly_compiled=3 assembled=3 min_events=10
+2026-12-16 06:18:00,319 - inference_perf.datagen.replay_graph_session_datagen - INFO - Built replay schedule: 483 events across 3 sessions (eager)
+2026-12-16 06:18:00,319 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Tier injection via header 'x-tier' over 3 session(s): {'gold': 1, 'silver': 2} (shares: {'gold': 0.333, 'silver': 0.667})
+2026-12-16 06:18:00,319 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Tier injection phase_aware=True: dialect auto-detect (FreeInference finish_reason/tools vs Weka CC stop/types); priority=tier_base(+3 if hot), exclusive only when paused; gold SSD mirror enabled
+2026-12-16 06:18:00,319 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Tier assignment map (json): {"wekatrace0_trace_0001": "silver", "wekatrace1_trace_0002": "silver", "wekatrace2_trace_0003": "gold"}
+2026-12-16 06:18:00,319 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka replay session headers enabled for 3 session(s) (store_full_hit=False)
+2026-12-16 06:18:00,396 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run started
+2026-12-16 06:18:00,397 - inference_perf.loadgen.load_generator - INFO - Session pool: concurrent_sessions=2, session_rate=None, duration=180.0, warmup=5.0, timeout=None, num_sessions=3 (corpus offset 0), total_sessions=3
+2026-12-16 06:18:00,397 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace0_trace_0001: 41 events
+2026-12-16 06:18:00,399 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace1_trace_0002: 33 events
+2026-12-16 06:18:00,417 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Phase-aware kv_transfer_params example session=wekatrace0_trace_0001 tier=silver phase=hot signals={'dialect': 'weka_cc', 'stop': 'tool_use', 'output_types': ['text', 'thinking', 'tool_use']} params={'kv_eviction_priority': 4, 'kv_exclusive_to_secondary': False, 'kv_session_phase': 'hot'}
+2026-12-16 06:18:00,417 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace0_trace_0001 (session headers override global/static headers)
+2026-12-16 06:18:00,652 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace1_trace_0002 (session headers override global/static headers)
+2026-12-16 06:18:01,428 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_001_parent_turn_1: unable to get the actual output message from wekatrace0_trace_0001:event_000_parent_turn_0. Using output text instead. 
+2026-12-16 06:18:01,657 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_001_parent_turn_1: unable to get the actual output message from wekatrace1_trace_0002:event_000_parent_turn_0. Using output text instead. 
+2026-12-16 06:18:02,431 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_002_parent_turn_2: unable to get the actual output message from wekatrace0_trace_0001:event_001_parent_turn_1. Using output text instead. 
+2026-12-16 06:18:02,660 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_002_parent_turn_2: unable to get the actual output message from wekatrace1_trace_0002:event_001_parent_turn_1. Using output text instead. 
+2026-12-16 06:18:03,434 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_003_parent_turn_3: unable to get the actual output message from wekatrace0_trace_0001:event_002_parent_turn_2. Using output text instead. 
+2026-12-16 06:18:03,662 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_003_parent_turn_3: unable to get the actual output message from wekatrace1_trace_0002:event_002_parent_turn_2. Using output text instead. 
+2026-12-16 06:18:04,438 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_004_parent_turn_4: unable to get the actual output message from wekatrace0_trace_0001:event_003_parent_turn_3. Using output text instead. 
+2026-12-16 06:18:04,665 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_004_parent_turn_4: unable to get the actual output message from wekatrace1_trace_0002:event_003_parent_turn_3. Using output text instead. 
+2026-12-16 06:18:05,444 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_005_parent_turn_5: unable to get the actual output message from wekatrace0_trace_0001:event_004_parent_turn_4. Using output text instead. 
+2026-12-16 06:18:05,668 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_005_parent_turn_5: unable to get the actual output message from wekatrace1_trace_0002:event_004_parent_turn_4. Using output text instead. 
+2026-12-16 06:18:06,448 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_006_parent_turn_6: unable to get the actual output message from wekatrace0_trace_0001:event_005_parent_turn_5. Using output text instead. 
+2026-12-16 06:18:06,671 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_006_parent_turn_6: unable to get the actual output message from wekatrace1_trace_0002:event_005_parent_turn_5. Using output text instead. 
+2026-12-16 06:18:07,451 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_007_parent_turn_7: unable to get the actual output message from wekatrace0_trace_0001:event_006_parent_turn_6. Using output text instead. 
+2026-12-16 06:18:07,673 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_007_parent_turn_7: unable to get the actual output message from wekatrace1_trace_0002:event_006_parent_turn_6. Using output text instead. 
+2026-12-16 06:18:08,454 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_008_parent_turn_8: unable to get the actual output message from wekatrace0_trace_0001:event_007_parent_turn_7. Using output text instead. 
+2026-12-16 06:18:08,676 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_008_parent_turn_8: unable to get the actual output message from wekatrace1_trace_0002:event_007_parent_turn_7. Using output text instead. 
+2026-12-16 06:18:09,458 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_009_parent_turn_9: unable to get the actual output message from wekatrace0_trace_0001:event_008_parent_turn_8. Using output text instead. 
+2026-12-16 06:18:09,679 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_009_parent_turn_9: unable to get the actual output message from wekatrace1_trace_0002:event_008_parent_turn_8. Using output text instead. 
+2026-12-16 06:18:10,461 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_010_parent_turn_10: unable to get the actual output message from wekatrace0_trace_0001:event_009_parent_turn_9. Using output text instead. 
+2026-12-16 06:18:10,682 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_010_parent_turn_10: unable to get the actual output message from wekatrace1_trace_0002:event_009_parent_turn_9. Using output text instead. 
+2026-12-16 06:18:11,464 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_011_parent_turn_11: unable to get the actual output message from wekatrace0_trace_0001:event_010_parent_turn_10. Using output text instead. 
+2026-12-16 06:18:11,685 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_011_parent_turn_11: unable to get the actual output message from wekatrace1_trace_0002:event_010_parent_turn_10. Using output text instead. 
+2026-12-16 06:18:12,469 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_012_parent_turn_12: unable to get the actual output message from wekatrace0_trace_0001:event_011_parent_turn_11. Using output text instead. 
+2026-12-16 06:18:12,688 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_012_parent_turn_12: unable to get the actual output message from wekatrace1_trace_0002:event_011_parent_turn_11. Using output text instead. 
+2026-12-16 06:18:13,473 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_013_parent_turn_13: unable to get the actual output message from wekatrace0_trace_0001:event_012_parent_turn_12. Using output text instead. 
+2026-12-16 06:18:13,691 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_013_parent_turn_13: unable to get the actual output message from wekatrace1_trace_0002:event_012_parent_turn_12. Using output text instead. 
+2026-12-16 06:18:14,477 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_014_parent_turn_14: unable to get the actual output message from wekatrace0_trace_0001:event_013_parent_turn_13. Using output text instead. 
+2026-12-16 06:18:14,694 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_014_parent_turn_14: unable to get the actual output message from wekatrace1_trace_0002:event_013_parent_turn_13. Using output text instead. 
+2026-12-16 06:18:15,481 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_015_parent_turn_15: unable to get the actual output message from wekatrace0_trace_0001:event_014_parent_turn_14. Using output text instead. 
+2026-12-16 06:18:15,698 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_015_parent_turn_15: unable to get the actual output message from wekatrace1_trace_0002:event_014_parent_turn_14. Using output text instead. 
+2026-12-16 06:18:16,485 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_016_parent_turn_16: unable to get the actual output message from wekatrace0_trace_0001:event_015_parent_turn_15. Using output text instead. 
+2026-12-16 06:18:16,701 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_016_parent_turn_16: unable to get the actual output message from wekatrace1_trace_0002:event_015_parent_turn_15. Using output text instead. 
+2026-12-16 06:18:17,490 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_017_parent_turn_17: unable to get the actual output message from wekatrace0_trace_0001:event_016_parent_turn_16. Using output text instead. 
+2026-12-16 06:18:17,704 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_017_parent_turn_17: unable to get the actual output message from wekatrace1_trace_0002:event_016_parent_turn_16. Using output text instead. 
+2026-12-16 06:18:18,494 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_018_parent_turn_18: unable to get the actual output message from wekatrace0_trace_0001:event_017_parent_turn_17. Using output text instead. 
+2026-12-16 06:18:18,706 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_018_parent_turn_18: unable to get the actual output message from wekatrace1_trace_0002:event_017_parent_turn_17. Using output text instead. 
+2026-12-16 06:18:19,500 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_019_parent_turn_19: unable to get the actual output message from wekatrace0_trace_0001:event_018_parent_turn_18. Using output text instead. 
+2026-12-16 06:18:19,709 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_019_parent_turn_19: unable to get the actual output message from wekatrace1_trace_0002:event_018_parent_turn_18. Using output text instead. 
+2026-12-16 06:18:20,505 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_020_parent_turn_20: unable to get the actual output message from wekatrace0_trace_0001:event_019_parent_turn_19. Using output text instead. 
+2026-12-16 06:18:20,713 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_020_parent_turn_20: unable to get the actual output message from wekatrace1_trace_0002:event_019_parent_turn_19. Using output text instead. 
+2026-12-16 06:18:21,510 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_021_parent_turn_21: unable to get the actual output message from wekatrace0_trace_0001:event_020_parent_turn_20. Using output text instead. 
+2026-12-16 06:18:21,715 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_021_parent_turn_21: unable to get the actual output message from wekatrace1_trace_0002:event_020_parent_turn_20. Using output text instead. 
+2026-12-16 06:18:22,515 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_022_parent_turn_22: unable to get the actual output message from wekatrace0_trace_0001:event_021_parent_turn_21. Using output text instead. 
+2026-12-16 06:18:22,718 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_022_parent_turn_22: unable to get the actual output message from wekatrace1_trace_0002:event_021_parent_turn_21. Using output text instead. 
+2026-12-16 06:18:23,520 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_023_parent_turn_23: unable to get the actual output message from wekatrace0_trace_0001:event_022_parent_turn_22. Using output text instead. 
+2026-12-16 06:18:23,722 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_023_parent_turn_23: unable to get the actual output message from wekatrace1_trace_0002:event_022_parent_turn_22. Using output text instead. 
+2026-12-16 06:18:24,525 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_024_parent_turn_24: unable to get the actual output message from wekatrace0_trace_0001:event_023_parent_turn_23. Using output text instead. 
+2026-12-16 06:18:24,725 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_024_parent_turn_24: unable to get the actual output message from wekatrace1_trace_0002:event_023_parent_turn_23. Using output text instead. 
+2026-12-16 06:18:25,530 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_025_parent_turn_25: unable to get the actual output message from wekatrace0_trace_0001:event_024_parent_turn_24. Using output text instead. 
+2026-12-16 06:18:25,728 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_025_parent_turn_25: unable to get the actual output message from wekatrace1_trace_0002:event_024_parent_turn_24. Using output text instead. 
+2026-12-16 06:18:26,535 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_026_parent_turn_26: unable to get the actual output message from wekatrace0_trace_0001:event_025_parent_turn_25. Using output text instead. 
+2026-12-16 06:18:26,731 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_026_parent_turn_26: unable to get the actual output message from wekatrace1_trace_0002:event_025_parent_turn_25. Using output text instead. 
+2026-12-16 06:18:27,540 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_027_parent_turn_27: unable to get the actual output message from wekatrace0_trace_0001:event_026_parent_turn_26. Using output text instead. 
+2026-12-16 06:18:27,735 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_027_parent_turn_27: unable to get the actual output message from wekatrace1_trace_0002:event_026_parent_turn_26. Using output text instead. 
+2026-12-16 06:18:28,545 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_028_parent_turn_28: unable to get the actual output message from wekatrace0_trace_0001:event_027_parent_turn_27. Using output text instead. 
+2026-12-16 06:18:28,739 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_028_parent_turn_28: unable to get the actual output message from wekatrace1_trace_0002:event_027_parent_turn_27. Using output text instead. 
+2026-12-16 06:18:29,551 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_029_parent_turn_29: unable to get the actual output message from wekatrace0_trace_0001:event_028_parent_turn_28. Using output text instead. 
+2026-12-16 06:18:29,742 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_029_parent_turn_29: unable to get the actual output message from wekatrace1_trace_0002:event_028_parent_turn_28. Using output text instead. 
+2026-12-16 06:18:30,557 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_030_parent_turn_30: unable to get the actual output message from wekatrace0_trace_0001:event_029_parent_turn_29. Using output text instead. 
+2026-12-16 06:18:30,745 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_030_parent_turn_30: unable to get the actual output message from wekatrace1_trace_0002:event_029_parent_turn_29. Using output text instead. 
+2026-12-16 06:18:31,562 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_031_parent_turn_31: unable to get the actual output message from wekatrace0_trace_0001:event_030_parent_turn_30. Using output text instead. 
+2026-12-16 06:18:31,750 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_031_parent_turn_31: unable to get the actual output message from wekatrace1_trace_0002:event_030_parent_turn_30. Using output text instead. 
+2026-12-16 06:18:32,567 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_032_parent_turn_32: unable to get the actual output message from wekatrace0_trace_0001:event_031_parent_turn_31. Using output text instead. 
+2026-12-16 06:18:32,754 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace1_trace_0002:event_032_parent_turn_32: unable to get the actual output message from wekatrace1_trace_0002:event_031_parent_turn_31. Using output text instead. 
+2026-12-16 06:18:33,572 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_033_parent_turn_33: unable to get the actual output message from wekatrace0_trace_0001:event_032_parent_turn_32. Using output text instead. 
+2026-12-16 06:18:33,757 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace2_trace_0003: 409 events
+2026-12-16 06:18:33,779 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Phase-aware kv_transfer_params example session=wekatrace2_trace_0003 tier=gold phase=hot signals={'dialect': 'weka_cc', 'stop': 'tool_use', 'output_types': ['tool_use']} params={'kv_eviction_priority': 5, 'kv_exclusive_to_secondary': False, 'kv_session_phase': 'hot'}
+2026-12-16 06:18:33,779 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace2_trace_0003 (session headers override global/static headers)
+2026-12-16 06:18:34,578 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_034_parent_turn_34: unable to get the actual output message from wekatrace0_trace_0001:event_033_parent_turn_33. Using output text instead. 
+2026-12-16 06:18:34,785 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_002_sa_agent_001_s0_turn_1: unable to get the actual output message from wekatrace2_trace_0003:event_001_sa_agent_001_s0_turn_0. Using output text instead. 
+2026-12-16 06:18:35,517 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_004_parent_turn_1: unable to get the actual output message from wekatrace2_trace_0003:event_000_parent_turn_0. Using output text instead. 
+2026-12-16 06:18:35,584 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_035_parent_turn_35: unable to get the actual output message from wekatrace0_trace_0001:event_034_parent_turn_34. Using output text instead. 
+2026-12-16 06:18:35,787 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_003_sa_agent_001_s0_turn_2: unable to get the actual output message from wekatrace2_trace_0003:event_002_sa_agent_001_s0_turn_1. Using output text instead. 
+2026-12-16 06:18:36,590 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_036_parent_turn_36: unable to get the actual output message from wekatrace0_trace_0001:event_035_parent_turn_35. Using output text instead. 
+2026-12-16 06:18:36,806 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_005_sa_agent_001_s0_turn_3: unable to get the actual output message from wekatrace2_trace_0003:event_003_sa_agent_001_s0_turn_2. Using output text instead. 
+2026-12-16 06:18:37,595 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_037_parent_turn_37: unable to get the actual output message from wekatrace0_trace_0001:event_036_parent_turn_36. Using output text instead. 
+2026-12-16 06:18:37,809 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_006_sa_agent_001_s0_turn_4: unable to get the actual output message from wekatrace2_trace_0003:event_005_sa_agent_001_s0_turn_3. Using output text instead. 
+2026-12-16 06:18:38,600 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_038_parent_turn_38: unable to get the actual output message from wekatrace0_trace_0001:event_037_parent_turn_37. Using output text instead. 
+2026-12-16 06:18:38,813 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_007_sa_agent_001_s0_turn_5: unable to get the actual output message from wekatrace2_trace_0003:event_006_sa_agent_001_s0_turn_4. Using output text instead. 
+2026-12-16 06:18:39,606 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_039_parent_turn_39: unable to get the actual output message from wekatrace0_trace_0001:event_038_parent_turn_38. Using output text instead. 
+2026-12-16 06:18:39,817 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_008_sa_agent_001_s0_turn_6: unable to get the actual output message from wekatrace2_trace_0003:event_007_sa_agent_001_s0_turn_5. Using output text instead. 
+2026-12-16 06:18:40,612 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace0_trace_0001:event_040_parent_turn_40: unable to get the actual output message from wekatrace0_trace_0001:event_039_parent_turn_39. Using output text instead. 
+2026-12-16 06:18:40,821 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_009_sa_agent_001_s0_turn_7: unable to get the actual output message from wekatrace2_trace_0003:event_008_sa_agent_001_s0_turn_6. Using output text instead. 
+2026-12-16 06:18:40,821 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_010_parent_turn_2: unable to get the actual output message from wekatrace2_trace_0003:event_004_parent_turn_1. Using output text instead. 
+2026-12-16 06:18:41,887 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_011_sa_agent_001_s0_turn_8: unable to get the actual output message from wekatrace2_trace_0003:event_009_sa_agent_001_s0_turn_7. Using output text instead. 
+2026-12-16 06:18:42,891 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_012_sa_agent_001_s0_turn_9: unable to get the actual output message from wekatrace2_trace_0003:event_011_sa_agent_001_s0_turn_8. Using output text instead. 
+2026-12-16 06:18:42,891 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_013_parent_turn_3: unable to get the actual output message from wekatrace2_trace_0003:event_010_parent_turn_2. Using output text instead. 
+2026-12-16 06:18:43,896 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_014_parent_turn_4: unable to get the actual output message from wekatrace2_trace_0003:event_013_parent_turn_3. Using output text instead. 
+2026-12-16 06:18:44,900 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_015_parent_turn_5: unable to get the actual output message from wekatrace2_trace_0003:event_014_parent_turn_4. Using output text instead. 
+2026-12-16 06:18:45,904 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_016_parent_turn_6: unable to get the actual output message from wekatrace2_trace_0003:event_015_parent_turn_5. Using output text instead. 
+2026-12-16 06:18:46,908 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_017_parent_turn_7: unable to get the actual output message from wekatrace2_trace_0003:event_016_parent_turn_6. Using output text instead. 
+2026-12-16 06:18:47,912 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_018_parent_turn_8: unable to get the actual output message from wekatrace2_trace_0003:event_017_parent_turn_7. Using output text instead. 
+2026-12-16 06:18:48,916 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_019_parent_turn_9: unable to get the actual output message from wekatrace2_trace_0003:event_018_parent_turn_8. Using output text instead. 
+2026-12-16 06:18:49,921 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_020_parent_turn_10: unable to get the actual output message from wekatrace2_trace_0003:event_019_parent_turn_9. Using output text instead. 
+2026-12-16 06:18:50,926 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_021_parent_turn_11: unable to get the actual output message from wekatrace2_trace_0003:event_020_parent_turn_10. Using output text instead. 
+2026-12-16 06:18:51,929 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_022_parent_turn_12: unable to get the actual output message from wekatrace2_trace_0003:event_021_parent_turn_11. Using output text instead. 
+2026-12-16 06:18:52,933 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_023_parent_turn_13: unable to get the actual output message from wekatrace2_trace_0003:event_022_parent_turn_12. Using output text instead. 
+2026-12-16 06:18:53,937 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_024_parent_turn_14: unable to get the actual output message from wekatrace2_trace_0003:event_023_parent_turn_13. Using output text instead. 
+2026-12-16 06:18:54,942 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_025_parent_turn_15: unable to get the actual output message from wekatrace2_trace_0003:event_024_parent_turn_14. Using output text instead. 
+2026-12-16 06:18:55,947 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_026_parent_turn_16: unable to get the actual output message from wekatrace2_trace_0003:event_025_parent_turn_15. Using output text instead. 
+2026-12-16 06:18:56,952 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_027_parent_turn_17: unable to get the actual output message from wekatrace2_trace_0003:event_026_parent_turn_16. Using output text instead. 
+2026-12-16 06:18:57,957 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_028_parent_turn_18: unable to get the actual output message from wekatrace2_trace_0003:event_027_parent_turn_17. Using output text instead. 
+2026-12-16 06:18:58,962 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_029_parent_turn_19: unable to get the actual output message from wekatrace2_trace_0003:event_028_parent_turn_18. Using output text instead. 
+2026-12-16 06:18:59,967 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_030_parent_turn_20: unable to get the actual output message from wekatrace2_trace_0003:event_029_parent_turn_19. Using output text instead. 
+2026-12-16 06:19:00,973 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_031_parent_turn_21: unable to get the actual output message from wekatrace2_trace_0003:event_030_parent_turn_20. Using output text instead. 
+2026-12-16 06:19:01,978 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_032_parent_turn_22: unable to get the actual output message from wekatrace2_trace_0003:event_031_parent_turn_21. Using output text instead. 
+2026-12-16 06:19:02,984 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_033_parent_turn_23: unable to get the actual output message from wekatrace2_trace_0003:event_032_parent_turn_22. Using output text instead. 
+2026-12-16 06:19:03,989 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_034_parent_turn_24: unable to get the actual output message from wekatrace2_trace_0003:event_033_parent_turn_23. Using output text instead. 
+2026-12-16 06:19:04,993 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_035_parent_turn_25: unable to get the actual output message from wekatrace2_trace_0003:event_034_parent_turn_24. Using output text instead. 
+2026-12-16 06:19:05,998 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_036_parent_turn_26: unable to get the actual output message from wekatrace2_trace_0003:event_035_parent_turn_25. Using output text instead. 
+2026-12-16 06:19:07,003 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_037_parent_turn_27: unable to get the actual output message from wekatrace2_trace_0003:event_036_parent_turn_26. Using output text instead. 
+2026-12-16 06:19:08,010 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_038_parent_turn_28: unable to get the actual output message from wekatrace2_trace_0003:event_037_parent_turn_27. Using output text instead. 
+2026-12-16 06:19:09,016 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_039_parent_turn_29: unable to get the actual output message from wekatrace2_trace_0003:event_038_parent_turn_28. Using output text instead. 
+2026-12-16 06:19:10,021 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_040_parent_turn_30: unable to get the actual output message from wekatrace2_trace_0003:event_039_parent_turn_29. Using output text instead. 
+2026-12-16 06:19:11,026 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_041_parent_turn_31: unable to get the actual output message from wekatrace2_trace_0003:event_040_parent_turn_30. Using output text instead. 
+2026-12-16 06:19:12,031 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_042_parent_turn_32: unable to get the actual output message from wekatrace2_trace_0003:event_041_parent_turn_31. Using output text instead. 
+2026-12-16 06:19:13,036 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_043_parent_turn_33: unable to get the actual output message from wekatrace2_trace_0003:event_042_parent_turn_32. Using output text instead. 
+2026-12-16 06:19:14,041 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_044_parent_turn_34: unable to get the actual output message from wekatrace2_trace_0003:event_043_parent_turn_33. Using output text instead. 
+2026-12-16 06:19:15,047 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_045_parent_turn_35: unable to get the actual output message from wekatrace2_trace_0003:event_044_parent_turn_34. Using output text instead. 
+2026-12-16 06:19:16,051 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_046_parent_turn_36: unable to get the actual output message from wekatrace2_trace_0003:event_045_parent_turn_35. Using output text instead. 
+2026-12-16 06:19:17,057 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_047_parent_turn_37: unable to get the actual output message from wekatrace2_trace_0003:event_046_parent_turn_36. Using output text instead. 
+2026-12-16 06:19:18,062 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_048_parent_turn_38: unable to get the actual output message from wekatrace2_trace_0003:event_047_parent_turn_37. Using output text instead. 
+2026-12-16 06:19:19,068 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_049_parent_turn_39: unable to get the actual output message from wekatrace2_trace_0003:event_048_parent_turn_38. Using output text instead. 
+2026-12-16 06:19:20,074 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_050_parent_turn_40: unable to get the actual output message from wekatrace2_trace_0003:event_049_parent_turn_39. Using output text instead. 
+2026-12-16 06:19:21,079 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_051_parent_turn_41: unable to get the actual output message from wekatrace2_trace_0003:event_050_parent_turn_40. Using output text instead. 
+2026-12-16 06:19:22,085 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_052_parent_turn_42: unable to get the actual output message from wekatrace2_trace_0003:event_051_parent_turn_41. Using output text instead. 
+2026-12-16 06:19:23,090 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_053_parent_turn_43: unable to get the actual output message from wekatrace2_trace_0003:event_052_parent_turn_42. Using output text instead. 
+2026-12-16 06:19:24,096 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_054_parent_turn_44: unable to get the actual output message from wekatrace2_trace_0003:event_053_parent_turn_43. Using output text instead. 
+2026-12-16 06:19:25,102 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_055_parent_turn_45: unable to get the actual output message from wekatrace2_trace_0003:event_054_parent_turn_44. Using output text instead. 
+2026-12-16 06:19:26,108 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_056_parent_turn_46: unable to get the actual output message from wekatrace2_trace_0003:event_055_parent_turn_45. Using output text instead. 
+2026-12-16 06:19:27,114 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_057_parent_turn_47: unable to get the actual output message from wekatrace2_trace_0003:event_056_parent_turn_46. Using output text instead. 
+2026-12-16 06:19:28,121 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_058_parent_turn_48: unable to get the actual output message from wekatrace2_trace_0003:event_057_parent_turn_47. Using output text instead. 
+2026-12-16 06:19:29,127 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_059_parent_turn_49: unable to get the actual output message from wekatrace2_trace_0003:event_058_parent_turn_48. Using output text instead. 
+2026-12-16 06:19:30,133 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_060_parent_turn_50: unable to get the actual output message from wekatrace2_trace_0003:event_059_parent_turn_49. Using output text instead. 
+2026-12-16 06:19:31,138 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_061_parent_turn_51: unable to get the actual output message from wekatrace2_trace_0003:event_060_parent_turn_50. Using output text instead. 
+2026-12-16 06:19:32,142 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_062_parent_turn_52: unable to get the actual output message from wekatrace2_trace_0003:event_061_parent_turn_51. Using output text instead. 
+2026-12-16 06:19:36,601 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_065_parent_turn_53: unable to get the actual output message from wekatrace2_trace_0003:event_062_parent_turn_52. Using output text instead. 
+2026-12-16 06:19:36,811 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_064_sa_agent_002_s0_turn_1: unable to get the actual output message from wekatrace2_trace_0003:event_063_sa_agent_002_s0_turn_0. Using output text instead. 
+2026-12-16 06:19:39,089 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_066_sa_agent_002_s0_turn_2: unable to get the actual output message from wekatrace2_trace_0003:event_064_sa_agent_002_s0_turn_1. Using output text instead. 
+2026-12-16 06:19:40,092 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_067_sa_agent_002_s0_turn_3: unable to get the actual output message from wekatrace2_trace_0003:event_066_sa_agent_002_s0_turn_2. Using output text instead. 
+2026-12-16 06:19:40,092 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_068_parent_turn_54: unable to get the actual output message from wekatrace2_trace_0003:event_065_parent_turn_53. Using output text instead. 
+2026-12-16 06:19:41,099 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_069_parent_turn_55: unable to get the actual output message from wekatrace2_trace_0003:event_068_parent_turn_54. Using output text instead. 
+2026-12-16 06:19:42,105 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_070_parent_turn_56: unable to get the actual output message from wekatrace2_trace_0003:event_069_parent_turn_55. Using output text instead. 
+2026-12-16 06:19:43,111 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_071_parent_turn_57: unable to get the actual output message from wekatrace2_trace_0003:event_070_parent_turn_56. Using output text instead. 
+2026-12-16 06:19:44,116 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_072_parent_turn_58: unable to get the actual output message from wekatrace2_trace_0003:event_071_parent_turn_57. Using output text instead. 
+2026-12-16 06:19:45,122 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_073_parent_turn_59: unable to get the actual output message from wekatrace2_trace_0003:event_072_parent_turn_58. Using output text instead. 
+2026-12-16 06:19:46,126 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_074_parent_turn_60: unable to get the actual output message from wekatrace2_trace_0003:event_073_parent_turn_59. Using output text instead. 
+2026-12-16 06:19:47,131 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_075_parent_turn_61: unable to get the actual output message from wekatrace2_trace_0003:event_074_parent_turn_60. Using output text instead. 
+2026-12-16 06:19:48,138 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_076_parent_turn_62: unable to get the actual output message from wekatrace2_trace_0003:event_075_parent_turn_61. Using output text instead. 
+2026-12-16 06:19:49,142 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_077_parent_turn_63: unable to get the actual output message from wekatrace2_trace_0003:event_076_parent_turn_62. Using output text instead. 
+2026-12-16 06:19:50,148 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_078_parent_turn_64: unable to get the actual output message from wekatrace2_trace_0003:event_077_parent_turn_63. Using output text instead. 
+2026-12-16 06:19:51,154 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_079_parent_turn_65: unable to get the actual output message from wekatrace2_trace_0003:event_078_parent_turn_64. Using output text instead. 
+2026-12-16 06:19:52,160 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_080_parent_turn_66: unable to get the actual output message from wekatrace2_trace_0003:event_079_parent_turn_65. Using output text instead. 
+2026-12-16 06:19:53,166 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_081_parent_turn_67: unable to get the actual output message from wekatrace2_trace_0003:event_080_parent_turn_66. Using output text instead. 
+2026-12-16 06:19:54,172 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_082_parent_turn_68: unable to get the actual output message from wekatrace2_trace_0003:event_081_parent_turn_67. Using output text instead. 
+2026-12-16 06:19:55,177 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_083_parent_turn_69: unable to get the actual output message from wekatrace2_trace_0003:event_082_parent_turn_68. Using output text instead. 
+2026-12-16 06:19:56,183 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_084_parent_turn_70: unable to get the actual output message from wekatrace2_trace_0003:event_083_parent_turn_69. Using output text instead. 
+2026-12-16 06:19:57,189 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_085_parent_turn_71: unable to get the actual output message from wekatrace2_trace_0003:event_084_parent_turn_70. Using output text instead. 
+2026-12-16 06:19:58,195 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_086_parent_turn_72: unable to get the actual output message from wekatrace2_trace_0003:event_085_parent_turn_71. Using output text instead. 
+2026-12-16 06:19:59,202 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_087_parent_turn_73: unable to get the actual output message from wekatrace2_trace_0003:event_086_parent_turn_72. Using output text instead. 
+2026-12-16 06:20:00,208 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_088_parent_turn_74: unable to get the actual output message from wekatrace2_trace_0003:event_087_parent_turn_73. Using output text instead. 
+2026-12-16 06:20:01,214 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_089_parent_turn_75: unable to get the actual output message from wekatrace2_trace_0003:event_088_parent_turn_74. Using output text instead. 
+2026-12-16 06:20:02,221 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_090_parent_turn_76: unable to get the actual output message from wekatrace2_trace_0003:event_089_parent_turn_75. Using output text instead. 
+2026-12-16 06:20:03,228 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_091_parent_turn_77: unable to get the actual output message from wekatrace2_trace_0003:event_090_parent_turn_76. Using output text instead. 
+2026-12-16 06:20:04,235 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_092_parent_turn_78: unable to get the actual output message from wekatrace2_trace_0003:event_091_parent_turn_77. Using output text instead. 
+2026-12-16 06:20:05,239 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_093_parent_turn_79: unable to get the actual output message from wekatrace2_trace_0003:event_092_parent_turn_78. Using output text instead. 
+2026-12-16 06:20:06,243 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_094_parent_turn_80: unable to get the actual output message from wekatrace2_trace_0003:event_093_parent_turn_79. Using output text instead. 
+2026-12-16 06:20:07,248 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_095_parent_turn_81: unable to get the actual output message from wekatrace2_trace_0003:event_094_parent_turn_80. Using output text instead. 
+2026-12-16 06:20:08,254 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_096_parent_turn_82: unable to get the actual output message from wekatrace2_trace_0003:event_095_parent_turn_81. Using output text instead. 
+2026-12-16 06:20:09,260 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_097_parent_turn_83: unable to get the actual output message from wekatrace2_trace_0003:event_096_parent_turn_82. Using output text instead. 
+2026-12-16 06:20:10,266 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_098_parent_turn_84: unable to get the actual output message from wekatrace2_trace_0003:event_097_parent_turn_83. Using output text instead. 
+2026-12-16 06:20:11,270 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_099_parent_turn_85: unable to get the actual output message from wekatrace2_trace_0003:event_098_parent_turn_84. Using output text instead. 
+2026-12-16 06:20:12,277 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_100_parent_turn_86: unable to get the actual output message from wekatrace2_trace_0003:event_099_parent_turn_85. Using output text instead. 
+2026-12-16 06:20:13,283 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_101_parent_turn_87: unable to get the actual output message from wekatrace2_trace_0003:event_100_parent_turn_86. Using output text instead. 
+2026-12-16 06:20:14,290 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_102_parent_turn_88: unable to get the actual output message from wekatrace2_trace_0003:event_101_parent_turn_87. Using output text instead. 
+2026-12-16 06:20:15,296 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_103_parent_turn_89: unable to get the actual output message from wekatrace2_trace_0003:event_102_parent_turn_88. Using output text instead. 
+2026-12-16 06:20:16,302 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_104_parent_turn_90: unable to get the actual output message from wekatrace2_trace_0003:event_103_parent_turn_89. Using output text instead. 
+2026-12-16 06:20:17,308 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_105_parent_turn_91: unable to get the actual output message from wekatrace2_trace_0003:event_104_parent_turn_90. Using output text instead. 
+2026-12-16 06:20:18,314 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_106_parent_turn_92: unable to get the actual output message from wekatrace2_trace_0003:event_105_parent_turn_91. Using output text instead. 
+2026-12-16 06:20:19,320 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_107_parent_turn_93: unable to get the actual output message from wekatrace2_trace_0003:event_106_parent_turn_92. Using output text instead. 
+2026-12-16 06:20:20,327 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_108_parent_turn_94: unable to get the actual output message from wekatrace2_trace_0003:event_107_parent_turn_93. Using output text instead. 
+2026-12-16 06:20:21,333 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_109_parent_turn_95: unable to get the actual output message from wekatrace2_trace_0003:event_108_parent_turn_94. Using output text instead. 
+2026-12-16 06:20:22,339 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_110_parent_turn_96: unable to get the actual output message from wekatrace2_trace_0003:event_109_parent_turn_95. Using output text instead. 
+2026-12-16 06:20:23,345 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_111_parent_turn_97: unable to get the actual output message from wekatrace2_trace_0003:event_110_parent_turn_96. Using output text instead. 
+2026-12-16 06:20:24,351 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_112_parent_turn_98: unable to get the actual output message from wekatrace2_trace_0003:event_111_parent_turn_97. Using output text instead. 
+2026-12-16 06:20:25,357 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_113_parent_turn_99: unable to get the actual output message from wekatrace2_trace_0003:event_112_parent_turn_98. Using output text instead. 
+2026-12-16 06:20:26,363 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_114_parent_turn_100: unable to get the actual output message from wekatrace2_trace_0003:event_113_parent_turn_99. Using output text instead. 
+2026-12-16 06:20:27,368 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_115_parent_turn_101: unable to get the actual output message from wekatrace2_trace_0003:event_114_parent_turn_100. Using output text instead. 
+2026-12-16 06:20:28,372 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_116_parent_turn_102: unable to get the actual output message from wekatrace2_trace_0003:event_115_parent_turn_101. Using output text instead. 
+2026-12-16 06:20:29,376 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_117_parent_turn_103: unable to get the actual output message from wekatrace2_trace_0003:event_116_parent_turn_102. Using output text instead. 
+2026-12-16 06:20:30,380 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_118_parent_turn_104: unable to get the actual output message from wekatrace2_trace_0003:event_117_parent_turn_103. Using output text instead. 
+2026-12-16 06:20:31,385 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_119_parent_turn_105: unable to get the actual output message from wekatrace2_trace_0003:event_118_parent_turn_104. Using output text instead. 
+2026-12-16 06:20:32,389 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_120_parent_turn_106: unable to get the actual output message from wekatrace2_trace_0003:event_119_parent_turn_105. Using output text instead. 
+2026-12-16 06:20:33,393 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_121_parent_turn_107: unable to get the actual output message from wekatrace2_trace_0003:event_120_parent_turn_106. Using output text instead. 
+2026-12-16 06:20:34,398 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_122_parent_turn_108: unable to get the actual output message from wekatrace2_trace_0003:event_121_parent_turn_107. Using output text instead. 
+2026-12-16 06:20:35,403 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_123_parent_turn_109: unable to get the actual output message from wekatrace2_trace_0003:event_122_parent_turn_108. Using output text instead. 
+2026-12-16 06:20:36,406 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_124_parent_turn_110: unable to get the actual output message from wekatrace2_trace_0003:event_123_parent_turn_109. Using output text instead. 
+2026-12-16 06:20:37,412 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_125_parent_turn_111: unable to get the actual output message from wekatrace2_trace_0003:event_124_parent_turn_110. Using output text instead. 
+2026-12-16 06:20:38,417 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_126_parent_turn_112: unable to get the actual output message from wekatrace2_trace_0003:event_125_parent_turn_111. Using output text instead. 
+2026-12-16 06:20:39,422 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_127_parent_turn_113: unable to get the actual output message from wekatrace2_trace_0003:event_126_parent_turn_112. Using output text instead. 
+2026-12-16 06:20:40,428 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_128_parent_turn_114: unable to get the actual output message from wekatrace2_trace_0003:event_127_parent_turn_113. Using output text instead. 
+2026-12-16 06:20:41,433 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_129_parent_turn_115: unable to get the actual output message from wekatrace2_trace_0003:event_128_parent_turn_114. Using output text instead. 
+2026-12-16 06:20:42,438 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_130_parent_turn_116: unable to get the actual output message from wekatrace2_trace_0003:event_129_parent_turn_115. Using output text instead. 
+2026-12-16 06:20:43,443 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_131_parent_turn_117: unable to get the actual output message from wekatrace2_trace_0003:event_130_parent_turn_116. Using output text instead. 
+2026-12-16 06:20:44,449 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_132_parent_turn_118: unable to get the actual output message from wekatrace2_trace_0003:event_131_parent_turn_117. Using output text instead. 
+2026-12-16 06:20:45,456 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_133_parent_turn_119: unable to get the actual output message from wekatrace2_trace_0003:event_132_parent_turn_118. Using output text instead. 
+2026-12-16 06:20:46,463 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_134_parent_turn_120: unable to get the actual output message from wekatrace2_trace_0003:event_133_parent_turn_119. Using output text instead. 
+2026-12-16 06:20:47,469 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_135_parent_turn_121: unable to get the actual output message from wekatrace2_trace_0003:event_134_parent_turn_120. Using output text instead. 
+2026-12-16 06:20:48,474 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_136_parent_turn_122: unable to get the actual output message from wekatrace2_trace_0003:event_135_parent_turn_121. Using output text instead. 
+2026-12-16 06:20:49,478 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_137_parent_turn_123: unable to get the actual output message from wekatrace2_trace_0003:event_136_parent_turn_122. Using output text instead. 
+2026-12-16 06:20:50,484 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_138_parent_turn_124: unable to get the actual output message from wekatrace2_trace_0003:event_137_parent_turn_123. Using output text instead. 
+2026-12-16 06:20:51,489 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_139_parent_turn_125: unable to get the actual output message from wekatrace2_trace_0003:event_138_parent_turn_124. Using output text instead. 
+2026-12-16 06:20:52,494 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_140_parent_turn_126: unable to get the actual output message from wekatrace2_trace_0003:event_139_parent_turn_125. Using output text instead. 
+2026-12-16 06:20:53,498 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_141_parent_turn_127: unable to get the actual output message from wekatrace2_trace_0003:event_140_parent_turn_126. Using output text instead. 
+2026-12-16 06:20:54,503 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_142_parent_turn_128: unable to get the actual output message from wekatrace2_trace_0003:event_141_parent_turn_127. Using output text instead. 
+2026-12-16 06:20:55,508 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_143_parent_turn_129: unable to get the actual output message from wekatrace2_trace_0003:event_142_parent_turn_128. Using output text instead. 
+2026-12-16 06:20:56,512 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_144_parent_turn_130: unable to get the actual output message from wekatrace2_trace_0003:event_143_parent_turn_129. Using output text instead. 
+2026-12-16 06:20:57,516 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_145_parent_turn_131: unable to get the actual output message from wekatrace2_trace_0003:event_144_parent_turn_130. Using output text instead. 
+2026-12-16 06:20:58,521 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_146_parent_turn_132: unable to get the actual output message from wekatrace2_trace_0003:event_145_parent_turn_131. Using output text instead. 
+2026-12-16 06:20:59,526 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_147_parent_turn_133: unable to get the actual output message from wekatrace2_trace_0003:event_146_parent_turn_132. Using output text instead. 
+2026-12-16 06:21:00,397 - inference_perf.loadgen.load_generator - INFO - Stage 0: duration 180.0s reached (completed_sessions=2/3, active=1, peak_active=2, warmup=5.0s)
+2026-12-16 06:21:00,531 - inference_perf.datagen.replay_graph_session_datagen - WARNING - Event wekatrace2_trace_0003:event_148_parent_turn_134: unable to get the actual output message from wekatrace2_trace_0003:event_147_parent_turn_133. Using output text instead. 
+2026-12-16 06:21:01,401 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run completed (actual_duration=181.0s, duration_configured=180.0, warmup=5.0, completed_sessions=2, peak_active=2, duration_reached=True)
+Overall Progress ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 1/1 0:00:00 0:03:01
+
+2026-12-16 06:21:02,408 - inference_perf.reportgen.base - INFO - Generating Reports...
+2026-12-16 06:21:05,131 - inference_perf.reportgen.base - INFO - Excluded 10/222 request(s) outside post-warmup measurement window(s)
+2026-12-16 06:21:05,169 - inference_perf.reportgen.base - INFO - Stage 0 lifecycle metrics: successes=212 failures=0 TTFT mean=None ITL mean=None (measurement window warmup=5.0 duration=180.0)
+2026-12-16 06:21:05,171 - inference_perf.reportgen.base - WARNING - Prometheus Metrics Client is not configured or not of type PrometheusMetricsClient
+2026-12-16 06:21:05,209 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke/summary_lifecycle_metrics.json
+2026-12-16 06:21:05,209 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke/stage_0_lifecycle_metrics.json
+2026-12-16 06:21:05,489 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke/per_request_lifecycle_metrics.json
+2026-12-16 06:21:05,490 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke/summary_session_lifecycle_metrics.json
+2026-12-16 06:21:05,490 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke/stage_0_session_lifecycle_metrics.json
+2026-12-16 06:21:05,493 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/weka-cc-smoke/config.yaml
+=== START_SUMMARY ===
+{
+  "benchmark_time_seconds": 175.0860468649771,
+  "load_summary": {
+    "count": 212,
+    "schedule_delay": {
+      "mean": 56.07035149102657,
+      "min": 0.021578456042334437,
+      "max": 145.76527685578912,
+      "p0.1": 0.02194771322631277,
+      "p1": 1.10597932475619,
+      "p5": 6.05339251862606,
+      "p10": 9.131053011468612,
+      "p25": 19.276109783211723,
+      "median": 39.242098953109235,
+      "p75": 92.73408406082308,
+      "p90": 124.55627418817022,
+      "p95": 135.1658845115453,
+      "p99": 143.64546852751167,
+      "p99.9": 145.55326690242046
+    }
+  },
+  "successes": {
+    "count": 212,
+    "latency": {
+      "request_latency": {
+        "mean": 1.0039241995469157,
+        "min": 1.00059948512353,
+        "max": 1.0064915281254798,
+        "p0.1": 1.0006161203526427,
+        "p1": 1.0013453155755996,
+        "p5": 1.0020717857638375,
+        "p10": 1.0024710550904274,
+        "p25": 1.0030736165936105,
+        "median": 1.0040707244770601,
+        "p75": 1.0047653721412644,
+        "p90": 1.0052098939660936,
+        "p95": 1.0054909429862164,
+        "p99": 1.0059924598620273,
+        "p99.9": 1.0064565081961918
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "time_per_output_token": null,
+      "time_to_first_token": null,
+      "inter_token_latency": null
+    },
+    "throughput": {
+      "input_tokens_per_sec": 0.0,
+      "output_tokens_per_sec": 0.0,
+      "total_tokens_per_sec": 0.0,
+      "requests_per_sec": 1.2108332091333938,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 346637.82547169813,
+      "min": 36494.0,
+      "max": 757852.0,
+      "p0.1": 36538.943,
+      "p1": 38742.08,
+      "p5": 83397.7,
+      "p10": 137018.80000000002,
+      "p25": 214451.0,
+      "median": 349463.5,
+      "p75": 485375.25,
+      "p90": 574412.3,
+      "p95": 599135.5,
+      "p99": 632761.97,
+      "p99.9": 731756.997000002
+    },
+    "prompt_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 0.0,
+      "cached": 0.0,
+      "uncached": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "output_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "output_tokens": {
+      "total": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "token_count_mismatches": 0
+  },
+  "failures": {
+    "count": 0,
+    "request_latency": null,
+    "prompt_len": null,
+    "by_label": {}
+  }
+}
+=== END_SUMMARY ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "actual_duration": 181.00461530685425,
+    "concurrent_sessions": 2,
+    "duration_configured": 180.0,
+    "warmup_configured": 5.0,
+    "timeout_configured": null,
+    "session_rate": null,
+    "measurement_window_sec": {
+      "start_offset": 5.0,
+      "end_offset": 180.0,
+      "length": 175.0
+    }
+  },
+  "benchmark_time_seconds": 175.0860468649771,
+  "load_summary": {
+    "count": 212,
+    "schedule_delay": {
+      "mean": 56.07035149102657,
+      "min": 0.021578456042334437,
+      "max": 145.76527685578912,
+      "p0.1": 0.02194771322631277,
+      "p1": 1.10597932475619,
+      "p5": 6.05339251862606,
+      "p10": 9.131053011468612,
+      "p25": 19.276109783211723,
+      "median": 39.242098953109235,
+      "p75": 92.73408406082308,
+      "p90": 124.55627418817022,
+      "p95": 135.1658845115453,
+      "p99": 143.64546852751167,
+      "p99.9": 145.55326690242046
+    },
+    "send_duration": 174.0816119548399,
+    "requested_rate": 0.0,
+    "achieved_rate": 1.2178196055250043,
+    "concurrency": 2
+  },
+  "successes": {
+    "count": 212,
+    "latency": {
+      "request_latency": {
+        "mean": 1.0039241995469157,
+        "min": 1.00059948512353,
+        "max": 1.0064915281254798,
+        "p0.1": 1.0006161203526427,
+        "p1": 1.0013453155755996,
+        "p5": 1.0020717857638375,
+        "p10": 1.0024710550904274,
+        "p25": 1.0030736165936105,
+        "median": 1.0040707244770601,
+        "p75": 1.0047653721412644,
+        "p90": 1.0052098939660936,
+        "p95": 1.0054909429862164,
+        "p99": 1.0059924598620273,
+        "p99.9": 1.0064565081961918
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "time_per_output_token": null,
+      "time_to_first_token": null,
+      "inter_token_latency": null
+    },
+    "throughput": {
+      "input_tokens_per_sec": 0.0,
+      "output_tokens_per_sec": 0.0,
+      "total_tokens_per_sec": 0.0,
+      "requests_per_sec": 1.2108332091333938,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 346637.82547169813,
+      "min": 36494.0,
+      "max": 757852.0,
+      "p0.1": 36538.943,
+      "p1": 38742.08,
+      "p5": 83397.7,
+      "p10": 137018.80000000002,
+      "p25": 214451.0,
+      "median": 349463.5,
+      "p75": 485375.25,
+      "p90": 574412.3,
+      "p95": 599135.5,
+      "p99": 632761.97,
+      "p99.9": 731756.997000002
+    },
+    "prompt_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 0.0,
+      "cached": 0.0,
+      "uncached": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "output_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "output_tokens": {
+      "total": 0.0,
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "token_count_mismatches": 0
+  },
+  "failures": {
+    "count": 0,
+    "request_latency": null,
+    "prompt_len": null,
+    "by_label": {}
+  }
+}
+=== END_STAGE_0 ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "timeout_configured": null,
+    "duration_configured": 180.0,
+    "warmup_configured": 5.0,
+    "actual_duration": 181.00461530685425,
+    "concurrent_sessions": 2,
+    "session_rate": null,
+    "exit_reason": "duration_reached"
+  },
+  "num_sessions": 2,
+  "num_sessions_succeeded": 2,
+  "num_sessions_failed": 0,
+  "total_events": 74,
+  "total_events_completed": 74,
+  "total_events_cancelled": 0,
+  "sessions_with_recorded_substitution": 0,
+  "total_recorded_substitutions": {
+    "count": 0,
+    "messages": []
+  },
+  "sessions_per_second": 0.04852358741505293,
+  "session_duration_sec": {
+    "mean": 37.287232637405396,
+    "min": 33.35739731788635,
+    "max": 41.21706795692444,
+    "p0.1": 33.36525698852539,
+    "p1": 33.43599402427673,
+    "p5": 33.75038084983826,
+    "p10": 34.143364381790164,
+    "p25": 35.322314977645874,
+    "median": 37.287232637405396,
+    "p75": 39.25215029716492,
+    "p90": 40.43110089302063,
+    "p95": 40.82408442497253,
+    "p99": 41.13847125053406,
+    "p99.9": 41.2092082862854
+  },
+  "num_events": {
+    "mean": 37.0,
+    "min": 33.0,
+    "max": 41.0,
+    "p0.1": 33.008,
+    "p1": 33.08,
+    "p5": 33.4,
+    "p10": 33.8,
+    "p25": 35.0,
+    "median": 37.0,
+    "p75": 39.0,
+    "p90": 40.2,
+    "p95": 40.6,
+    "p99": 40.92,
+    "p99.9": 40.992000000000004
+  },
+  "num_events_cancelled": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p0.1": 0.0,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "p99.9": 0.0
+  },
+  "total_input_tokens": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p0.1": 0.0,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "p99.9": 0.0
+  },
+  "total_output_tokens": {
+    "mean": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "p0.1": 0.0,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "p99.9": 0.0
+  }
+}
+=== END_STAGE_0 ===
+                         Throughput and Goodput Summary                         
+┏━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃       ┃          ┃ Achiev… ┃    Error ┃       ┃      In ┃      Out ┃     Tot ┃
+┃ Stage ┃ Req Rate ┃    Rate ┃     Rate ┃ Req/s ┃ Tokens… ┃ Tokens/s ┃ Tokens… ┃
+┡━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│     0 │      0.0 │     1.2 │     0.0% │   1.2 │     0.0 │      0.0 │     0.0 │
+└───────┴──────────┴─────────┴──────────┴───────┴─────────┴──────────┴─────────┘
+                          Request & Token Latency (ms)                          
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃   Req ┃   Req ┃   Req ┃       ┃       ┃       ┃       ┃       ┃      ┃
+┃       ┃   Lat ┃   Lat ┃   Lat ┃  TTFT ┃  TTFT ┃  TTFT ┃   ITL ┃   ITL ┃  ITL ┃
+┃ Stage ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃  P90 ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │ 1003… │ 1004… │ 1005… │     - │     - │     - │     - │     - │    - │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                          Token Generation Speed (ms)                           
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃       ┃           ┃          ┃          ┃ Norm TPOT ┃ Norm TPOT ┃  Norm TPOT ┃
+┃ Stage ┃ TPOT Mean ┃ TPOT Med ┃ TPOT P90 ┃      Mean ┃       Med ┃        P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│     0 │         - │        - │        - │       0.0 │       0.0 │        0.0 │
+└───────┴───────────┴──────────┴──────────┴───────────┴───────────┴────────────┘
+                            Token Length Aggregates                             
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃    Prompt ┃    Prompt ┃    Prompt ┃    Output ┃   Output ┃    Output ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │       0.0 │       0.0 │       0.0 │       0.0 │      0.0 │       0.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                                Session Summary                                 
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃  Bad ┃
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃ Tool ┃
+┃       ┃       ┃ Total ┃       ┃       ┃ Error ┃ Total ┃ Even… ┃ Even… ┃ Cal… ┃
+┃ Stage ┃ Sess… ┃ Sess… ┃ Succ… ┃ Fail… ┃     % ┃ Even… ┃ Comp… ┃ Canc… ┃ Sub… ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │  0.05 │     2 │     2 │     0 │  0.0% │    74 │    74 │     0 │    0 │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                           Session Duration & Events                            
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃  Duration ┃  Duration ┃  Duration ┃    Events ┃   Events ┃    Events ┃
+┃ Stage ┃  Mean (s) ┃   Med (s) ┃   P90 (s) ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │     37.29 │     37.29 │     40.43 │      37.0 │     37.0 │      40.2 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                       Session Token Totals (per session)                       
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃       ┃        In ┃        In ┃        In ┃       Out ┃       Out ┃      Out ┃
+┃       ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃ Tok/Sess ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃       Med ┃      P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│     0 │       0.0 │       0.0 │       0.0 │       0.0 │       0.0 │      0.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+Request Error Summary
+┏━━━━━━━┳━━━━━━━━━━━┓
+┃ Stage ┃ Successes ┃
+┡━━━━━━━╇━━━━━━━━━━━┩
+│     0 │       212 │
+└───────┴───────────┘

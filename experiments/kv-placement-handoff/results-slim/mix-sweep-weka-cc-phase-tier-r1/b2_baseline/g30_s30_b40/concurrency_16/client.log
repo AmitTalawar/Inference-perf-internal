@@ -1,0 +1,1250 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-18 04:59:34,599 - inference_perf.config.config - INFO - Using configuration from: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/configs/b2_label_g30_s30_b40.yaml
+2026-12-18 04:59:34,605 - inference_perf.config.config - INFO - Benchmarking with the following config:
+
+api:
+  type: chat
+  streaming: true
+  headers: null
+  slo_unit: null
+  slo_tpot_header: null
+  slo_ttft_header: null
+  response_format: null
+  session_id_header_key: null
+data:
+  type: weka_trace_replay
+  path: null
+  corpus_file_path: null
+  input_distribution: null
+  output_distribution: null
+  shared_prefix: null
+  multimodal: null
+  trace: null
+  otel_trace_replay: null
+  weka_trace_replay:
+    trace_files:
+    - /home/ubuntu/amit/Inference-perf-internal/data/cc-traces-weka-042026/traces.jsonl
+    num_dataset_entries: 100
+    duplicate_sessions_target: 100
+    min_events: 20
+    compiled_store_path: /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-mistral-100
+    compile_parallelism_mode: process
+    compile_workers: 32
+    compile_inflight_limit: 32
+    use_static_model: true
+    static_model_name: mistralai/Ministral-3-8B-Instruct-2512
+    default_block_size: 64
+    skip_invalid_files: true
+    clamp_substituted_output_to_recorded: true
+    trace_idle_gap_cap_seconds: 60.0
+    tier_injection:
+      proportions:
+        gold: 0.3
+        silver: 0.3
+        bronze: 0.4
+      header_key: x-tier
+      sticky_header: x-session-sticky-nonexistent
+      transfer_params:
+        gold:
+          kv_eviction_priority: 2
+        silver:
+          kv_eviction_priority: 1
+        bronze:
+          kv_eviction_priority: 0
+  conversation_replay: null
+  visionarena: null
+load:
+  type: trace_session_replay
+  interval: 1.0
+  stages:
+  - !!python/object:inference_perf.config.loadgen.config.TraceSessionReplayLoadStage
+    __dict__:
+      concurrent_sessions: 16
+      session_rate: null
+      num_sessions: 100
+      duration: 900.0
+      warmup: 300.0
+      timeout: null
+    __pydantic_extra__: null
+    __pydantic_fields_set__: !!set
+      duration: null
+      concurrent_sessions: null
+      warmup: null
+      num_sessions: null
+    __pydantic_private__: null
+  sweep: null
+  num_workers: 64
+  worker_max_concurrency: 20000
+  worker_max_tcp_connections: 2500
+  trace: null
+  circuit_breakers: []
+  request_timeout: 3000000000
+  lora_traffic_split: null
+  base_seed: 1787548644060
+metrics: null
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true
+    per_adapter: true
+    per_adapter_stage: false
+    percentiles:
+    - 0.1
+    - 1.0
+    - 5.0
+    - 10.0
+    - 25.0
+    - 50.0
+    - 75.0
+    - 90.0
+    - 95.0
+    - 99.0
+    - 99.9
+    use_server_output_tokens: false
+    max_error_messages: 100
+  prometheus:
+    summary: true
+    per_stage: false
+  session_lifecycle:
+    summary: true
+    per_stage: true
+    per_session: false
+  goodput: null
+storage:
+  local_storage:
+    path: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16
+    report_file_prefix: null
+  google_cloud_storage: null
+  simple_storage_service: null
+server:
+  type: vllm
+  model_name: mistralai/Ministral-3-8B-Instruct-2512
+  base_url: http://localhost:8000
+  verify_ssl: false
+  ignore_eos: true
+tokenizer:
+  pretrained_model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+  fix_mistral_regex: true
+circuit_breakers: null
+
+
+2026-12-18 04:59:34,605 - inference_perf.client.filestorage.local - INFO - Report files will be stored at: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-18 04:59:34,818 - huggingface_hub.utils._http - WARNING - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-18 04:59:36,841 - inference_perf.client.modelserver.openai_client - WARNING - TLS certificate verification is disabled (server.verify_ssl=false). Do not use this against untrusted networks.
+2026-12-18 04:59:39,137 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: opening /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-mistral-100
+2026-12-18 04:59:39,138 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: identity ok path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-mistral-100 codec=orjson.zst stored=152 tokenizer=mistralai/Ministral-3-8B-Instruct-2512 corpus=/home/ubuntu/amit/Inference-perf-internal/inference_perf/assets/shakespeare.txt corpus_bytes=5020475 base_seed=1787548644060 default_block_size=64 idle_gap_cap=60.0
+2026-12-18 04:59:39,139 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store full hit: skipping corpus tokenization and raw trace load; sampling 100 of 100 qualifying session(s) (stored=152 min_events=20) from /home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-mistral-100
+2026-12-18 04:59:39,139 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store: sampled 100 of 100 qualifying artifact(s) (stored=152 min_events=20) with base_seed=1787548644060
+2026-12-18 04:59:39,139 - inference_perf.datagen.weka_compiled_store - INFO - Weka compiled store: reading 100 session(s) workers=96 codec=orjson.zst path=/home/ubuntu/amit/Inference-perf-internal/data/compiled-weka-cc-mistral-100
+2026-12-18 04:59:48,562 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka compiled store full hit complete: loaded 100 session(s) headers=0 load_ms=9423
+2026-12-18 04:59:48,647 - inference_perf.datagen.replay_graph_session_datagen - INFO - Built replay schedule: 8406 events across 100 sessions (eager)
+2026-12-18 04:59:48,648 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Tier injection via header 'x-tier' over 100 session(s): {'bronze': 47, 'gold': 26, 'silver': 27} (shares: {'bronze': 0.47, 'gold': 0.26, 'silver': 0.27})
+2026-12-18 04:59:48,648 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Tier assignment map (json): {"wekatrace4_trace_0077": "gold", "wekatrace57_trace_0145": "bronze", "wekatrace18_trace_0119": "bronze", "wekatrace92_trace_0133": "bronze", "wekatrace55_trace_0025": "silver", "wekatrace56_trace_0074": "bronze", "wekatrace6_trace_0008": "silver", "wekatrace25_trace_0064": "silver", "wekatrace70_trace_0030": "bronze", "wekatrace41_trace_0114": "silver", "wekatrace37_trace_0003": "gold", "wekatrace88_trace_0031": "bronze", "wekatrace47_trace_0019": "gold", "wekatrace7_trace_0033": "gold", "wekatrace8_trace_0108": "silver", "wekatrace58_trace_0111": "bronze", "wekatrace5_trace_0081": "bronze", "wekatrace90_trace_0044": "gold", "wekatrace78_trace_0046": "bronze", "wekatrace42_trace_0047": "gold", "wekatrace49_trace_0136": "bronze", "wekatrace95_trace_0015": "gold", "wekatrace1_trace_0082": "silver", "wekatrace50_trace_0035": "silver", "wekatrace54_trace_0151": "bronze", "wekatrace46_trace_0087": "bronze", "wekatrace40_trace_0131": "gold", "wekatrace38_trace_0013": "bronze", "wekatrace36_trace_0117": "bronze", "wekatrace29_trace_0041": "bronze", "wekatrace64_trace_0090": "bronze", "wekatrace80_trace_0086": "bronze", "wekatrace28_trace_0048": "gold", "wekatrace30_trace_0094": "silver", "wekatrace39_trace_0124": "silver", "wekatrace96_trace_0073": "bronze", "wekatrace76_trace_0018": "bronze", "wekatrace2_trace_0024": "gold", "wekatrace10_trace_0049": "bronze", "wekatrace82_trace_0098": "silver", "wekatrace84_trace_0121": "bronze", "wekatrace75_trace_0029": "silver", "wekatrace35_trace_0149": "silver", "wekatrace74_trace_0004": "silver", "wekatrace11_trace_0137": "silver", "wekatrace27_trace_0050": "bronze", "wekatrace60_trace_0141": "bronze", "wekatrace15_trace_0083": "bronze", "wekatrace68_trace_0150": "bronze", "wekatrace87_trace_0043": "bronze", "wekatrace26_trace_0053": "silver", "wekatrace13_trace_0009": "gold", "wekatrace69_trace_0152": "bronze", "wekatrace0_trace_0005": "bronze", "wekatrace98_trace_0062": "silver", "wekatrace19_trace_0055": "bronze", "wekatrace53_trace_0001": "gold", "wekatrace94_trace_0109": "silver", "wekatrace73_trace_0135": "bronze", "wekatrace45_trace_0038": "silver", "wekatrace91_trace_0071": "bronze", "wekatrace21_trace_0148": "bronze", "wekatrace9_trace_0054": "bronze", "wekatrace66_trace_0110": "gold", "wekatrace62_trace_0011": "gold", "wekatrace48_trace_0099": "bronze", "wekatrace72_trace_0020": "gold", "wekatrace93_trace_0059": "silver", "wekatrace97_trace_0139": "gold", "wekatrace99_trace_0129": "bronze", "wekatrace23_trace_0070": "gold", "wekatrace77_trace_0023": "bronze", "wekatrace16_trace_0006": "bronze", "wekatrace86_trace_0045": "gold", "wekatrace3_trace_0142": "gold", "wekatrace22_trace_0002": "silver", "wekatrace14_trace_0010": "gold", "wekatrace17_trace_0140": "silver", "wekatrace34_trace_0051": "gold", "wekatrace65_trace_0067": "bronze", "wekatrace59_trace_0063": "silver", "wekatrace20_trace_0069": "bronze", "wekatrace67_trace_0144": "gold", "wekatrace81_trace_0027": "silver", "wekatrace79_trace_0096": "gold", "wekatrace61_trace_0028": "bronze", "wekatrace33_trace_0042": "silver", "wekatrace31_trace_0122": "bronze", "wekatrace24_trace_0075": "gold", "wekatrace63_trace_0097": "bronze", "wekatrace32_trace_0039": "bronze", "wekatrace51_trace_0017": "bronze", "wekatrace85_trace_0088": "silver", "wekatrace43_trace_0113": "gold", "wekatrace71_trace_0118": "silver", "wekatrace12_trace_0065": "bronze", "wekatrace52_trace_0100": "bronze", "wekatrace89_trace_0093": "bronze", "wekatrace44_trace_0014": "gold", "wekatrace83_trace_0123": "silver"}
+2026-12-18 04:59:48,648 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Weka replay session headers enabled for 100 session(s) (store_full_hit=True)
+2026-12-18 04:59:52,870 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run started
+2026-12-18 04:59:52,872 - inference_perf.loadgen.load_generator - INFO - Session pool: concurrent_sessions=16, session_rate=None, duration=900.0, warmup=300.0, timeout=None, num_sessions=100 (corpus offset 0), total_sessions=100
+2026-12-18 04:59:52,872 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace4_trace_0077: 207 events
+2026-12-18 04:59:52,875 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace57_trace_0145: 37 events
+2026-12-18 04:59:52,878 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace18_trace_0119: 121 events
+2026-12-18 04:59:52,880 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace92_trace_0133: 94 events
+2026-12-18 04:59:52,883 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace55_trace_0025: 570 events
+2026-12-18 04:59:52,890 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace4_trace_0077 (session headers override global/static headers)
+2026-12-18 04:59:52,890 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace56_trace_0074: 20 events
+2026-12-18 04:59:52,892 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace6_trace_0008: 52 events
+2026-12-18 04:59:52,893 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace25_trace_0064: 28 events
+2026-12-18 04:59:52,894 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace57_trace_0145 (session headers override global/static headers)
+2026-12-18 04:59:52,895 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace18_trace_0119 (session headers override global/static headers)
+2026-12-18 04:59:52,897 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace70_trace_0030: 22 events
+2026-12-18 04:59:52,898 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace41_trace_0114: 84 events
+2026-12-18 04:59:52,900 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace37_trace_0003: 409 events
+2026-12-18 04:59:52,900 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace92_trace_0133 (session headers override global/static headers)
+2026-12-18 04:59:52,906 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace55_trace_0025 (session headers override global/static headers)
+2026-12-18 04:59:52,909 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace56_trace_0074 (session headers override global/static headers)
+2026-12-18 04:59:52,912 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace25_trace_0064 (session headers override global/static headers)
+2026-12-18 04:59:52,913 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace70_trace_0030 (session headers override global/static headers)
+2026-12-18 04:59:52,916 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace88_trace_0031: 127 events
+2026-12-18 04:59:52,920 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace47_trace_0019: 24 events
+2026-12-18 04:59:52,923 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace7_trace_0033: 77 events
+2026-12-18 04:59:52,925 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace8_trace_0108: 23 events
+2026-12-18 04:59:52,927 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace58_trace_0111: 25 events
+2026-12-18 04:59:52,932 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace37_trace_0003 (session headers override global/static headers)
+2026-12-18 04:59:52,937 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace88_trace_0031 (session headers override global/static headers)
+2026-12-18 04:59:52,939 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace47_trace_0019 (session headers override global/static headers)
+2026-12-18 04:59:52,944 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace8_trace_0108 (session headers override global/static headers)
+2026-12-18 04:59:52,945 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace7_trace_0033 (session headers override global/static headers)
+2026-12-18 04:59:52,948 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace41_trace_0114 (session headers override global/static headers)
+2026-12-18 04:59:53,797 - inference_perf.datagen.replay_graph_session_datagen - ERROR - Request failed for event wekatrace88_trace_0031:event_000_parent_turn_0: Exception: HTTP Error 400: {"error":{"message":"This model's maximum context length is 262144 tokens. However, your prompt contains 331397 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=331397)","type":"BadRequestError","param":"input_tokens","code":400}}
+2026-12-18 04:59:53,799 - inference_perf.datagen.replay_graph_session_datagen - INFO - Session wekatrace88_trace_0031 failure notification sent to main process (cancelled_events=126)
+2026-12-18 04:59:53,802 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace5_trace_0081: 39 events
+2026-12-18 04:59:53,819 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace5_trace_0081 (session headers override global/static headers)
+2026-12-18 04:59:53,822 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_050_parent_turn_50 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_001_parent_turn_1 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_002_parent_turn_2 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_003_parent_turn_3 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_004_parent_turn_4 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_005_parent_turn_5 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_006_parent_turn_6 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_007_parent_turn_7 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_008_parent_turn_8 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_009_parent_turn_9 skipping — predecessor failed
+2026-12-18 04:59:53,823 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_010_parent_turn_10 skipping — predecessor failed
+2026-12-18 04:59:53,824 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_011_parent_turn_11 skipping — predecessor failed
+2026-12-18 04:59:53,844 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_051_parent_turn_51 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,844 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_012_parent_turn_12 skipping — predecessor failed
+2026-12-18 04:59:53,863 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_052_parent_turn_52 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,863 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_013_parent_turn_13 skipping — predecessor failed
+2026-12-18 04:59:53,864 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_014_parent_turn_14 skipping — predecessor failed
+2026-12-18 04:59:53,864 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_015_parent_turn_15 skipping — predecessor failed
+2026-12-18 04:59:53,864 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_016_parent_turn_16 skipping — predecessor failed
+2026-12-18 04:59:53,864 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_017_parent_turn_17 skipping — predecessor failed
+2026-12-18 04:59:53,864 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_018_parent_turn_18 skipping — predecessor failed
+2026-12-18 04:59:53,864 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_019_parent_turn_19 skipping — predecessor failed
+2026-12-18 04:59:53,864 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_020_parent_turn_20 skipping — predecessor failed
+2026-12-18 04:59:53,883 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_021_parent_turn_21 skipping — predecessor failed
+2026-12-18 04:59:53,884 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_053_parent_turn_53 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,884 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_022_parent_turn_22 skipping — predecessor failed
+2026-12-18 04:59:53,884 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_023_parent_turn_23 skipping — predecessor failed
+2026-12-18 04:59:53,903 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_054_parent_turn_54 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,904 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_024_parent_turn_24 skipping — predecessor failed
+2026-12-18 04:59:53,904 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_025_parent_turn_25 skipping — predecessor failed
+2026-12-18 04:59:53,924 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_026_parent_turn_26 skipping — predecessor failed
+2026-12-18 04:59:53,924 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_055_parent_turn_55 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,925 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_027_parent_turn_27 skipping — predecessor failed
+2026-12-18 04:59:53,925 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_028_parent_turn_28 skipping — predecessor failed
+2026-12-18 04:59:53,945 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_056_parent_turn_56 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,945 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_029_parent_turn_29 skipping — predecessor failed
+2026-12-18 04:59:53,945 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_030_parent_turn_30 skipping — predecessor failed
+2026-12-18 04:59:53,945 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_031_parent_turn_31 skipping — predecessor failed
+2026-12-18 04:59:53,945 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_032_parent_turn_32 skipping — predecessor failed
+2026-12-18 04:59:53,946 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_033_parent_turn_33 skipping — predecessor failed
+2026-12-18 04:59:53,966 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_057_parent_turn_57 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,966 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_034_parent_turn_34 skipping — predecessor failed
+2026-12-18 04:59:53,966 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_035_parent_turn_35 skipping — predecessor failed
+2026-12-18 04:59:53,967 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_036_parent_turn_36 skipping — predecessor failed
+2026-12-18 04:59:53,967 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_037_parent_turn_37 skipping — predecessor failed
+2026-12-18 04:59:53,967 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_038_parent_turn_38 skipping — predecessor failed
+2026-12-18 04:59:53,987 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_058_parent_turn_58 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_039_parent_turn_39 skipping — predecessor failed
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_040_parent_turn_40 skipping — predecessor failed
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_041_parent_turn_41 skipping — predecessor failed
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_042_parent_turn_42 skipping — predecessor failed
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_043_parent_turn_43 skipping — predecessor failed
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_044_parent_turn_44 skipping — predecessor failed
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_045_parent_turn_45 skipping — predecessor failed
+2026-12-18 04:59:53,988 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_046_parent_turn_46 skipping — predecessor failed
+2026-12-18 04:59:53,989 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_047_parent_turn_47 skipping — predecessor failed
+2026-12-18 04:59:54,009 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_059_parent_turn_59 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,009 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_048_parent_turn_48 skipping — predecessor failed
+2026-12-18 04:59:54,010 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_049_parent_turn_49 skipping — predecessor failed
+2026-12-18 04:59:54,030 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_060_parent_turn_60 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,051 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_061_parent_turn_61 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,072 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_062_parent_turn_62 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,094 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_063_parent_turn_63 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,105 - inference_perf.datagen.replay_graph_session_datagen - ERROR - Request failed for event wekatrace7_trace_0033:event_000_parent_turn_0: Exception: HTTP Error 400: {"error":{"message":"This model's maximum context length is 262144 tokens. However, your prompt contains 423832 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=423832)","type":"BadRequestError","param":"input_tokens","code":400}}
+2026-12-18 04:59:54,107 - inference_perf.datagen.replay_graph_session_datagen - INFO - Session wekatrace7_trace_0033 failure notification sent to main process (cancelled_events=76)
+2026-12-18 04:59:54,108 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace90_trace_0044: 21 events
+2026-12-18 04:59:54,110 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace90_trace_0044 (session headers override global/static headers)
+2026-12-18 04:59:54,115 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_064_parent_turn_64 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,130 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_001_parent_turn_1 skipping — predecessor failed
+2026-12-18 04:59:54,130 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_067_parent_turn_67 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,130 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_002_parent_turn_2 skipping — predecessor failed
+2026-12-18 04:59:54,130 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_003_parent_turn_3 skipping — predecessor failed
+2026-12-18 04:59:54,131 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_004_parent_turn_4 skipping — predecessor failed
+2026-12-18 04:59:54,138 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_065_parent_turn_65 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,151 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_068_parent_turn_68 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_005_parent_turn_5 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_006_parent_turn_6 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_007_parent_turn_7 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_008_parent_turn_8 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_009_parent_turn_9 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_010_parent_turn_10 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_011_parent_turn_11 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_012_parent_turn_12 skipping — predecessor failed
+2026-12-18 04:59:54,152 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_013_parent_turn_13 skipping — predecessor failed
+2026-12-18 04:59:54,160 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_066_parent_turn_66 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,170 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_069_parent_turn_69 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,171 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_014_parent_turn_14 skipping — predecessor failed
+2026-12-18 04:59:54,171 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_015_parent_turn_15 skipping — predecessor failed
+2026-12-18 04:59:54,171 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_016_parent_turn_16 skipping — predecessor failed
+2026-12-18 04:59:54,171 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_017_parent_turn_17 skipping — predecessor failed
+2026-12-18 04:59:54,171 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_018_parent_turn_18 skipping — predecessor failed
+2026-12-18 04:59:54,183 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_067_parent_turn_67 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,188 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_019_parent_turn_19 skipping — predecessor failed
+2026-12-18 04:59:54,189 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_070_parent_turn_70 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,189 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_020_parent_turn_20 skipping — predecessor failed
+2026-12-18 04:59:54,189 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_021_parent_turn_21 skipping — predecessor failed
+2026-12-18 04:59:54,189 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_022_parent_turn_22 skipping — predecessor failed
+2026-12-18 04:59:54,189 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_023_parent_turn_23 skipping — predecessor failed
+2026-12-18 04:59:54,207 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_071_parent_turn_71 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_024_parent_turn_24 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_025_parent_turn_25 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_026_parent_turn_26 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_027_parent_turn_27 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_028_parent_turn_28 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_068_parent_turn_68 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_029_parent_turn_29 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_030_parent_turn_30 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_031_parent_turn_31 skipping — predecessor failed
+2026-12-18 04:59:54,208 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_032_parent_turn_32 skipping — predecessor failed
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_072_parent_turn_72 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_033_parent_turn_33 skipping — predecessor failed
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_034_parent_turn_34 skipping — predecessor failed
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_035_parent_turn_35 skipping — predecessor failed
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_036_parent_turn_36 skipping — predecessor failed
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_037_parent_turn_37 skipping — predecessor failed
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_038_parent_turn_38 skipping — predecessor failed
+2026-12-18 04:59:54,227 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_039_parent_turn_39 skipping — predecessor failed
+2026-12-18 04:59:54,228 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_040_parent_turn_40 skipping — predecessor failed
+2026-12-18 04:59:54,228 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_041_parent_turn_41 skipping — predecessor failed
+2026-12-18 04:59:54,234 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_069_parent_turn_69 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,246 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_073_parent_turn_73 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,246 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_042_parent_turn_42 skipping — predecessor failed
+2026-12-18 04:59:54,246 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_043_parent_turn_43 skipping — predecessor failed
+2026-12-18 04:59:54,246 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_044_parent_turn_44 skipping — predecessor failed
+2026-12-18 04:59:54,246 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_045_parent_turn_45 skipping — predecessor failed
+2026-12-18 04:59:54,246 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_046_parent_turn_46 skipping — predecessor failed
+2026-12-18 04:59:54,246 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_047_parent_turn_47 skipping — predecessor failed
+2026-12-18 04:59:54,247 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_048_parent_turn_48 skipping — predecessor failed
+2026-12-18 04:59:54,247 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_049_parent_turn_49 skipping — predecessor failed
+2026-12-18 04:59:54,247 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_050_parent_turn_50 skipping — predecessor failed
+2026-12-18 04:59:54,247 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_051_parent_turn_51 skipping — predecessor failed
+2026-12-18 04:59:54,247 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_052_parent_turn_52 skipping — predecessor failed
+2026-12-18 04:59:54,247 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_053_parent_turn_53 skipping — predecessor failed
+2026-12-18 04:59:54,247 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_054_parent_turn_54 skipping — predecessor failed
+2026-12-18 04:59:54,257 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_070_parent_turn_70 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,265 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_074_parent_turn_74 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,265 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_055_parent_turn_55 skipping — predecessor failed
+2026-12-18 04:59:54,279 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_071_parent_turn_71 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,283 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_056_parent_turn_56 skipping — predecessor failed
+2026-12-18 04:59:54,283 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_075_parent_turn_75 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,284 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_057_parent_turn_57 skipping — predecessor failed
+2026-12-18 04:59:54,284 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_058_parent_turn_58 skipping — predecessor failed
+2026-12-18 04:59:54,284 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_059_parent_turn_59 skipping — predecessor failed
+2026-12-18 04:59:54,301 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_076_parent_turn_76 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_060_parent_turn_60 skipping — predecessor failed
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_061_parent_turn_61 skipping — predecessor failed
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_062_parent_turn_62 skipping — predecessor failed
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_063_parent_turn_63 skipping — predecessor failed
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_064_parent_turn_64 skipping — predecessor failed
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_065_parent_turn_65 skipping — predecessor failed
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace7_trace_0033:event_066_parent_turn_66 skipping — predecessor failed
+2026-12-18 04:59:54,302 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_072_parent_turn_72 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,325 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_073_parent_turn_73 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,348 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_074_parent_turn_74 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,370 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_075_parent_turn_75 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,394 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_076_parent_turn_76 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,417 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_077_parent_turn_77 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,440 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_078_parent_turn_78 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,464 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_079_parent_turn_79 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,489 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_080_parent_turn_80 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,513 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_081_parent_turn_81 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,538 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_082_parent_turn_82 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,562 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_083_parent_turn_83 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,586 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_084_parent_turn_84 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,611 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_085_parent_turn_85 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,636 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_086_parent_turn_86 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,660 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_087_parent_turn_87 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,685 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_088_parent_turn_88 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,710 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_089_parent_turn_89 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,734 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_090_parent_turn_90 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,759 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_091_parent_turn_91 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,785 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_092_parent_turn_92 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,810 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_093_parent_turn_93 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,835 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_094_parent_turn_94 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,861 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_095_parent_turn_95 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,887 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_096_parent_turn_96 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,912 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_097_parent_turn_97 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,939 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_098_parent_turn_98 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,968 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_099_parent_turn_99 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:54,995 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_100_parent_turn_100 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,023 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_101_parent_turn_101 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,051 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_102_parent_turn_102 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,079 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_103_parent_turn_103 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,108 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_104_parent_turn_104 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,136 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_105_parent_turn_105 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,141 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace58_trace_0111 (session headers override global/static headers)
+2026-12-18 04:59:55,166 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_106_parent_turn_106 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,195 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_107_parent_turn_107 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,223 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_108_parent_turn_108 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,252 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_109_parent_turn_109 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,282 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_110_parent_turn_110 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,316 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_111_parent_turn_111 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,345 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_112_parent_turn_112 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,375 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_113_parent_turn_113 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,404 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_114_parent_turn_114 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,436 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_115_parent_turn_115 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,467 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_116_parent_turn_116 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,497 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_117_parent_turn_117 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,529 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_118_parent_turn_118 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,558 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_119_parent_turn_119 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,590 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_120_parent_turn_120 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,621 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_121_parent_turn_121 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,651 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_122_parent_turn_122 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,683 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_123_parent_turn_123 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,714 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_124_parent_turn_124 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,750 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_125_parent_turn_125 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:55,782 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace88_trace_0031:event_126_parent_turn_126 skipping — session already failed (pre-wait check)
+2026-12-18 04:59:56,031 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace6_trace_0008 (session headers override global/static headers)
+2026-12-18 05:06:43,033 - inference_perf.datagen.replay_graph_session_datagen - ERROR - Request failed for event wekatrace57_trace_0145:event_006_parent_turn_6: Exception: HTTP Error 400: {"error":{"message":"This model's maximum context length is 262144 tokens. However, your prompt contains 262378 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=262378)","type":"BadRequestError","param":"input_tokens","code":400}}
+2026-12-18 05:06:43,034 - inference_perf.datagen.replay_graph_session_datagen - INFO - Session wekatrace57_trace_0145 failure notification sent to main process (cancelled_events=30)
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_007_parent_turn_7 skipping — predecessor failed
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_008_parent_turn_8 skipping — predecessor failed
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_009_parent_turn_9 skipping — predecessor failed
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_010_parent_turn_10 skipping — predecessor failed
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_011_parent_turn_11 skipping — predecessor failed
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_012_parent_turn_12 skipping — predecessor failed
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_013_parent_turn_13 skipping — predecessor failed
+2026-12-18 05:06:43,035 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_014_parent_turn_14 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_015_parent_turn_15 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_016_parent_turn_16 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_017_parent_turn_17 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_018_parent_turn_18 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_019_parent_turn_19 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_020_parent_turn_20 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_021_parent_turn_21 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_022_parent_turn_22 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_023_parent_turn_23 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_024_parent_turn_24 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_025_parent_turn_25 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_026_parent_turn_26 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Dispatching session wekatrace78_trace_0046: 68 events
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_027_parent_turn_27 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_028_parent_turn_28 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_029_parent_turn_29 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_030_parent_turn_30 skipping — predecessor failed
+2026-12-18 05:06:43,036 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_031_parent_turn_31 skipping — predecessor failed
+2026-12-18 05:06:43,037 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_032_parent_turn_32 skipping — predecessor failed
+2026-12-18 05:06:43,037 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_033_parent_turn_33 skipping — predecessor failed
+2026-12-18 05:06:43,037 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_034_parent_turn_34 skipping — predecessor failed
+2026-12-18 05:06:43,037 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_035_parent_turn_35 skipping — predecessor failed
+2026-12-18 05:06:43,037 - inference_perf.datagen.replay_graph_session_datagen - INFO - Event wekatrace57_trace_0145:event_036_parent_turn_36 skipping — predecessor failed
+2026-12-18 05:06:43,053 - inference_perf.datagen.weka_trace_replay_datagen - INFO - Applied 1 session header(s) for session wekatrace78_trace_0046 (session headers override global/static headers)
+2026-12-18 05:14:52,872 - inference_perf.loadgen.load_generator - INFO - Stage 0: duration 900.0s reached (completed_sessions=3/100, active=16, peak_active=16, warmup=300.0s)
+2026-12-18 05:14:53,875 - inference_perf.loadgen.load_generator - INFO - Stage 0 - session-based run completed (actual_duration=901.0s, duration_configured=900.0, warmup=300.0, completed_sessions=3, peak_active=16, duration_reached=True)
+Overall Progress ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 1/1 0:00:00 0:15:01
+
+2026-12-18 05:14:54,891 - inference_perf.reportgen.base - INFO - Generating Reports...
+2026-12-18 05:14:57,498 - inference_perf.reportgen.base - INFO - Excluded 96/262 request(s) outside post-warmup measurement window(s)
+2026-12-18 05:14:59,858 - inference_perf.reportgen.base - INFO - Stage 0 lifecycle metrics: successes=165 failures=1 TTFT mean=22.538886921076724 ITL mean=0.03840089882698554 (measurement window warmup=300.0 duration=900.0)
+2026-12-18 05:14:59,872 - inference_perf.reportgen.base - WARNING - Prometheus Metrics Client is not configured or not of type PrometheusMetricsClient
+2026-12-18 05:14:59,902 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/summary_lifecycle_metrics.json
+2026-12-18 05:14:59,902 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/stage_0_lifecycle_metrics.json
+2026-12-18 05:15:00,631 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/per_request_lifecycle_metrics.json
+2026-12-18 05:15:00,631 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/summary_session_lifecycle_metrics.json
+2026-12-18 05:15:00,631 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/stage_0_session_lifecycle_metrics.json
+2026-12-18 05:15:00,635 - inference_perf.client.filestorage.local - INFO - Report saved to: /home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-weka-cc-phase-tier/b2_baseline/g30_s30_b40/concurrency_16/config.yaml
+=== START_SUMMARY ===
+{
+  "benchmark_time_seconds": 596.2983127969783,
+  "load_summary": {
+    "count": 166,
+    "schedule_delay": {
+      "mean": 531.6729144887628,
+      "min": 0.019482359057292342,
+      "max": 858.4912367661018,
+      "p0.1": 4.71986123125651,
+      "p1": 57.067362959636384,
+      "p5": 265.0201008541626,
+      "p10": 335.27125451143365,
+      "p25": 400.9042794274865,
+      "median": 553.014098320622,
+      "p75": 668.7696233870811,
+      "p90": 740.8696129354648,
+      "p95": 784.0726558566676,
+      "p99": 836.9464198753353,
+      "p99.9": 856.8406202422689
+    }
+  },
+  "successes": {
+    "count": 165,
+    "latency": {
+      "request_latency": {
+        "mean": 38.71565768437912,
+        "min": 2.7797794491052628,
+        "max": 230.66219574213028,
+        "p0.1": 3.073011517636478,
+        "p1": 4.575271344706416,
+        "p5": 7.843574391724544,
+        "p10": 13.670369192771615,
+        "p25": 22.353147000074387,
+        "median": 32.715032080886886,
+        "p75": 48.50626416108571,
+        "p90": 65.33683345480821,
+        "p95": 79.82515086042693,
+        "p99": 137.0218783672609,
+        "p99.9": 222.8506215024494
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.14078695818287013,
+        "min": 0.032106880713997525,
+        "max": 0.6746087410720065,
+        "p0.1": 0.03222561496478549,
+        "p1": 0.03363537526854609,
+        "p5": 0.03673528996591038,
+        "p10": 0.04584633602972376,
+        "p25": 0.06755670371805192,
+        "median": 0.1151485978345571,
+        "p75": 0.18180956560896622,
+        "p90": 0.2785147344285563,
+        "p95": 0.31883155084206816,
+        "p99": 0.4323270653904239,
+        "p99.9": 0.6377125805666065
+      },
+      "time_per_output_token": {
+        "mean": 0.03897074446280672,
+        "min": 0.022086226720906172,
+        "max": 0.2107499084532535,
+        "p0.1": 0.022583643197713846,
+        "p1": 0.026066109004365408,
+        "p5": 0.029011381756106888,
+        "p10": 0.030635914792301995,
+        "p25": 0.03378125007583441,
+        "median": 0.03623566594269636,
+        "p75": 0.03986985464247742,
+        "p90": 0.045929395383749114,
+        "p95": 0.04818588286342822,
+        "p99": 0.10331326450605406,
+        "p99.9": 0.19696944722452397
+      },
+      "time_to_first_token": {
+        "mean": 22.538886921076724,
+        "min": 0.217482706066221,
+        "max": 103.32543008588254,
+        "p0.1": 0.2307085467185825,
+        "p1": 0.3191445514559746,
+        "p5": 0.5609394859056921,
+        "p10": 2.52451117085293,
+        "p25": 11.510592725826427,
+        "median": 21.063822662923485,
+        "p75": 30.197080170968547,
+        "p90": 40.50301576228812,
+        "p95": 50.92932555610308,
+        "p99": 61.14167365954247,
+        "p99.9": 97.15484636471561
+      },
+      "inter_token_latency": {
+        "mean": 0.03840089882698554,
+        "min": 0.0,
+        "max": 2.6948465348687023,
+        "p0.1": 0.0,
+        "p1": 0.01689157558372244,
+        "p5": 0.02235465619014576,
+        "p10": 0.025561078428290786,
+        "p25": 0.029944191628601402,
+        "median": 0.03208107512909919,
+        "p75": 0.033858596289064735,
+        "p90": 0.03539161968510598,
+        "p95": 0.036692118248902256,
+        "p99": 0.27240907922154306,
+        "p99.9": 1.0579700865577906
+      }
+    },
+    "throughput": {
+      "input_tokens_per_sec": 23134.063444343028,
+      "output_tokens_per_sec": 115.47911258881051,
+      "total_tokens_per_sec": 23249.54255693184,
+      "requests_per_sec": 0.2767071387910795,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 324409.0909090909,
+      "min": 74589.0,
+      "max": 1007760.0,
+      "p0.1": 74734.304,
+      "p1": 76466.36,
+      "p5": 89618.0,
+      "p10": 116022.60000000002,
+      "p25": 240323.0,
+      "median": 347414.0,
+      "p75": 424347.0,
+      "p90": 474491.2,
+      "p95": 485071.39999999997,
+      "p99": 542973.0,
+      "p99.9": 931805.2040000058
+    },
+    "prompt_len": {
+      "mean": 83604.86666666667,
+      "min": 19166.0,
+      "max": 261033.0,
+      "p0.1": 19220.284,
+      "p1": 19722.28,
+      "p5": 22934.6,
+      "p10": 29729.200000000004,
+      "p25": 61518.0,
+      "median": 89613.0,
+      "p75": 109502.0,
+      "p90": 122770.8,
+      "p95": 124785.4,
+      "p99": 140199.08,
+      "p99.9": 241279.52800000153
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 13799821.0,
+      "cached": 0.0,
+      "uncached": 13799821.0,
+      "mean": 83635.2787878788,
+      "min": 19183.0,
+      "max": 261053.0,
+      "p0.1": 19237.448,
+      "p1": 19742.2,
+      "p5": 22949.2,
+      "p10": 29763.200000000004,
+      "p25": 61554.0,
+      "median": 89638.0,
+      "p75": 109523.0,
+      "p90": 122798.2,
+      "p95": 124837.0,
+      "p99": 140219.8,
+      "p99.9": 241299.85600000154
+    },
+    "output_len": {
+      "mean": 417.3333333333333,
+      "min": 30.0,
+      "max": 5037.0,
+      "p0.1": 38.036,
+      "p1": 85.4,
+      "p5": 108.4,
+      "p10": 122.00000000000001,
+      "p25": 155.0,
+      "median": 242.0,
+      "p75": 370.0,
+      "p90": 805.0,
+      "p95": 1110.8,
+      "p99": 3178.7599999999834,
+      "p99.9": 4849.384000000015
+    },
+    "output_tokens": {
+      "total": 68860.0,
+      "mean": 417.3333333333333,
+      "min": 30.0,
+      "max": 5037.0,
+      "p0.1": 38.036,
+      "p1": 85.4,
+      "p5": 108.4,
+      "p10": 122.00000000000001,
+      "p25": 155.0,
+      "median": 242.0,
+      "p75": 370.0,
+      "p90": 805.0,
+      "p95": 1110.8,
+      "p99": 3178.7599999999834,
+      "p99.9": 4849.384000000015
+    },
+    "token_count_mismatches": 15
+  },
+  "failures": {
+    "count": 1,
+    "request_latency": {
+      "mean": 0.20923156407661736,
+      "min": 0.20923156407661736,
+      "max": 0.20923156407661736,
+      "p0.1": 0.20923156407661736,
+      "p1": 0.20923156407661736,
+      "p5": 0.20923156407661736,
+      "p10": 0.20923156407661736,
+      "p25": 0.20923156407661736,
+      "median": 0.20923156407661736,
+      "p75": 0.20923156407661736,
+      "p90": 0.20923156407661736,
+      "p95": 0.20923156407661736,
+      "p99": 0.20923156407661736,
+      "p99.9": 0.20923156407661736
+    },
+    "prompt_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "by_label": {
+      "400 - Context Window": {
+        "count": 1,
+        "messages": [
+          {
+            "message": "This model's maximum context length is 262144 tokens. However, your prompt contains 262378 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=262378)",
+            "session_ids": [
+              "wekatrace57_trace_0145"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+=== END_SUMMARY ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "actual_duration": 901.0029966831207,
+    "concurrent_sessions": 16,
+    "duration_configured": 900.0,
+    "warmup_configured": 300.0,
+    "timeout_configured": null,
+    "session_rate": null,
+    "measurement_window_sec": {
+      "start_offset": 300.0,
+      "end_offset": 900.0,
+      "length": 600.0
+    }
+  },
+  "benchmark_time_seconds": 596.2983127969783,
+  "load_summary": {
+    "count": 166,
+    "schedule_delay": {
+      "mean": 531.6729144887628,
+      "min": 0.019482359057292342,
+      "max": 858.4912367661018,
+      "p0.1": 4.71986123125651,
+      "p1": 57.067362959636384,
+      "p5": 265.0201008541626,
+      "p10": 335.27125451143365,
+      "p25": 400.9042794274865,
+      "median": 553.014098320622,
+      "p75": 668.7696233870811,
+      "p90": 740.8696129354648,
+      "p95": 784.0726558566676,
+      "p99": 836.9464198753353,
+      "p99.9": 856.8406202422689
+    },
+    "send_duration": 556.485591327073,
+    "requested_rate": 0.0,
+    "achieved_rate": 0.29830062554563774,
+    "concurrency": 16
+  },
+  "successes": {
+    "count": 165,
+    "latency": {
+      "request_latency": {
+        "mean": 38.71565768437912,
+        "min": 2.7797794491052628,
+        "max": 230.66219574213028,
+        "p0.1": 3.073011517636478,
+        "p1": 4.575271344706416,
+        "p5": 7.843574391724544,
+        "p10": 13.670369192771615,
+        "p25": 22.353147000074387,
+        "median": 32.715032080886886,
+        "p75": 48.50626416108571,
+        "p90": 65.33683345480821,
+        "p95": 79.82515086042693,
+        "p99": 137.0218783672609,
+        "p99.9": 222.8506215024494
+      },
+      "normalized_time_per_output_token": {
+        "mean": 0.14078695818287013,
+        "min": 0.032106880713997525,
+        "max": 0.6746087410720065,
+        "p0.1": 0.03222561496478549,
+        "p1": 0.03363537526854609,
+        "p5": 0.03673528996591038,
+        "p10": 0.04584633602972376,
+        "p25": 0.06755670371805192,
+        "median": 0.1151485978345571,
+        "p75": 0.18180956560896622,
+        "p90": 0.2785147344285563,
+        "p95": 0.31883155084206816,
+        "p99": 0.4323270653904239,
+        "p99.9": 0.6377125805666065
+      },
+      "time_per_output_token": {
+        "mean": 0.03897074446280672,
+        "min": 0.022086226720906172,
+        "max": 0.2107499084532535,
+        "p0.1": 0.022583643197713846,
+        "p1": 0.026066109004365408,
+        "p5": 0.029011381756106888,
+        "p10": 0.030635914792301995,
+        "p25": 0.03378125007583441,
+        "median": 0.03623566594269636,
+        "p75": 0.03986985464247742,
+        "p90": 0.045929395383749114,
+        "p95": 0.04818588286342822,
+        "p99": 0.10331326450605406,
+        "p99.9": 0.19696944722452397
+      },
+      "time_to_first_token": {
+        "mean": 22.538886921076724,
+        "min": 0.217482706066221,
+        "max": 103.32543008588254,
+        "p0.1": 0.2307085467185825,
+        "p1": 0.3191445514559746,
+        "p5": 0.5609394859056921,
+        "p10": 2.52451117085293,
+        "p25": 11.510592725826427,
+        "median": 21.063822662923485,
+        "p75": 30.197080170968547,
+        "p90": 40.50301576228812,
+        "p95": 50.92932555610308,
+        "p99": 61.14167365954247,
+        "p99.9": 97.15484636471561
+      },
+      "inter_token_latency": {
+        "mean": 0.03840089882698554,
+        "min": 0.0,
+        "max": 2.6948465348687023,
+        "p0.1": 0.0,
+        "p1": 0.01689157558372244,
+        "p5": 0.02235465619014576,
+        "p10": 0.025561078428290786,
+        "p25": 0.029944191628601402,
+        "median": 0.03208107512909919,
+        "p75": 0.033858596289064735,
+        "p90": 0.03539161968510598,
+        "p95": 0.036692118248902256,
+        "p99": 0.27240907922154306,
+        "p99.9": 1.0579700865577906
+      }
+    },
+    "throughput": {
+      "input_tokens_per_sec": 23134.063444343028,
+      "output_tokens_per_sec": 115.47911258881051,
+      "total_tokens_per_sec": 23249.54255693184,
+      "requests_per_sec": 0.2767071387910795,
+      "images_per_sec": 0.0,
+      "videos_per_sec": 0.0,
+      "audios_per_sec": 0.0
+    },
+    "request_size_bytes": {
+      "mean": 324409.0909090909,
+      "min": 74589.0,
+      "max": 1007760.0,
+      "p0.1": 74734.304,
+      "p1": 76466.36,
+      "p5": 89618.0,
+      "p10": 116022.60000000002,
+      "p25": 240323.0,
+      "median": 347414.0,
+      "p75": 424347.0,
+      "p90": 474491.2,
+      "p95": 485071.39999999997,
+      "p99": 542973.0,
+      "p99.9": 931805.2040000058
+    },
+    "prompt_len": {
+      "mean": 83604.86666666667,
+      "min": 19166.0,
+      "max": 261033.0,
+      "p0.1": 19220.284,
+      "p1": 19722.28,
+      "p5": 22934.6,
+      "p10": 29729.200000000004,
+      "p25": 61518.0,
+      "median": 89613.0,
+      "p75": 109502.0,
+      "p90": 122770.8,
+      "p95": 124785.4,
+      "p99": 140199.08,
+      "p99.9": 241279.52800000153
+    },
+    "image": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "video": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "frames": null,
+      "pixels": null,
+      "bytes": null,
+      "aspect_ratio": null
+    },
+    "audio": {
+      "count": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "p0.1": 0.0,
+        "p1": 0.0,
+        "p5": 0.0,
+        "p10": 0.0,
+        "p25": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p99.9": 0.0
+      },
+      "seconds": null,
+      "bytes": null
+    },
+    "prompt_tokens": {
+      "total": 13799821.0,
+      "cached": 0.0,
+      "uncached": 13799821.0,
+      "mean": 83635.2787878788,
+      "min": 19183.0,
+      "max": 261053.0,
+      "p0.1": 19237.448,
+      "p1": 19742.2,
+      "p5": 22949.2,
+      "p10": 29763.200000000004,
+      "p25": 61554.0,
+      "median": 89638.0,
+      "p75": 109523.0,
+      "p90": 122798.2,
+      "p95": 124837.0,
+      "p99": 140219.8,
+      "p99.9": 241299.85600000154
+    },
+    "output_len": {
+      "mean": 417.3333333333333,
+      "min": 30.0,
+      "max": 5037.0,
+      "p0.1": 38.036,
+      "p1": 85.4,
+      "p5": 108.4,
+      "p10": 122.00000000000001,
+      "p25": 155.0,
+      "median": 242.0,
+      "p75": 370.0,
+      "p90": 805.0,
+      "p95": 1110.8,
+      "p99": 3178.7599999999834,
+      "p99.9": 4849.384000000015
+    },
+    "output_tokens": {
+      "total": 68860.0,
+      "mean": 417.3333333333333,
+      "min": 30.0,
+      "max": 5037.0,
+      "p0.1": 38.036,
+      "p1": 85.4,
+      "p5": 108.4,
+      "p10": 122.00000000000001,
+      "p25": 155.0,
+      "median": 242.0,
+      "p75": 370.0,
+      "p90": 805.0,
+      "p95": 1110.8,
+      "p99": 3178.7599999999834,
+      "p99.9": 4849.384000000015
+    },
+    "token_count_mismatches": 15
+  },
+  "failures": {
+    "count": 1,
+    "request_latency": {
+      "mean": 0.20923156407661736,
+      "min": 0.20923156407661736,
+      "max": 0.20923156407661736,
+      "p0.1": 0.20923156407661736,
+      "p1": 0.20923156407661736,
+      "p5": 0.20923156407661736,
+      "p10": 0.20923156407661736,
+      "p25": 0.20923156407661736,
+      "median": 0.20923156407661736,
+      "p75": 0.20923156407661736,
+      "p90": 0.20923156407661736,
+      "p95": 0.20923156407661736,
+      "p99": 0.20923156407661736,
+      "p99.9": 0.20923156407661736
+    },
+    "prompt_len": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "p0.1": 0.0,
+      "p1": 0.0,
+      "p5": 0.0,
+      "p10": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 0.0,
+      "p90": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "p99.9": 0.0
+    },
+    "by_label": {
+      "400 - Context Window": {
+        "count": 1,
+        "messages": [
+          {
+            "message": "This model's maximum context length is 262144 tokens. However, your prompt contains 262378 input tokens, which exceeds this limit even without any output tokens. Please reduce the length of the input prompt. (parameter=input_tokens, value=262378)",
+            "session_ids": [
+              "wekatrace57_trace_0145"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
+=== END_STAGE_0 ===
+=== START_STAGE_0 ===
+{
+  "stage_metadata": {
+    "stage_id": 0,
+    "status": "COMPLETED",
+    "timeout_configured": null,
+    "duration_configured": 900.0,
+    "warmup_configured": 300.0,
+    "actual_duration": 901.0029966831207,
+    "concurrent_sessions": 16,
+    "session_rate": null,
+    "exit_reason": "duration_reached"
+  },
+  "num_sessions": 3,
+  "num_sessions_succeeded": 0,
+  "num_sessions_failed": 3,
+  "total_events": 241,
+  "total_events_completed": 6,
+  "total_events_cancelled": 232,
+  "sessions_with_recorded_substitution": 0,
+  "total_recorded_substitutions": {
+    "count": 0,
+    "messages": []
+  },
+  "sessions_per_second": 0.007314217708965625,
+  "session_duration_sec": {
+    "mean": 137.40851163864136,
+    "min": 0.881270170211792,
+    "max": 410.16006350517273,
+    "p0.1": 0.8818760323524475,
+    "p1": 0.8873287916183472,
+    "p5": 0.9115632772445679,
+    "p10": 0.9418563842773438,
+    "p25": 1.0327357053756714,
+    "median": 1.1842012405395508,
+    "p75": 205.67213237285614,
+    "p90": 328.3648910522461,
+    "p95": 369.26247727870935,
+    "p99": 401.98054625988004,
+    "p99.9": 409.34211178064356
+  },
+  "num_events": {
+    "mean": 80.33333333333333,
+    "min": 37.0,
+    "max": 127.0,
+    "p0.1": 37.08,
+    "p1": 37.8,
+    "p5": 41.0,
+    "p10": 45.0,
+    "p25": 57.0,
+    "median": 77.0,
+    "p75": 102.0,
+    "p90": 117.0,
+    "p95": 122.0,
+    "p99": 126.0,
+    "p99.9": 126.9
+  },
+  "num_events_cancelled": {
+    "mean": 77.33333333333333,
+    "min": 30.0,
+    "max": 126.0,
+    "p0.1": 30.092,
+    "p1": 30.92,
+    "p5": 34.6,
+    "p10": 39.2,
+    "p25": 53.0,
+    "median": 76.0,
+    "p75": 101.0,
+    "p90": 116.0,
+    "p95": 121.0,
+    "p99": 125.0,
+    "p99.9": 125.9
+  },
+  "total_input_tokens": {
+    "mean": 513362.6666666667,
+    "min": 0.0,
+    "max": 1540088.0,
+    "p0.1": 0.0,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 770044.0,
+    "p90": 1232070.4000000001,
+    "p95": 1386079.2,
+    "p99": 1509286.24,
+    "p99.9": 1537007.8240000003
+  },
+  "total_output_tokens": {
+    "mean": 886.3333333333334,
+    "min": 0.0,
+    "max": 2659.0,
+    "p0.1": 0.0,
+    "p1": 0.0,
+    "p5": 0.0,
+    "p10": 0.0,
+    "p25": 0.0,
+    "median": 0.0,
+    "p75": 1329.5,
+    "p90": 2127.2000000000003,
+    "p95": 2393.1,
+    "p99": 2605.82,
+    "p99.9": 2653.6820000000007
+  }
+}
+=== END_STAGE_0 ===
+                         Throughput and Goodput Summary                         
+┏━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━┓
+┃       ┃          ┃ Achiev… ┃    Error ┃       ┃      In ┃      Out ┃     Tot ┃
+┃ Stage ┃ Req Rate ┃    Rate ┃     Rate ┃ Req/s ┃ Tokens… ┃ Tokens/s ┃ Tokens… ┃
+┡━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━┩
+│     0 │      0.0 │     0.3 │     0.6% │   0.3 │ 23134.1 │    115.5 │ 23249.5 │
+└───────┴──────────┴─────────┴──────────┴───────┴─────────┴──────────┴─────────┘
+                          Request & Token Latency (ms)                          
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃   Req ┃   Req ┃   Req ┃       ┃       ┃       ┃       ┃       ┃      ┃
+┃       ┃   Lat ┃   Lat ┃   Lat ┃  TTFT ┃  TTFT ┃  TTFT ┃   ITL ┃   ITL ┃  ITL ┃
+┃ Stage ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃   P90 ┃  Mean ┃   Med ┃  P90 ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │ 3871… │ 3271… │ 6533… │ 2253… │ 2106… │ 4050… │  38.4 │  32.1 │ 35.4 │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                          Token Generation Speed (ms)                           
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃       ┃           ┃          ┃          ┃ Norm TPOT ┃ Norm TPOT ┃  Norm TPOT ┃
+┃ Stage ┃ TPOT Mean ┃ TPOT Med ┃ TPOT P90 ┃      Mean ┃       Med ┃        P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│     0 │      39.0 │     36.2 │     45.9 │     140.8 │     115.1 │      278.5 │
+└───────┴───────────┴──────────┴──────────┴───────────┴───────────┴────────────┘
+                            Token Length Aggregates                             
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃    Prompt ┃    Prompt ┃    Prompt ┃    Output ┃   Output ┃    Output ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │   83604.9 │   89613.0 │  122770.8 │     417.3 │    242.0 │     805.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                                Session Summary                                 
+┏━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━┓
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃  Bad ┃
+┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃       ┃ Tool ┃
+┃       ┃       ┃ Total ┃       ┃       ┃ Error ┃ Total ┃ Even… ┃ Even… ┃ Cal… ┃
+┃ Stage ┃ Sess… ┃ Sess… ┃ Succ… ┃ Fail… ┃     % ┃ Even… ┃ Comp… ┃ Canc… ┃ Sub… ┃
+┡━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━┩
+│     0 │  0.01 │     3 │     0 │     3 │ 100.… │   241 │     6 │   232 │    0 │
+└───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴───────┴──────┘
+                           Session Duration & Events                            
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━┓
+┃       ┃  Duration ┃  Duration ┃  Duration ┃    Events ┃   Events ┃    Events ┃
+┃ Stage ┃  Mean (s) ┃   Med (s) ┃   P90 (s) ┃      Mean ┃      Med ┃       P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━┩
+│     0 │    137.41 │      1.18 │    328.36 │      80.3 │     77.0 │     117.0 │
+└───────┴───────────┴───────────┴───────────┴───────────┴──────────┴───────────┘
+                       Session Token Totals (per session)                       
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┓
+┃       ┃        In ┃        In ┃        In ┃       Out ┃       Out ┃      Out ┃
+┃       ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃  Tok/Sess ┃ Tok/Sess ┃
+┃ Stage ┃      Mean ┃       Med ┃       P90 ┃      Mean ┃       Med ┃      P90 ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━┩
+│     0 │  513362.7 │       0.0 │ 1232070.4 │     886.3 │       0.0 │   2127.2 │
+└───────┴───────────┴───────────┴───────────┴───────────┴───────────┴──────────┘
+           Request Error Summary            
+┏━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Stage ┃ Successes ┃ 400 - Context Window ┃
+┡━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━┩
+│     0 │       165 │                    1 │
+└───────┴───────────┴──────────────────────┘

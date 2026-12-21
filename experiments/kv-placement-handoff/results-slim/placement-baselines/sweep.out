@@ -1,0 +1,11 @@
+[10:47:24] === placement baseline sweep START === backends='b0_nooffload b1_cpu b2_cpu_ssd' concs='8 16'
+[10:47:24] skip b0_nooffload c=8 (DONE + non-empty summary)
+[10:47:24] skip b0_nooffload c=16 (DONE + non-empty summary)
+[10:47:24] skip b1_cpu c=8 (DONE + non-empty summary)
+[10:47:24] skip b1_cpu c=16 (DONE + non-empty summary)
+[10:47:24] skip b2_cpu_ssd c=8 (DONE + non-empty summary)
+[10:47:24] starting vLLM (b2_cpu_ssd)  kv='{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":137438953472,"block_size":256,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/home/ubuntu/offload/fi-baseline-ssd","locality":"LOCAL"}]}}'
+[10:47:24] server pid=54114, log=/home/ubuntu/amit/Inference-perf-internal/benchmarks/placement-baselines/b2_cpu_ssd/concurrency_16/server.log
+[10:49:30] server ready; running inference-perf b2_cpu_ssd c=16 (dur=900s warmup=300s)
+[11:05:21] OK b2_cpu_ssd c=16 (rc=0)
+[11:05:21] === placement baseline sweep DONE ===

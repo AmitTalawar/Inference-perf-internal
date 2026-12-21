@@ -192,6 +192,12 @@ data/
 logs/
 benchmarks/
 
+# Keep the portable handoff tree (slim metrics + canvases + chat) in git.
+!experiments/
+!experiments/**
+# Still ignore accidental full packs under handoff
+experiments/kv-placement-handoff/packs/
+
 #config files
 weka-modified.yaml
 

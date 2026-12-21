@@ -72,10 +72,16 @@ from typing import Any, Dict, List, Literal, Optional, Tuple, Union, Annotated, 
 from multiprocessing.managers import SyncManager
 
 from huggingface_hub import hf_hub_download
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from transformers import AutoTokenizer
 
 from inference_perf.config import APIConfig, DataConfig
+from inference_perf.datagen.kv_session_phase import (
+    build_phase_aware_kv_params,
+    infer_kv_session_phase,
+    phase_attrs_from_request,
+    summarize_phase_attrs,
+)
 from inference_perf.datagen.replay_graph_session_datagen import (
     ReplaySession,
     ReplayGraphSessionGeneratorBase,
@@ -98,90 +104,8 @@ from inference_perf.utils.custom_tokenizer import CustomTokenizer
 logger = logging.getLogger(__name__)
 _PROCESS_TOKENIZER_CACHE: Dict[str, Any] = {}
 
-# Phase-aware KV placement (see TierInjectionConfig.phase_aware).
-_TIER_BASE_PRIORITY = {"gold": 2, "silver": 1, "bronze": 0}
-_HOT_PRIORITY_OFFSET = 3
-_ASK_USER_TOOL_NAMES = frozenset(
-    {
-        "ask_user_questions",
-        "ask_question",
-        "askuserquestion",
-        "askuserquestions",
-    }
-)
-
-
-def _is_ask_user_tool(name: Optional[str]) -> bool:
-    if not name:
-        return False
-    normalized = name.lower().replace("-", "_")
-    compact = normalized.replace("_", "")
-    if normalized in _ASK_USER_TOOL_NAMES or compact in _ASK_USER_TOOL_NAMES:
-        return True
-    return "ask_user" in normalized or compact.startswith("askuser")
-
-
-def _phase_attrs_from_request(
-    req: Union["WekaNormalRequest", "WekaStreamingRequest"],
-) -> Dict[str, Any]:
-    """Trace fields used later to infer hot vs paused residency."""
-    attrs: Dict[str, Any] = {}
-    if req.finish_reason is not None:
-        attrs["finish_reason"] = req.finish_reason
-    if req.step_trigger is not None:
-        attrs["step_trigger"] = req.step_trigger
-    if req.tool_names:
-        attrs["tool_names"] = list(req.tool_names)
-    return attrs
-
-
-def infer_kv_session_phase(
-    attrs: Optional[Dict[str, Any]],
-) -> str:
-    """Infer residency phase for the KV written by this call.
-
-    - ask-user style tools → paused (human gate even mid-turn)
-    - finish_reason=tool_calls → hot (agentic burst continues)
-    - finish_reason=stop / missing → paused (conservative: free DRAM)
-    """
-    attrs = attrs or {}
-    tool_names = attrs.get("tool_names") or []
-    if any(_is_ask_user_tool(n) for n in tool_names):
-        return "paused"
-    finish_reason = attrs.get("finish_reason")
-    if finish_reason == "tool_calls":
-        return "hot"
-    return "paused"
-
-
-def build_phase_aware_kv_params(
-    tier: str,
-    phase: str,
-    base_params: Optional[Dict[str, Any]] = None,
-) -> Dict[str, Any]:
-    """Compose kv_transfer_params for (tier, phase).
-
-    Priority = tier_base + 3 if hot else tier_base. Exclusive only when paused.
-    Always allow SSD store/load (strip empty tier filters) so paused gold can
-    exclusive-drop without losing the only copy.
-    """
-    params = dict(base_params or {})
-    tier_base = int(
-        params.pop("kv_eviction_priority", _TIER_BASE_PRIORITY.get(tier, 0)) or 0
-    )
-    # Clamp bases that already include a hot bonus from a misconfigured YAML.
-    if tier_base > 2:
-        tier_base = tier_base % _HOT_PRIORITY_OFFSET
-    priority = tier_base + (_HOT_PRIORITY_OFFSET if phase == "hot" else 0)
-    params["kv_eviction_priority"] = priority
-    params["kv_exclusive_to_secondary"] = phase == "paused"
-    params["kv_session_phase"] = phase
-    # Empty lists mean "no tiers"; under phase-aware policy every tier may
-    # mirror to SSD so paused exclusive-drop retains a secondary copy.
-    for key in ("kv_load_tiers", "kv_store_tiers"):
-        if key in params and params[key] == []:
-            params.pop(key)
-    return params
+# Back-compat aliases for callers/tests that imported the old private helpers.
+_phase_attrs_from_request = phase_attrs_from_request
 
 
 # =============================================================================
@@ -198,9 +122,7 @@ class WekaNormalRequest(BaseModel):
     hash_ids: List[int] = Field(default_factory=list)
     api_time: Optional[float] = None
     think_time: Optional[float] = None
-    # Optional FreeInference (and similar) analysis fields. When
-    # tier_injection.phase_aware is set, finish_reason / step_trigger /
-    # tool_names drive hot vs paused KV residency; otherwise unused by replay.
+    # FreeInference dialect (phase_aware): finish_reason / step_trigger / tools.
     step_trigger: Optional[str] = None
     link_reason: Optional[str] = None
     step: Optional[int] = None
@@ -215,6 +137,10 @@ class WekaNormalRequest(BaseModel):
     tool_call_count: Optional[int] = None
     tool_names: Optional[List[Optional[str]]] = None
     tool_latencies_ms: Optional[List[Optional[float]]] = None
+    # Weka CC / SemiAnalysis dialect (phase_aware): stop + content-type lists.
+    stop: Optional[str] = None
+    input_types: Optional[List[str]] = None
+    output_types: Optional[List[str]] = None
 
 
 class WekaStreamingRequest(BaseModel):
@@ -227,9 +153,7 @@ class WekaStreamingRequest(BaseModel):
     api_time: Optional[float] = None
     think_time: Optional[float] = None
     ttft: Optional[float] = None
-    # Optional FreeInference (and similar) analysis fields. When
-    # tier_injection.phase_aware is set, finish_reason / step_trigger /
-    # tool_names drive hot vs paused KV residency; otherwise unused by replay.
+    # FreeInference dialect (phase_aware): finish_reason / step_trigger / tools.
     step_trigger: Optional[str] = None
     link_reason: Optional[str] = None
     step: Optional[int] = None
@@ -244,6 +168,10 @@ class WekaStreamingRequest(BaseModel):
     tool_call_count: Optional[int] = None
     tool_names: Optional[List[Optional[str]]] = None
     tool_latencies_ms: Optional[List[Optional[float]]] = None
+    # Weka CC / SemiAnalysis dialect (phase_aware): stop + content-type lists.
+    stop: Optional[str] = None
+    input_types: Optional[List[str]] = None
+    output_types: Optional[List[str]] = None
 
 
 class WekaSubagentEntry(BaseModel):
@@ -271,7 +199,8 @@ class WekaTrace(BaseModel):
     models: List[str]
     block_size: int
     # "global": same hash_id => same content across sessions (cross-session prefix reuse).
-    # "session": hash_ids are only meaningful within a trace (classic Weka default).
+    # "session"/"local": hash_ids are only meaningful within a trace (Weka default;
+    # SemiAnalysis publishes ``local``; we normalize it to ``session``).
     hash_id_scope: Literal["global", "session"] = "session"
     tool_tokens: int = 0
     system_tokens: int = 0
@@ -287,6 +216,13 @@ class WekaTrace(BaseModel):
     session_start_ms: Optional[int] = None
     session_end_ms: Optional[int] = None
     week_hash_offset: Optional[int] = None
+
+    @field_validator("hash_id_scope", mode="before")
+    @classmethod
+    def _normalize_hash_id_scope(cls, value: Any) -> Any:
+        if value == "local":
+            return "session"
+        return value
 
 
 def raw_llm_call_count(trace: WekaTrace) -> int:
@@ -1414,8 +1350,10 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
             )
             if getattr(tier_cfg, "phase_aware", False):
                 logger.info(
-                    "Tier injection phase_aware=True: priority=tier_base(+3 if hot), "
-                    "exclusive only when paused; gold SSD mirror enabled"
+                    "Tier injection phase_aware=True: dialect auto-detect "
+                    "(FreeInference finish_reason/tools vs Weka CC stop/types); "
+                    "priority=tier_base(+3 if hot), exclusive only when paused; "
+                    "gold SSD mirror enabled"
                 )
             # Emit the per-session tier map so downstream analysis can bucket
             # per-request metrics by tier (joined on session_id).
@@ -2424,11 +2362,11 @@ class WekaTraceReplayDataGenerator(ReplayGraphSessionGeneratorBase):
                 if not self._logged_phase_aware:
                     logger.info(
                         "Phase-aware kv_transfer_params example session=%s tier=%s "
-                        "phase=%s finish_reason=%s params=%s",
+                        "phase=%s signals=%s params=%s",
                         session_id,
                         tier,
                         phase,
-                        (attrs or {}).get("finish_reason"),
+                        summarize_phase_attrs(attrs),
                         api_data.kv_transfer_params,
                     )
                     self._logged_phase_aware = True

@@ -1,0 +1,67 @@
+{
+  "policy": "b4_tiered",
+  "mix": "g40_s20_b40",
+  "concurrency": "16",
+  "cell_path": "/home/ubuntu/amit/Inference-perf-internal/benchmarks/mix-sweep-phase-tier/b4_tiered/g40_s20_b40/concurrency_16",
+  "done": false,
+  "tier_map_size": 0,
+  "tier_injection": null,
+  "client": {
+    "ok": false,
+    "error": "missing per_request_lifecycle_metrics.json"
+  },
+  "server": {
+    "ok": true,
+    "cpu_store_gb": 0.0,
+    "ssd_write_gb": 0.0,
+    "primary_chunk_queries": 0,
+    "ssd_chunk_queries": 0,
+    "ssd_read_share_pct": 0.0,
+    "gpu_hit_pct": null,
+    "ext_hit_pct": null,
+    "cpu_usage_peak": null,
+    "cpu_usage_mean": null,
+    "cpu_write_usage_peak": null,
+    "cpu_read_usage_peak": null,
+    "occupancy_peak": null,
+    "occupancy_mean": null,
+    "cascade_jobs_peak": null,
+    "promo_jobs_peak": null,
+    "cascade_jobs_mean": null,
+    "promo_jobs_mean": null,
+    "exclusive_drop_budget_total": 0,
+    "exclusive_drops_by_priority": {},
+    "lru_evictions_by_priority": {},
+    "load_filter_skips_by_priority": {},
+    "priority_chunk_queries": {},
+    "priority_chunk_hits": {},
+    "priority_chunk_misses": {},
+    "policy_drop_events": 0,
+    "policy_drop_chunks_total": 0,
+    "policy_evict_events": 0,
+    "policy_evict_chunks_total": 0,
+    "policy_req_by_priority": {},
+    "policy_req_by_phase": {},
+    "policy_req_n": 0,
+    "eviction_by_storage_tier": {
+      "gpu": {
+        "note": "GPU prefix cache is plain LRU; no SLA/phase labels",
+        "prefix_hit_pct_final": null
+      },
+      "cpu": {
+        "capacity_lru_by_priority_prom": {},
+        "capacity_lru_by_priority_events": {},
+        "exclusive_drops_by_priority_prom": {},
+        "exclusive_drops_by_priority_events": {},
+        "exclusive_drop_chunks_total": 0,
+        "capacity_lru_chunks_total": 0
+      },
+      "ssd": {
+        "note": "FS secondary is uncapped in this sweep; no capacity eviction",
+        "write_gb": 0.0,
+        "chunk_queries": 0
+      }
+    },
+    "series": {}
+  }
+}
