@@ -1,0 +1,46 @@
+# Phase C — concurrency sweep base (override concurrent_sessions via env).
+# Isolated: each (engine, conc) boots a brand-new server; no warm reuse.
+load:
+  type: trace_session_replay
+  stages:
+    - concurrent_sessions: 1
+      num_sessions: 20
+  num_workers: 64
+  worker_max_concurrency: 20000
+  request_timeout: 30000
+  base_seed: 41
+api:
+  type: chat
+  streaming: true
+server:
+  type: vllm
+  model_name: mistralai/Ministral-3-8B-Instruct-2512
+  base_url: http://127.0.0.1:30001
+  api_key: dummy
+tokenizer:
+  pretrained_model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512
+data:
+  type: weka_trace_replay
+  weka_trace_replay:
+    trace_files:
+      - /home/ubuntu/sneh/opensource/traces/freeinference_with_1000_headers.jsonl
+    num_dataset_entries: 3000
+    duplicate_sessions_target: 3000
+    compiled_store_path: /home/ubuntu/sneh/opensource/traces/compiled_store/freeinference_with_1000_headers
+    compile_parallelism_mode: process
+    compile_workers: 64
+    compile_inflight_limit: 64
+    clamp_substituted_output_to_recorded: true
+    use_static_model: true
+    static_model_name: mistralai/Ministral-3-8B-Instruct-2512
+    default_block_size: 64
+    skip_invalid_files: true
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true
+  goodput:
+    constraints:
+      ttft: 0.3
+      itl: 0.018

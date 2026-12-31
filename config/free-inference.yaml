@@ -1,0 +1,44 @@
+load: #load specifies the runtime configuration of traffic and hardware resources committed
+  type: trace_session_replay
+  stages:
+    - concurrent_sessions: 10
+      num_sessions: 15  #number of total sessions to run during this benchmark
+  num_workers: 64
+  worker_max_concurrency: 20000  #Keep this at 20000 while testing higher concurrency.
+  request_timeout: 30000  #Keep this at a high value as well; if one request doesn’t return during a session, the entire session is dropped from the benchmark.
+  base_seed: 41  #For reproducibility and reusing the compile time artifacts for faster bootup.
+api:
+  type: chat
+  streaming: true
+server:
+  type: vllm
+  model_name: mistral/Ministral-3-8B-Instruct-2512
+  base_url: http://0.0.0.0:30000
+  api_key: dummy
+tokenizer:
+  pretrained_model_name_or_path: mistral/Ministral-3-8B-Instruct-2512
+data:
+  type: weka_trace_replay
+  weka_trace_replay:
+    trace_files:                                  # List of specific trace files
+      - /home/ubuntu/sneh/opensource/traces/freeinference_with_1000_headers.jsonl
+    num_dataset_entries: 3000  #num of datasets to load from the above source.
+    duplicate_sessions_target: 3000  #in case there are not sufficient unique traces, then use this value to scale up your traffic.
+    compiled_store_path: /home/ubuntu/sneh/opensource/traces/compiled_store/freeinference_with_1000_headers
+    compile_parallelism_mode: "process"  #For faster request building when running for the first time.
+    compile_workers: 64  #num vCPUs
+    compile_inflight_limit: 64  #Equal to compile_workers
+    clamp_substituted_output_to_recorded: true #Resolves the context-length overflow issue.
+    use_static_model: true
+    static_model_name: "mistral/Ministral-3-8B-Instruct-2512"
+    default_block_size: 64
+    skip_invalid_files: true
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: true
+  goodput:
+    constraints:
+      ttft: 0.3
+      itl: 0.018
